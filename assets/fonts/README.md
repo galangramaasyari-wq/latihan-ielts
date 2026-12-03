@@ -1,0 +1,2 @@
+# Local Fonts Directory
+IELTS Academy menggunakan font sistem modern (`Inter`, `Plus Jakarta Sans`, dan fallback `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`) sehingga tetap tampil tajam dan cepat baik secara online maupun offline tanpa ketergantungan wajib pada file font biner eksternal. Anda dapat menaruh file `.woff2` kustom di folder ini dan mendaftarkannya pada `css/variables.css`.
