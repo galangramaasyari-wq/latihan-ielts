@@ -1,0 +1,33 @@
+{
+  "sets": [
+    {
+      "id": "lis-01",
+      "title": "Section 1 — Pendaftaran Keanggotaan Perpustakaan Kota",
+      "section": "Section 1",
+      "audioSrc": "assets/audio/listening-intro.wav",
+      "transcript": "Librarian: Good morning, welcome to City Central Library. How can I help you?\nStudent: Hi, I would like to register for a library membership card.\nLibrarian: Certainly. May I have your surname please?\nStudent: Yes, it is Henderson, H-E-N-D-E-R-S-O-N.\nLibrarian: Thank you. And what is your postcode?\nStudent: It is CB4 2QT.\nLibrarian: Great. Membership is free for students, and you can borrow up to 8 books for three weeks.",
+      "questions": [
+        {
+          "question": "What is the student's surname?",
+          "options": [
+            "Harrison",
+            "Henderson",
+            "Hendricks"
+          ],
+          "answer": "Henderson",
+          "explanation": "Dieja langsung: H-E-N-D-E-R-S-O-N."
+        },
+        {
+          "question": "How many books can a student borrow at one time?",
+          "options": [
+            "5",
+            "8",
+            "10"
+          ],
+          "answer": "8",
+          "explanation": "Disebutkan 'borrow up to 8 books for three weeks'."
+        }
+      ]
+    }
+  ]
+}

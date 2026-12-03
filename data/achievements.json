@@ -1,0 +1,32 @@
+{
+  "achievements": [
+    {
+      "id": "ach-first-step",
+      "title": "First Step",
+      "description": "Memulai perjalanan belajar di IELTS Academy",
+      "xpReward": 20,
+      "condition": "always"
+    },
+    {
+      "id": "ach-vocab-5",
+      "title": "Word Collector",
+      "description": "Melatih minimal 5 kosakata dengan SRS",
+      "xpReward": 50,
+      "condition": "vocab_5"
+    },
+    {
+      "id": "ach-writer",
+      "title": "Essay Builder",
+      "description": "Menyimpan minimal 1 draf Writing",
+      "xpReward": 60,
+      "condition": "writing_1"
+    },
+    {
+      "id": "ach-mock",
+      "title": "Test Taker",
+      "description": "Menyelesaikan 1 simulasi Mock Test",
+      "xpReward": 100,
+      "condition": "mock_1"
+    }
+  ]
+}

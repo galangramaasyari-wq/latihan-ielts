@@ -1,0 +1,28 @@
+{
+  "rubric": {
+    "criteria": [
+      "Task Achievement / Task Response",
+      "Coherence and Cohesion",
+      "Lexical Resource",
+      "Grammatical Range and Accuracy"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "wrt-01",
+      "taskType": "Task 1",
+      "title": "Academic Task 1 — Perubahan Penggunaan Transportasi Komuter (2010–2025)",
+      "minWords": 150,
+      "prompt": "The chart below shows the percentage of commuters using private cars, public buses, and rail transit in a European city between 2010 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "sampleAnswer": "The data illustrates shifts in commuter transport preferences in a European city from 2010 to 2025. Overall, reliance on private cars declined steadily, whereas rail transit experienced substantial growth to become the dominant mode of travel by the end of the period.\n\nIn 2010, private vehicles accounted for the largest share of daily journeys at 52%, compared with 28% for buses and 20% for rail. Over the subsequent fifteen years, car usage fell to 31%, while rail ridership more than doubled to reach 46%. Meanwhile, bus patronage remained relatively stable, fluctuating slightly between 23% and 28%."
+    },
+    {
+      "id": "wrt-02",
+      "taskType": "Task 2",
+      "title": "Academic / GT Task 2 — Kerja Jarak Jauh & Produktivitas",
+      "minWords": 250,
+      "prompt": "Many organizations now allow employees to work from home several days a week. Do the advantages of remote work outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "sampleAnswer": "Hybrid and remote work arrangements have become widespread across modern workplaces. While working outside a traditional office can occasionally hinder spontaneous team collaboration, I believe its benefits for productivity and employee well-being clearly outweigh the drawbacks.\n\nOn the one hand, physical separation may slow down informal communication and make onboarding new staff more challenging. Nevertheless, structured digital workflows and scheduled video check-ins largely mitigate these issues. On the other hand, eliminating daily commutes saves workers significant time and money while reducing urban traffic congestion. Furthermore, many professionals report deeper concentration when completing analytical tasks in a quiet home environment.\n\nIn conclusion, although remote work requires intentional communication habits, its positive impact on work-life balance and focused output makes it a net advantage."
+    }
+  ]
+}

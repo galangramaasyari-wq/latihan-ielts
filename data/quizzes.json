@@ -1,0 +1,50 @@
+{
+  "placement": [
+    {
+      "question": "She _____ in Jakarta for five years before moving to Bandung.",
+      "options": [
+        "lives",
+        "lived",
+        "has lived"
+      ],
+      "answer": "lived"
+    },
+    {
+      "question": "Choose the closest synonym for 'significant':",
+      "options": [
+        "minor",
+        "substantial",
+        "fragile"
+      ],
+      "answer": "substantial"
+    },
+    {
+      "question": "If I _____ more time, I would practice speaking every evening.",
+      "options": [
+        "have",
+        "had",
+        "will have"
+      ],
+      "answer": "had"
+    },
+    {
+      "question": "The report highlights a sharp _____ in renewable energy investment.",
+      "options": [
+        "surge",
+        "surging",
+        "surged"
+      ],
+      "answer": "surge"
+    },
+    {
+      "question": "Not only _____ the deadline, but the team also improved data accuracy.",
+      "options": [
+        "they met",
+        "did they meet",
+        "met they"
+      ],
+      "answer": "did they meet"
+    }
+  ],
+  "moduleQuizzes": {}
+}

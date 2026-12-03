@@ -1,0 +1,25 @@
+{
+  "packages": [
+    {
+      "id": "mock-ac-1",
+      "title": "Academic Full Mock Test #1",
+      "track": "Academic",
+      "durationMinutes": 165,
+      "totalQuestions": 40
+    },
+    {
+      "id": "mock-ac-2",
+      "title": "Academic Full Mock Test #2",
+      "track": "Academic",
+      "durationMinutes": 165,
+      "totalQuestions": 40
+    },
+    {
+      "id": "mock-gt-1",
+      "title": "General Training Full Mock Test #1",
+      "track": "General Training",
+      "durationMinutes": 165,
+      "totalQuestions": 40
+    }
+  ]
+}

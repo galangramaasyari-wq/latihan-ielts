@@ -1,0 +1,60 @@
+{
+  "topics": [
+    {
+      "id": "g-01",
+      "title": "Present Perfect vs Past Simple untuk Tren & Pengalaman",
+      "level": "Level 2–3",
+      "explanation": "Gunakan Past Simple untuk waktu lampau yang spesifik (e.g., in 2015, last year). Gunakan Present Perfect untuk perubahan yang dimulai di masa lalu dan masih relevan hingga kini (e.g., since 2020, over the past decade).",
+      "questions": [
+        {
+          "question": "Global internet access _____ dramatically since 2010.",
+          "options": [
+            "increased",
+            "has increased",
+            "is increasing"
+          ],
+          "answer": "has increased",
+          "explanation": "Kata keterangan 'since 2010' menunjukkan rentang waktu hingga sekarang sehingga menggunakan Present Perfect."
+        },
+        {
+          "question": "In 2018, the company _____ three regional offices.",
+          "options": [
+            "opened",
+            "has opened",
+            "opens"
+          ],
+          "answer": "opened",
+          "explanation": "'In 2018' adalah titik waktu lampau yang selesai sehingga menggunakan Past Simple."
+        }
+      ]
+    },
+    {
+      "id": "g-02",
+      "title": "Complex Sentences dengan Concession (Although / Whereas / Despite)",
+      "level": "Level 4–5",
+      "explanation": "'Although' dan 'whereas' diikuti klausa (Subjek + Kata Kerja), sedangkan 'despite' atau 'in spite of' diikuti frasa nomina (noun phrase) atau gerund (-ing).",
+      "questions": [
+        {
+          "question": "_____ the high initial cost, solar panels reduce electricity bills in the long term.",
+          "options": [
+            "Although",
+            "Despite",
+            "Whereas"
+          ],
+          "answer": "Despite",
+          "explanation": "'The high initial cost' adalah frasa nomina sehingga menggunakan 'Despite'."
+        },
+        {
+          "question": "Train travel is energy-efficient, _____ short-haul flights emit far more carbon per passenger.",
+          "options": [
+            "despite",
+            "whereas",
+            "because of"
+          ],
+          "answer": "whereas",
+          "explanation": "'Whereas' menghubungkan dua klausa yang kontras."
+        }
+      ]
+    }
+  ]
+}

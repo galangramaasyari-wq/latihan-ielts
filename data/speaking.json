@@ -1,0 +1,31 @@
+{
+  "questions": [
+    {
+      "id": "spk-01",
+      "part": "Part 1",
+      "question": "What kind of daily routine helps you stay productive?"
+    },
+    {
+      "id": "spk-02",
+      "part": "Part 1",
+      "question": "Do you prefer studying or working in a quiet place or with background noise?"
+    },
+    {
+      "id": "spk-03",
+      "part": "Part 3",
+      "question": "How has technology changed the way people learn foreign languages compared to ten years ago?"
+    }
+  ],
+  "cueCards": [
+    {
+      "id": "cue-01",
+      "topic": "Describe a useful skill you learned recently.",
+      "bullets": [
+        "What the skill is",
+        "How and where you learned it",
+        "Why you decided to learn it",
+        "And explain how this skill helps you in daily life or work."
+      ]
+    }
+  ]
+}

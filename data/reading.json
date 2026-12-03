@@ -1,0 +1,41 @@
+{
+  "passages": [
+    {
+      "id": "read-01",
+      "title": "Vertical Farming in Dense Metropolitan Areas",
+      "text": "As global urban populations continue to expand, traditional agriculture faces mounting pressure from shrinking arable land and unpredictable weather patterns. Vertical farming—the practice of growing crops in vertically stacked layers inside controlled indoor environments—has emerged as a promising supplement to conventional food supply chains.\n\nBy utilizing hydroponic and aeroponic nutrient delivery systems alongside LED lighting tailored to specific plant wavelengths, indoor farms can operate year-round while consuming up to 90 percent less water than open-field farming. However, high electricity consumption for climate control and artificial illumination remains a significant economic hurdle, particularly for staple grains that require extensive space and energy.",
+      "questions": [
+        {
+          "question": "Vertical farming completely replaces traditional agriculture worldwide.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebutnya sebagai 'a promising supplement', bukan pengganti total."
+        },
+        {
+          "question": "Indoor vertical farms can reduce water usage by up to 90 percent compared with open-field farming.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan secara eksplisit pada paragraf kedua."
+        },
+        {
+          "question": "Most vertical farms currently generate their electricity from rooftop wind turbines.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanation": "Sumber pembangkit listrik tidak dibahas dalam teks."
+        }
+      ]
+    }
+  ]
+}
