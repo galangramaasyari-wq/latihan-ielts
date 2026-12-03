@@ -1,5 +1,0 @@
-
-@media print {
-  .sidebar, .topbar, .bottom-nav, .toast-container { display: none !important; }
-  .main-content { padding: 0; }
-}
