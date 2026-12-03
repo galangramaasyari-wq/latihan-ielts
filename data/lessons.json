@@ -1,0 +1,589 @@
+{
+  "lessons": [
+    {
+      "id": "les-01",
+      "level": 0,
+      "skill": "Foundation",
+      "title": "Mengenal Struktur Ujian IELTS & Sistem Penilaian Band 0–9",
+      "objectives": [
+        "Memahami 4 komponen ujian IELTS",
+        "Membedakan Academic vs General Training",
+        "Mengetahui cara hitung Overall Band Score"
+      ],
+      "explanationId": "IELTS terdiri dari Listening (30 menit, 40 soal), Reading (60 menit, 40 soal), Writing (60 menit, 2 tugas), dan Speaking (11–14 menit, 3 bagian). Skor akhir adalah rata-rata keempat komponen yang dibulatkan ke kelipatan 0.5 terdekat.",
+      "examplesEn": [
+        "Listening 6.5 + Reading 6.5 + Writing 6.0 + Speaking 6.0 = 25.0 / 4 = 6.25 -> Overall Band 6.5.",
+        "Academic is designed for higher education, while General Training focuses on workplace and migration contexts."
+      ],
+      "quiz": {
+        "question": "Jika rata-rata 4 skill adalah 6.25, berapakah Overall Band Score?",
+        "options": [
+          "6.0",
+          "6.5",
+          "7.0"
+        ],
+        "answer": "6.5"
+      }
+    },
+    {
+      "id": "les-02",
+      "level": 0,
+      "skill": "Listening",
+      "title": "Spelling Alfabet, Angka, Tanggal, dan Kode Pos dalam Listening Section 1",
+      "objectives": [
+        "Menghindari jebakan huruf mirip (G/J, E/I, A/E, B/V)",
+        "Menulis format tanggal dan angka dengan benar"
+      ],
+      "explanationId": "Pada Listening Section 1, penguji sering mengeja nama belakang, alamat jalan, nomor telepon, atau kode pos. Perhatikan kata 'double' (misalnya double L) dan pengucapan 'zero' atau 'oh' untuk angka 0.",
+      "examplesEn": [
+        "Postcode: SW19 5AE | Telephone: 07700 900412 (oh-double-seven-double-oh).",
+        "Dates can be written as '14th October' or 'October 14' without exceeding the word limit."
+      ],
+      "quiz": {
+        "question": "Jika instruksi soal tertulis 'NO MORE THAN TWO WORDS AND/OR A NUMBER', manakah jawaban yang valid?",
+        "options": [
+          "25th of September",
+          "25 September",
+          "on 25 September"
+        ],
+        "answer": "25 September"
+      }
+    },
+    {
+      "id": "les-03",
+      "level": 0,
+      "skill": "Grammar",
+      "title": "Struktur Kalimat Dasar (SVO) & Subject-Verb Agreement",
+      "objectives": [
+        "Menghindari kalimat tanpa kata kerja utama",
+        "Menyesuaikan kata kerja dengan subjek tunggal/jamak"
+      ],
+      "explanationId": "Kesalahan paling umum pada Band 4–5 adalah melupakan to-be (is/am/are) atau salah menyesuaikan verb dengan subjek. Ingat bahwa frasa 'The number of...' selalu diikuti kata kerja tunggal (has/is).",
+      "examplesEn": [
+        "The number of electric vehicles has increased sharply. (Singular verb 'has')",
+        "A large number of commuters rely on public buses. (Plural verb 'rely')"
+      ],
+      "quiz": {
+        "question": "Pilih bentuk verb yang tepat: 'The percentage of rural residents _____ declined.'",
+        "options": [
+          "have",
+          "has",
+          "are"
+        ],
+        "answer": "has"
+      }
+    },
+    {
+      "id": "les-04",
+      "level": 1,
+      "skill": "Reading",
+      "title": "Teknik Skimming (Ide Pokok) vs Scanning (Informasi Spesifik)",
+      "objectives": [
+        "Membaca cepat paragraf dalam 45 detik",
+        "Menemukan nama, tahun, angka, dan istilah kunci"
+      ],
+      "explanationId": "Skimming dilakukan dengan membaca kalimat pertama dan terakhir tiap paragraf untuk menangkap topik utama. Scanning adalah menyapu teks secara vertikal mencari kata kunci spesifik tanpa membaca seluruh kalimat.",
+      "examplesEn": [
+        "Topic sentences usually appear at the beginning of body paragraphs in IELTS Academic passages.",
+        "Proper nouns, dates (e.g., 1998), and percentages (e.g., 42%) serve as ideal scanning anchors."
+      ],
+      "quiz": {
+        "question": "Kapan sebaiknya Anda menggunakan teknik Scanning?",
+        "options": [
+          "Saat mencari tahun atau nama ilmuwan tertentu",
+          "Saat menulis kesimpulan esai",
+          "Saat mendengarkan instruksi audio"
+        ],
+        "answer": "Saat mencari tahun atau nama ilmuwan tertentu"
+      }
+    },
+    {
+      "id": "les-05",
+      "level": 1,
+      "skill": "Speaking",
+      "title": "Strategi Speaking Part 1: Menjawab Natural Tanpa Terlalu Singkat",
+      "objectives": [
+        "Mengembangkan jawaban 2–3 kalimat",
+        "Menghindari jawaban satu kata ('Yes' / 'No')"
+      ],
+      "explanationId": "Di Speaking Part 1, penguji menanyakan topik sehari-hari (rumah, pekerjaan, hobi, cuaca). Jawab langsung pertanyaan, lalu tambahkan 1 alasan atau contoh singkat agar kelancaran (Fluency) terlihat alami.",
+      "examplesEn": [
+        "Q: Do you enjoy cooking? -> A: Yes, quite a bit. I usually cook simple meals on weekdays because it helps me unwind after work and saves money."
+      ],
+      "quiz": {
+        "question": "Berapa panjang jawaban ideal untuk satu pertanyaan Speaking Part 1?",
+        "options": [
+          "1 kata saja",
+          "2 hingga 3 kalimat terstruktur",
+          "Monolog 2 menit penuh"
+        ],
+        "answer": "2 hingga 3 kalimat terstruktur"
+      }
+    },
+    {
+      "id": "les-06",
+      "level": 1,
+      "skill": "Writing",
+      "title": "Paraphrasing Pendahuluan (Introduction) Writing Task 1 & Task 2",
+      "objectives": [
+        "Mengubah struktur kalimat soal tanpa mengubah makna",
+        "Menggunakan sinonim akademik yang akurat"
+      ],
+      "explanationId": "Jangan menyalin mentah-mentah kalimat soal pada paragraf pertama. Ubah kata kerja (shows -> illustrates / compares), ubah bentuk aktif/pasif, atau ubah keterangan waktu (from 2000 to 2020 -> over a 20-year period).",
+      "examplesEn": [
+        "Prompt: 'The graph shows the amount of electricity produced from coal.'",
+        "Paraphrase: 'The line chart illustrates how much electricity was generated using coal.'"
+      ],
+      "quiz": {
+        "question": "Sinonim akademik terbaik untuk mengganti kata 'shows' pada kalimat pembuka Task 1 adalah...",
+        "options": [
+          "illustrates",
+          "tells",
+          "proves"
+        ],
+        "answer": "illustrates"
+      }
+    },
+    {
+      "id": "les-07",
+      "level": 2,
+      "skill": "Reading",
+      "title": "Menguasai Soal True / False / Not Given (T/F/NG)",
+      "objectives": [
+        "Membedakan kontradiksi (FALSE) dengan informasi absen (NOT GIVEN)",
+        "Menghindari asumsi pribadi di luar teks"
+      ],
+      "explanationId": "TRUE: makna pernyataan sama persis dengan teks (sering diparafrase). FALSE: pernyataan bertentangan langsung dengan fakta di teks. NOT GIVEN: teks tidak mengonfirmasi maupun membantah pernyataan tersebut.",
+      "examplesEn": [
+        "Text: 'Few historians studied the archive before 1990.' | Statement: 'No historians studied the archive before 1990.' -> FALSE ('few' != 'no')."
+      ],
+      "quiz": {
+        "question": "Jika teks menyebut 'some students' tetapi soal menulis 'all students', maka jawabannya adalah...",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": "FALSE"
+      }
+    },
+    {
+      "id": "les-08",
+      "level": 2,
+      "skill": "Listening",
+      "title": "Mengenali Signposting Words & Distractors dalam Listening",
+      "objectives": [
+        "Mendeteksi perubahan informasi oleh pembicara",
+        "Mengikuti alur ceramah Section 2 & 4"
+      ],
+      "explanationId": "Pembicara IELTS sering meralat ucapannya sendiri (distractor) dengan kata seperti 'Actually', 'Oh wait', 'Sorry, I meant', atau 'However'. Jawaban yang benar biasanya muncul setelah koreksi tersebut.",
+      "examplesEn": [
+        "'The workshop starts at 10:30... oh, sorry, the room was double-booked, so we have moved it to 11:15.' -> Answer: 11:15."
+      ],
+      "quiz": {
+        "question": "Kata manakah yang sering menandai pembicara akan mengoreksi informasi sebelumnya?",
+        "options": [
+          "Furthermore",
+          "Actually / Sorry, I meant",
+          "In summary"
+        ],
+        "answer": "Actually / Sorry, I meant"
+      }
+    },
+    {
+      "id": "les-09",
+      "level": 2,
+      "skill": "Writing",
+      "title": "Kosakata Tren Grafik: Naik, Turun, Stabil, dan Berfluktuasi",
+      "objectives": [
+        "Menggunakan kombinasi Verb + Adverb dan Adjective + Noun",
+        "Menggunakan preposisi angka (to, by, at, from) dengan tepat"
+      ],
+      "explanationId": "Perhatikan perbedaan preposisi: 'rose to 50%' (mencapai titik 50%), 'rose by 50%' (naik sebesar 50%), 'remained stable at 30%' (tetap di angka 30%).",
+      "examplesEn": [
+        "Verb + Adverb: Sales grew dramatically from $2M to $5M.",
+        "Adjective + Noun: There was a dramatic growth of $3M in sales."
+      ],
+      "quiz": {
+        "question": "Jika angka naik dari 20% menjadi 35%, kalimat manakah yang akurat?",
+        "options": [
+          "It increased by 15%.",
+          "It increased by 35%.",
+          "It increased to 15%."
+        ],
+        "answer": "It increased by 15%."
+      }
+    },
+    {
+      "id": "les-10",
+      "level": 3,
+      "skill": "Writing",
+      "title": "Menulis Paragraf Overview Berbobot pada Academic Task 1",
+      "objectives": [
+        "Merangkum 2–3 fitur paling menonjol tanpa angka detail",
+        "Menjamin skor Task Achievement Band 6.5+"
+      ],
+      "explanationId": "Tanpa overview yang jelas, skor Task Achievement Task 1 sulit menembus Band 6.0. Mulailah paragraf kedua dengan 'Overall,' lalu sebutkan tren umum tertinggi/terendah atau perubahan paling mencolok.",
+      "examplesEn": [
+        "Overall, digital book downloads experienced an upward trajectory across all age groups, whereas print sales declined steadily."
+      ],
+      "quiz": {
+        "question": "Apa yang HARUS dihindari di dalam paragraf Overview Task 1?",
+        "options": [
+          "Kata penghubung 'Overall'",
+          "Rincian angka spesifik setiap tahun",
+          "Perbandingan tren tertinggi dan terendah"
+        ],
+        "answer": "Rincian angka spesifik setiap tahun"
+      }
+    },
+    {
+      "id": "les-11",
+      "level": 3,
+      "skill": "Reading",
+      "title": "Strategi Matching Headings (Menjodohkan Judul Paragraf)",
+      "objectives": [
+        "Membedakan ide utama paragraf dengan contoh pendukung",
+        "Mengeliminasi judul pengecoh"
+      ],
+      "explanationId": "Baca paragraf terlebih dahulu sebelum melihat daftar heading agar tidak terjebak kata kunci yang hanya muncul di satu contoh kalimat. Fokus pada kalimat topik dan kalimat kesimpulan paragraf.",
+      "examplesEn": [
+        "If a paragraph discusses three different causes of soil erosion, the heading should reflect 'Factors contributing to soil degradation', not just one single cause."
+      ],
+      "quiz": {
+        "question": "Kesalahan terbesar dalam soal Matching Headings adalah...",
+        "options": [
+          "Membaca ide utama paragraf",
+          "Memilih heading hanya karena ada satu kata yang sama dengan contoh di tengah paragraf",
+          "Mencoret heading yang sudah terpakai"
+        ],
+        "answer": "Memilih heading hanya karena ada satu kata yang sama dengan contoh di tengah paragraf"
+      }
+    },
+    {
+      "id": "les-12",
+      "level": 3,
+      "skill": "Speaking",
+      "title": "Menguasai Speaking Part 2 (Long Turn 2 Menit) dengan Catatan 1 Menit",
+      "objectives": [
+        "Membuat mind-map cepat dalam 60 detik",
+        "Berbicara lancar selama 1.5–2 menit tanpa kehabisan ide"
+      ],
+      "explanationId": "Gunakan waktu persiapan 1 menit untuk menulis kata kunci (bukan kalimat panjang) mencakup: Latar belakang (Before), Detail kejadian (During), dan Dampak/Perasaan (After).",
+      "examplesEn": [
+        "Structure: Hook -> Context -> 3 Core Details -> Personal Reflection / Future Wish."
+      ],
+      "quiz": {
+        "question": "Berapa lama waktu persiapan yang diberikan sebelum berbicara di Speaking Part 2?",
+        "options": [
+          "30 detik",
+          "1 menit",
+          "2 menit"
+        ],
+        "answer": "1 menit"
+      }
+    },
+    {
+      "id": "les-13",
+      "level": 4,
+      "skill": "Writing",
+      "title": "Struktur Esai Argumentatif (Opinion / Discussion) Writing Task 2",
+      "objectives": [
+        "Menulis Thesis Statement yang jelas",
+        "Membangun paragraf PEEL (Point, Explanation, Example, Link)"
+      ],
+      "explanationId": "Esai Task 2 membutuhkan minimal 250 kata dalam 40 menit. Gunakan 4 paragraf standar: Introduction (Paraphrase + Thesis), Body 1 (Argumen Utama 1 + Contoh), Body 2 (Argumen Utama 2 / Kontra + Contoh), dan Conclusion.",
+      "examplesEn": [
+        "Thesis: 'While subsidizing public transit entails substantial fiscal expenditure, I firmly believe its environmental and economic dividends justify the investment.'"
+      ],
+      "quiz": {
+        "question": "Komponen huruf 'E' kedua dalam struktur paragraf PEEL adalah...",
+        "options": [
+          "Example",
+          "Emotion",
+          "Ending"
+        ],
+        "answer": "Example"
+      }
+    },
+    {
+      "id": "les-14",
+      "level": 4,
+      "skill": "Listening",
+      "title": "Listening Section 3: Diskusi Akademik & Multiple Choice Panjang",
+      "objectives": [
+        "Membedakan opini pembicara A dan pembicara B",
+        "Mengenali persetujuan dan ketidaksetujuan tersirat"
+      ],
+      "explanationId": "Dalam Section 3, dua mahasiswa dan seorang tutor berdiskusi tentang proyek riset. Perhatikan siapa yang mengusulkan ide dan apakah lawan bicaranya setuju ('That makes sense') atau menolak secara halus ('I'm not entirely convinced').",
+      "examplesEn": [
+        "Student A: 'Should we use online surveys?' | Student B: 'They are quick, though response bias might skew our data.' -> Student B disagrees."
+      ],
+      "quiz": {
+        "question": "Jika pembicara berkata 'I see your point, yet the sample size seems too narrow', sikapnya adalah...",
+        "options": [
+          "Setuju sepenuhnya",
+          "Menyetujui sebagian namun mengkritisi kekurangan",
+          "Tidak memahami topik"
+        ],
+        "answer": "Menyetujui sebagian namun mengkritisi kekurangan"
+      }
+    },
+    {
+      "id": "les-15",
+      "level": 4,
+      "skill": "Grammar",
+      "title": "Relative Clauses & Participle Clauses untuk Kepadatan Kalimat Akademik",
+      "objectives": [
+        "Menggabungkan dua kalimat pendek menjadi kalimat kompleks",
+        "Mengurangi klausa relatif menjadi V-ing / V3"
+      ],
+      "explanationId": "Penggunaan reduced relative clauses meningkatkan skor Grammatical Range and Accuracy secara signifikan tanpa membuat kalimat bertele-tele.",
+      "examplesEn": [
+        "Full: 'Policies that are implemented without local consultation often fail.'",
+        "Reduced: 'Policies implemented without local consultation often fail.'"
+      ],
+      "quiz": {
+        "question": "Bentuk ringkas dari 'Students who study abroad gain cultural adaptability' adalah...",
+        "options": [
+          "Students studied abroad...",
+          "Students studying abroad...",
+          "Students study abroad..."
+        ],
+        "answer": "Students studying abroad..."
+      }
+    },
+    {
+      "id": "les-16",
+      "level": 5,
+      "skill": "Reading",
+      "title": "Menjawab Soal Summary Completion & Matching Sentence Endings",
+      "objectives": [
+        "Menganalisis kelas kata (noun, verb, adj) sebelum mencari di teks",
+        "Memastikan kesesuaian tata bahasa dan makna"
+      ],
+      "explanationId": "Tentukan jenis kata yang hilang pada titik-titik terlebih dahulu. Jika sebelum titik-titik terdapat artikel 'an', jawabannya pasti dimulai dengan bunyi vokal dan berupa frasa nomina.",
+      "examplesEn": [
+        "Prompt: 'The decline in bee populations poses a severe threat to global _____.' -> Needs an uncountable or plural noun (e.g., 'agriculture' or 'ecosystems')."
+      ],
+      "quiz": {
+        "question": "Langkah pertama sebelum memindai teks pada soal Summary Completion adalah...",
+        "options": [
+          "Menebak kata secara acak",
+          "Memprediksi jenis kata (noun/verb/adjective) yang dibutuhkan",
+          "Membaca ulang seluruh bacaan dari awal"
+        ],
+        "answer": "Memprediksi jenis kata (noun/verb/adjective) yang dibutuhkan"
+      }
+    },
+    {
+      "id": "les-17",
+      "level": 5,
+      "skill": "Speaking",
+      "title": "Speaking Part 3: Diskusi Abstrak, Spekulasi Masa Depan, & Perbandingan",
+      "objectives": [
+        "Menggunakan bahasa spekulasi (It is conceivable that, Likely to)",
+        "Membandingkan generasi atau kondisi sosial secara mendalam"
+      ],
+      "explanationId": "Part 3 menguji kemampuan berpikir kritis. Hindari menjawab hanya dari pengalaman pribadi; bahas dampak pada masyarakat luas, pemerintah, atau tren masa depan.",
+      "examplesEn": [
+        "'Looking ahead, automation is likely to displace routine clerical roles, compelling educational institutions to prioritize critical thinking and adaptability.'"
+      ],
+      "quiz": {
+        "question": "Fokus utama jawaban pada Speaking Part 3 sebaiknya bersifat...",
+        "options": [
+          "Sangat personal dan sempit",
+          "Umum, analitis, dan mencakup perspektif masyarakat",
+          "Hafalan biodata diri"
+        ],
+        "answer": "Umum, analitis, dan mencakup perspektif masyarakat"
+      }
+    },
+    {
+      "id": "les-18",
+      "level": 5,
+      "skill": "Writing",
+      "title": "Cohesion Tingkat Lanjut: Referencing & Substitution Tanpa Overusing Linkers",
+      "objectives": [
+        "Mengurangi ketergantungan pada 'Firstly, Secondly, Moreover'",
+        "Menggunakan 'This trend', 'Such measures', 'The former / The latter'"
+      ],
+      "explanationId": "Esai Band 8 tidak memulai setiap kalimat dengan kata penghubung mekanis. Gunakan kata rujukan (referencing) untuk mengikat kalimat baru dengan gagasan kalimat sebelumnya secara organik.",
+      "examplesEn": [
+        "'Many municipalities have introduced congestion charges. This measure has not only curtailed peak-hour traffic but also funded cleaner bus fleets.'"
+      ],
+      "quiz": {
+        "question": "Manakah cara kohesi yang lebih alami untuk Band 7.5+?",
+        "options": [
+          "Memulai setiap kalimat dengan 'Furthermore'",
+          "Menggunakan rujukan 'This phenomenon' atau 'Such an approach'",
+          "Mengulang kata benda yang sama 5 kali"
+        ],
+        "answer": "Menggunakan rujukan 'This phenomenon' atau 'Such an approach'"
+      }
+    },
+    {
+      "id": "les-19",
+      "level": 6,
+      "skill": "Writing",
+      "title": "Academic Task 1 Kompleks: Peta (Maps) & Diagram Proses (Process)",
+      "objectives": [
+        "Menggunakan Passive Voice untuk diagram proses manufaktur/alam",
+        "Menggunakan kosakata arah mata angin dan perubahan tata ruang pada Maps"
+      ],
+      "explanationId": "Pada diagram proses, fokus pada urutan tahapan menggunakan passive voice ('The raw clay is crushed and mixed...'). Pada peta, bandingkan perubahan fasilitas menggunakan 'demolished', 'replaced by', 'expanded', dan 'relocated'.",
+      "examplesEn": [
+        "Map: 'The former industrial warehouse in the north-west was demolished to make way for a pedestrianized plaza.'"
+      ],
+      "quiz": {
+        "question": "Bentuk kalimat apa yang paling dominan digunakan dalam menjelaskan diagram proses manufaktur?",
+        "options": [
+          "Past Continuous Active",
+          "Present Simple Passive",
+          "Future Perfect"
+        ],
+        "answer": "Present Simple Passive"
+      }
+    },
+    {
+      "id": "les-20",
+      "level": 6,
+      "skill": "Listening",
+      "title": "Listening Section 4: Monolog Kuliah Akademik Tanpa Jeda",
+      "objectives": [
+        "Mengikuti struktur kuliah (definisi, sejarah, studi kasus, implikasi)",
+        "Mengenali parafrase tingkat tinggi antara audio dan lembar soal"
+      ],
+      "explanationId": "Section 4 tidak memiliki jeda di tengah rekaman (soal 31–40 berjalan terus). Gunakan waktu 30 detik sebelum audio mulai untuk menggarisbawahi kata kunci di semua 10 soal sekaligus.",
+      "examplesEn": [
+        "Audio: 'The species struggled to adapt to sudden thermal shifts.' | Question: 'Unable to cope with rapid _____ changes.' -> Answer: 'temperature'."
+      ],
+      "quiz": {
+        "question": "Apa ciri khas utama IELTS Listening Section 4?",
+        "options": [
+          "Berupa percakapan 4 orang",
+          "Monolog kuliah akademik tanpa jeda di tengah rekaman",
+          "Boleh diputar ulang dua kali"
+        ],
+        "answer": "Monolog kuliah akademik tanpa jeda di tengah rekaman"
+      }
+    },
+    {
+      "id": "les-21",
+      "level": 6,
+      "skill": "Foundation",
+      "title": "Manajemen Waktu Hari H Ujian & Strategi Kontrol Stres",
+      "objectives": [
+        "Membagi alokasi 20-20-20 menit untuk Reading",
+        "Mengalokasikan 5 menit proofreading untuk Writing"
+      ],
+      "explanationId": "Di Reading, Passage 3 selalu paling sulit—jangan habiskan 30 menit di Passage 1. Di Writing, sisihkan 5 menit terakhir untuk memeriksa kesalahan ejaan, plural '-s', dan subject-verb agreement.",
+      "examplesEn": [
+        "Writing Time Split: Task 1 (20 mins: 3 min plan, 14 min write, 3 min check) | Task 2 (40 mins: 5 min plan, 30 min write, 5 min check)."
+      ],
+      "quiz": {
+        "question": "Berapa alokasi waktu yang disarankan untuk mengerjakan Writing Task 2?",
+        "options": [
+          "20 menit",
+          "30 menit",
+          "40 menit"
+        ],
+        "answer": "40 menit"
+      }
+    },
+    {
+      "id": "les-22",
+      "level": 3,
+      "skill": "Writing",
+      "title": "General Training Task 1: Membedakan Register Formal, Semi-Formal, dan Informal",
+      "objectives": [
+        "Menentukan sapaan pembuka dan penutup surat sesuai penerima",
+        "Menghindari percampuran bahasa gaul dalam surat formal"
+      ],
+      "explanationId": "Dalam General Training Writing Task 1, nada bahasa (register) dinilai pada kriteria Task Achievement dan Lexical Resource. Surat kepada orang yang tidak dikenal memakai 'Dear Sir or Madam' + 'Yours faithfully'; surat kepada atasan/rekan kerja memakai 'Dear Mr./Ms. [Surname]' + 'Yours sincerely'; surat kepada teman memakai 'Hi [First Name]' + 'Best wishes / Warm regards'.",
+      "examplesEn": [
+        "Formal: I am writing to express my dissatisfaction with the delayed rail service on 12 October.",
+        "Informal: Thanks so much for helping me move into my new flat last weekend!"
+      ],
+      "quiz": {
+        "question": "Jika Anda memulai surat dengan 'Dear Sir or Madam,', penutup manakah yang paling tepat dalam standar British/IELTS?",
+        "options": [
+          "Yours sincerely,",
+          "Yours faithfully,",
+          "Best wishes,"
+        ],
+        "answer": "Yours faithfully,"
+      }
+    },
+    {
+      "id": "les-23",
+      "level": 4,
+      "skill": "Reading",
+      "title": "Membedakan False vs Not Given secara Logis tanpa Asumsi Pribadi",
+      "objectives": [
+        "Mendeteksi kontradiksi langsung (FALSE)",
+        "Menahan diri dari menyimpulkan hal yang tidak tertulis (NOT GIVEN)"
+      ],
+      "explanationId": "Pernyataan bernilai FALSE hanya jika informasi dalam teks secara eksplisit bertentangan dengan pernyataan soal. Jika teks membahas topik yang sama tetapi tidak mengonfirmasi maupun membantah detail spesifik pada soal, jawabannya adalah NOT GIVEN.",
+      "examplesEn": [
+        "Text: 'Solar installations rose by 40% in 2024.' | Statement: 'Solar installations fell in 2024.' -> FALSE.",
+        "Text: 'Solar installations rose by 40% in 2024.' | Statement: 'Solar installations rose faster than wind power in 2024.' -> NOT GIVEN."
+      ],
+      "quiz": {
+        "question": "Teks menyebut: 'The museum opens at 9 AM on weekdays.' Soal menyebut: 'The museum is closed on Sundays.' Apa jawabannya?",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "NOT GIVEN"
+        ],
+        "answer": "NOT GIVEN"
+      }
+    },
+    {
+      "id": "les-24",
+      "level": 5,
+      "skill": "Speaking",
+      "title": "Teknik AREA (Answer, Reason, Example, Alternative) untuk Speaking Part 3",
+      "objectives": [
+        "Memperpanjang jawaban abstrak tanpa bertele-tele",
+        "Menunjukkan spekulasi dan sudut pandang pembanding"
+      ],
+      "explanationId": "Pada Speaking Part 3, penguji menguji kemampuan analisis abstrak. Gunakan kerangka AREA: (1) Answer langsung posisi Anda, (2) Reason mengapa demikian, (3) Example nyata di masyarakat, dan (4) Alternative perspektif atau pengecualian.",
+      "examplesEn": [
+        "Answer: I believe public libraries remain vital even in the digital age. Reason: They offer equitable access to quiet study spaces and verified resources. Example: In my city, students rely on them for exam preparation. Alternative: However, they must modernize by offering digital archives."
+      ],
+      "quiz": {
+        "question": "Apa tujuan utama menambahkan komponen 'Alternative' pada jawaban Speaking Part 3?",
+        "options": [
+          "Mengulangi kalimat pertama agar durasi lebih lama",
+          "Menunjukkan fleksibilitas berpikir dan struktur klausa kontras (However / On the other hand)",
+          "Menghindari menjawab pertanyaan penguji"
+        ],
+        "answer": "Menunjukkan fleksibilitas berpikir dan struktur klausa kontras (However / On the other hand)"
+      }
+    },
+    {
+      "id": "les-25",
+      "level": 6,
+      "skill": "Writing",
+      "title": "Academic Task 1: Mendeskripsikan Data Multi-Chart (Kombinasi Grafik & Tabel)",
+      "objectives": [
+        "Mengidentifikasi hubungan sebab-akibat atau korelasi antargrafik",
+        "Mengelompokkan data secara logis alih-alih menyebut semua angka satu per satu"
+      ],
+      "explanationId": "Saat menghadapi dua visual sekaligus (misalnya Line Graph + Table), tulis satu paragraf Overview yang merangkum tren utama dari KEDUA grafik tersebut, lalu dedikasikan Body Paragraph 1 untuk visual pertama dan Body Paragraph 2 untuk visual kedua sambil menyoroti titik tertinggi, terendah, dan perbandingan utama.",
+      "examplesEn": [
+        "Overall, while total electricity demand climbed steadily across all four nations, the share generated from coal declined markedly in countries that subsidized wind and solar capacity."
+      ],
+      "quiz": {
+        "question": "Apa kesalahan paling umum pada soal kombinasi dua grafik di Academic Writing Task 1?",
+        "options": [
+          "Menulis paragraf Overview yang mencakup kedua grafik",
+          "Hanya merangkum satu grafik di Overview dan melupakan grafik kedua",
+          "Menggunakan perbandingan proporsi dan persentase"
+        ],
+        "answer": "Hanya merangkum satu grafik di Overview dan melupakan grafik kedua"
+      }
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+  "vocabulary": [
+    {
+      "id": "v-01",
+      "word": "fluctuate",
+      "ipa": "/ˈflʌk.tʃu.eɪt/",
+      "category": "Academic Trends",
+      "meaningId": "berfluktuasi / naik-turun",
+      "definitionEn": "To rise and fall irregularly in number or amount.",
+      "example": "Temperatures fluctuated between 18°C and 29°C throughout the week."
+    },
+    {
+      "id": "v-02",
+      "word": "mitigate",
+      "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+      "category": "Environment & Policy",
+      "meaningId": "mengurangi dampak / memitigasi",
+      "definitionEn": "To make something less harmful, serious, or painful.",
+      "example": "Urban green spaces help mitigate the heat island effect in major cities."
+    },
+    {
+      "id": "v-03",
+      "word": "substantial",
+      "ipa": "/səbˈstæn.ʃəl/",
+      "category": "Academic Description",
+      "meaningId": "besar / signifikan",
+      "definitionEn": "Of considerable importance, size, or worth.",
+      "example": "There was a substantial increase in online course enrollment in 2026."
+    },
+    {
+      "id": "v-04",
+      "word": "deteriorate",
+      "ipa": "/dɪˈtɪə.ri.ə.reɪt/",
+      "category": "Change & Process",
+      "meaningId": "memburuk / menurun kualitasnya",
+      "definitionEn": "To become progressively worse.",
+      "example": "Air quality can deteriorate rapidly during periods of heavy traffic."
+    },
+    {
+      "id": "v-05",
+      "word": "feasible",
+      "ipa": "/ˈfiː.zə.bəl/",
+      "category": "Problem & Solution",
+      "meaningId": "layak / memungkinkan dilakukan",
+      "definitionEn": "Possible to do easily or conveniently.",
+      "example": "Solar microgrids offer a feasible solution for remote island communities."
+    },
+    {
+      "id": "v-06",
+      "word": "ubiquitous",
+      "ipa": "/juːˈbɪk.wɪ.təs/",
+      "category": "Technology & Society",
+      "meaningId": "ada di mana-mana / sangat umum",
+      "definitionEn": "Present, appearing, or found everywhere.",
+      "example": "Smartphones have become ubiquitous tools for daily communication."
+    },
+    {
+      "id": "v-07",
+      "word": "surge",
+      "ipa": "/sɜːdʒ/",
+      "category": "Academic Trends",
+      "meaningId": "lonjakan tajam / melonjak",
+      "definitionEn": "A sudden powerful forward or upward movement.",
+      "example": "There was a sharp surge in demand for electric bicycles after fuel prices rose."
+    },
+    {
+      "id": "v-08",
+      "word": "plummet",
+      "ipa": "/ˈplʌm.ɪt/",
+      "category": "Academic Trends",
+      "meaningId": "anjlok / jatuh drastis",
+      "definitionEn": "To fall or drop straight down at high speed.",
+      "example": "Retail foot traffic plummeted during the severe winter storm."
+    },
+    {
+      "id": "v-09",
+      "word": "plateau",
+      "ipa": "/ˈplæt.əʊ/",
+      "category": "Academic Trends",
+      "meaningId": "mendatar / stabil setelah naik",
+      "definitionEn": "To reach a state of little or no change after a period of activity.",
+      "example": "After five years of rapid expansion, smartphone sales finally plateaued."
+    },
+    {
+      "id": "v-10",
+      "word": "trajectory",
+      "ipa": "/trəˈdʒek.tər.i/",
+      "category": "Academic Trends",
+      "meaningId": "lintasan / arah perkembangan",
+      "definitionEn": "The path followed by a projectile or developing trend.",
+      "example": "Carbon emissions remain on an upward trajectory unless policies change."
+    },
+    {
+      "id": "v-11",
+      "word": "curb",
+      "ipa": "/kɜːb/",
+      "category": "Environment & Policy",
+      "meaningId": "mengendalikan / membatasi",
+      "definitionEn": "To restrain or keep in check.",
+      "example": "Congestion charges were introduced to curb inner-city traffic."
+    },
+    {
+      "id": "v-12",
+      "word": "deplete",
+      "ipa": "/dɪˈpliːt/",
+      "category": "Environment & Policy",
+      "meaningId": "menguras / menipiskan cadangan",
+      "definitionEn": "To use up the supply or resources of.",
+      "example": "Intensive farming can rapidly deplete soil nutrients."
+    },
+    {
+      "id": "v-13",
+      "word": "sustainable",
+      "ipa": "/səˈsteɪ.nə.bəl/",
+      "category": "Environment & Policy",
+      "meaningId": "berkelanjutan / ramah lingkungan",
+      "definitionEn": "Able to be maintained at a certain rate or level without depleting resources.",
+      "example": "Transitioning to sustainable forestry protects biodiversity."
+    },
+    {
+      "id": "v-14",
+      "word": "biodiversity",
+      "ipa": "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",
+      "category": "Environment & Policy",
+      "meaningId": "keanekaragaman hayati",
+      "definitionEn": "The variety of plant and animal life in the world or in a particular habitat.",
+      "example": "Deforestation poses a direct threat to tropical biodiversity."
+    },
+    {
+      "id": "v-15",
+      "word": "exacerbate",
+      "ipa": "/ɪɡˈzæs.ə.beɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "memperparah / memperburuk",
+      "definitionEn": "To make a problem, bad situation, or negative feeling worse.",
+      "example": "Unplanned urban sprawl can exacerbate flooding during monsoon seasons."
+    },
+    {
+      "id": "v-16",
+      "word": "alleviate",
+      "ipa": "/əˈliː.vi.eɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "meringankan / meredakan",
+      "definitionEn": "To make suffering, deficiency, or a problem less severe.",
+      "example": "Subsidized childcare helps alleviate financial pressure on young families."
+    },
+    {
+      "id": "v-17",
+      "word": "incentivize",
+      "ipa": "/ɪnˈsen.tɪ.vaɪz/",
+      "category": "Economy & Work",
+      "meaningId": "memberi insentif / mendorong",
+      "definitionEn": "To motivate or encourage someone to do something.",
+      "example": "Tax credits incentivize businesses to adopt clean manufacturing technologies."
+    },
+    {
+      "id": "v-18",
+      "word": "lucrative",
+      "ipa": "/ˈluː.krə.tɪv/",
+      "category": "Economy & Work",
+      "meaningId": "menguntungkan secara finansial",
+      "definitionEn": "Producing a great deal of profit.",
+      "example": "Software engineering has become a lucrative career path for graduates."
+    },
+    {
+      "id": "v-19",
+      "word": "automation",
+      "ipa": "/ˌɔː.təˈmeɪ.ʃən/",
+      "category": "Technology & Society",
+      "meaningId": "otomatisasi",
+      "definitionEn": "The use of largely automatic equipment in a system of manufacturing or other process.",
+      "example": "Industrial automation has transformed modern supply chains."
+    },
+    {
+      "id": "v-20",
+      "word": "obsolete",
+      "ipa": "/ˌɒb.səlˈiːt/",
+      "category": "Technology & Society",
+      "meaningId": "usang / tidak terpakai lagi",
+      "definitionEn": "No longer produced or used; out of date.",
+      "example": "Streaming platforms have rendered physical DVD rentals largely obsolete."
+    },
+    {
+      "id": "v-21",
+      "word": "proliferate",
+      "ipa": "/prəˈlɪf.ər.eɪt/",
+      "category": "Technology & Society",
+      "meaningId": "berkembang biak / menyebar cepat",
+      "definitionEn": "To increase rapidly in number; multiply.",
+      "example": "Online learning platforms have proliferated over the past decade."
+    },
+    {
+      "id": "v-22",
+      "word": "empirical",
+      "ipa": "/ɪmˈpɪr.ɪ.kəl/",
+      "category": "Science & Research",
+      "meaningId": "empiris / berdasarkan observasi nyata",
+      "definitionEn": "Based on, concerned with, or verifiable by observation or experience rather than theory.",
+      "example": "The researchers gathered empirical data from over 2,000 participants."
+    },
+    {
+      "id": "v-23",
+      "word": "hypothesis",
+      "ipa": "/haɪˈpɒθ.ə.sɪs/",
+      "category": "Science & Research",
+      "meaningId": "hipotesis / dugaan ilmiah",
+      "definitionEn": "A proposed explanation made on the basis of limited evidence as a starting point.",
+      "example": "Subsequent experiments confirmed the team's initial hypothesis."
+    },
+    {
+      "id": "v-24",
+      "word": "correlation",
+      "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+      "category": "Science & Research",
+      "meaningId": "korelasi / hubungan timbal balik",
+      "definitionEn": "A mutual relationship or connection between two or more things.",
+      "example": "Studies show a strong correlation between sleep quality and memory retention."
+    },
+    {
+      "id": "v-25",
+      "word": "scrutinize",
+      "ipa": "/ˈskruː.tɪ.naɪz/",
+      "category": "Science & Research",
+      "meaningId": "meneliti dengan cermat",
+      "definitionEn": "To examine or inspect closely and thoroughly.",
+      "example": "Peer reviewers scrutinize methodology before publishing academic papers."
+    },
+    {
+      "id": "v-26",
+      "word": "curriculum",
+      "ipa": "/kəˈrɪk.jə.ləm/",
+      "category": "Education & Society",
+      "meaningId": "kurikulum",
+      "definitionEn": "The subjects comprising a course of study in a school or college.",
+      "example": "Financial literacy should be integrated into the secondary school curriculum."
+    },
+    {
+      "id": "v-27",
+      "word": "pedagogy",
+      "ipa": "/ˈped.ə.ɡɒdʒ.i/",
+      "category": "Education & Society",
+      "meaningId": "pedagogi / ilmu pengajaran",
+      "definitionEn": "The method and practice of teaching, especially as an academic subject.",
+      "example": "Interactive pedagogy encourages active student participation."
+    },
+    {
+      "id": "v-28",
+      "word": "disparity",
+      "ipa": "/dɪˈspær.ə.ti/",
+      "category": "Education & Society",
+      "meaningId": "kesenjangan / ketimpangan",
+      "definitionEn": "A great difference.",
+      "example": "Broadband subsidies aim to narrow the digital disparity between urban and rural schools."
+    },
+    {
+      "id": "v-29",
+      "word": "affluent",
+      "ipa": "/ˈæf.lu.ənt/",
+      "category": "Economy & Work",
+      "meaningId": "makmur / kaya",
+      "definitionEn": "Having a great deal of money; wealthy.",
+      "example": "Affluent neighborhoods often have greater access to public parks."
+    },
+    {
+      "id": "v-30",
+      "word": "sedentary",
+      "ipa": "/ˈsed.ən.tər.i/",
+      "category": "Health & Lifestyle",
+      "meaningId": "kurang gerak / banyak duduk",
+      "definitionEn": "Tending to spend much time seated; somewhat inactive.",
+      "example": "A sedentary office lifestyle increases the risk of cardiovascular disease."
+    },
+    {
+      "id": "v-31",
+      "word": "prevalent",
+      "ipa": "/ˈprev.əl.ənt/",
+      "category": "Health & Lifestyle",
+      "meaningId": "umum terjadi / meluas",
+      "definitionEn": "Widespread in a particular area or at a particular time.",
+      "example": "Burnout has become increasingly prevalent among remote workers."
+    },
+    {
+      "id": "v-32",
+      "word": "detrimental",
+      "ipa": "/ˌdet.rɪˈmen.təl/",
+      "category": "Health & Lifestyle",
+      "meaningId": "merugikan / berdampak buruk",
+      "definitionEn": "Tending to cause harm.",
+      "example": "Excessive screen time before bed has a detrimental effect on sleep."
+    },
+    {
+      "id": "v-33",
+      "word": "conducive",
+      "ipa": "/kənˈdjuː.sɪv/",
+      "category": "Health & Lifestyle",
+      "meaningId": "kondusif / mendukung",
+      "definitionEn": "Making a certain situation or outcome likely or possible.",
+      "example": "A quiet, well-lit room is conducive to deep concentration."
+    },
+    {
+      "id": "v-34",
+      "word": "infrastructure",
+      "ipa": "/ˈɪn.frəˌstrʌk.tʃər/",
+      "category": "Urbanization & Transport",
+      "meaningId": "infrastruktur",
+      "definitionEn": "The basic physical and organizational structures and facilities needed for society.",
+      "example": "Modernizing rail infrastructure reduces highway congestion."
+    },
+    {
+      "id": "v-35",
+      "word": "congestion",
+      "ipa": "/kənˈdʒes.tʃən/",
+      "category": "Urbanization & Transport",
+      "meaningId": "kemacetan / kepadatan berlebih",
+      "definitionEn": "The state of being overcrowded, especially with traffic.",
+      "example": "Dedicated bus lanes help ease peak-hour traffic congestion."
+    },
+    {
+      "id": "v-36",
+      "word": "pedestrianize",
+      "ipa": "/pəˈdes.tri.ə.naɪz/",
+      "category": "Urbanization & Transport",
+      "meaningId": "menjadikan area khusus pejalan kaki",
+      "definitionEn": "To make a street or area into one where vehicles are not allowed.",
+      "example": "The city council decided to pedestrianize the historic market square."
+    },
+    {
+      "id": "v-37",
+      "word": "amenity",
+      "ipa": "/əˈmiː.nə.ti/",
+      "category": "Urbanization & Transport",
+      "meaningId": "fasilitas umum / kenyamanan",
+      "definitionEn": "A desirable or useful feature or facility of a building or place.",
+      "example": "Local amenities include a library, sports complex, and community clinic."
+    },
+    {
+      "id": "v-38",
+      "word": "controversial",
+      "ipa": "/ˌkɒn.trəˈvɜː.ʃəl/",
+      "category": "Argumentation & Linking",
+      "meaningId": "kontroversial / memicu perdebatan",
+      "definitionEn": "Giving rise or likely to give rise to public disagreement.",
+      "example": "Mandatory retirement ages remain a controversial topic in labor policy."
+    },
+    {
+      "id": "v-39",
+      "word": "unprecedented",
+      "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+      "category": "Argumentation & Linking",
+      "meaningId": "belum pernah terjadi sebelumnya",
+      "definitionEn": "Never done or known before.",
+      "example": "Global cities are experiencing unprecedented rates of demographic aging."
+    },
+    {
+      "id": "v-40",
+      "word": "inevitable",
+      "ipa": "/ɪnˈev.ɪ.tə.bəl/",
+      "category": "Argumentation & Linking",
+      "meaningId": "tak terelakkan",
+      "definitionEn": "Certain to happen; unavoidable.",
+      "example": "Some job displacement is inevitable as artificial intelligence matures."
+    },
+    {
+      "id": "v-41",
+      "word": "paramount",
+      "ipa": "/ˈpær.ə.maʊnt/",
+      "category": "Argumentation & Linking",
+      "meaningId": "paling utama / sangat penting",
+      "definitionEn": "More important than anything else; supreme.",
+      "example": "Data privacy is of paramount importance in digital healthcare."
+    },
+    {
+      "id": "v-42",
+      "word": "advocate",
+      "ipa": "/ˈæd.və.keɪt/",
+      "category": "Argumentation & Linking",
+      "meaningId": "mendukung / menganjurkan",
+      "definitionEn": "To publicly recommend or support.",
+      "example": "Many economists advocate investing in vocational training programs."
+    },
+    {
+      "id": "v-43",
+      "word": "skeptical",
+      "ipa": "/ˈskep.tɪ.kəl/",
+      "category": "Argumentation & Linking",
+      "meaningId": "skeptis / ragu-ragu",
+      "definitionEn": "Not easily convinced; having doubts or reservations.",
+      "example": "Some residents remain skeptical about the long-term benefits of the project."
+    },
+    {
+      "id": "v-44",
+      "word": "undermine",
+      "ipa": "/ˌʌn.dəˈmaɪn/",
+      "category": "Argumentation & Linking",
+      "meaningId": "melemahkan / merusak bertahap",
+      "definitionEn": "To lessen the effectiveness, power, or ability of.",
+      "example": "Misinformation can undermine public trust in scientific institutions."
+    },
+    {
+      "id": "v-45",
+      "word": "foster",
+      "ipa": "/ˈfɒs.tər/",
+      "category": "Education & Society",
+      "meaningId": "menumbuhkan / mendorong perkembangan",
+      "definitionEn": "To encourage or promote the development of.",
+      "example": "Cross-cultural exchange programs foster mutual understanding."
+    },
+    {
+      "id": "v-46",
+      "word": "vulnerable",
+      "ipa": "/ˈvʌl.nər.ə.bəl/",
+      "category": "Environment & Policy",
+      "meaningId": "rentan",
+      "definitionEn": "Susceptible to physical or emotional attack or harm.",
+      "example": "Low-lying coastal settlements are highly vulnerable to rising sea levels."
+    },
+    {
+      "id": "v-47",
+      "word": "intrinsic",
+      "ipa": "/ɪnˈtrɪn.zɪk/",
+      "category": "Psychology & Culture",
+      "meaningId": "intrinsik / hakiki dari dalam",
+      "definitionEn": "Belonging naturally; essential.",
+      "example": "Intrinsic motivation often leads to better long-term learning outcomes than rewards."
+    },
+    {
+      "id": "v-48",
+      "word": "preserve",
+      "ipa": "/prɪˈzɜːv/",
+      "category": "Psychology & Culture",
+      "meaningId": "melestarikan / menjaga",
+      "definitionEn": "To maintain something in its original or existing state.",
+      "example": "Museums play a vital role in preserving indigenous languages and artifacts."
+    },
+    {
+      "id": "v-49",
+      "word": "allocate",
+      "ipa": "/ˈæl.ə.keɪt/",
+      "category": "Economy & Work",
+      "meaningId": "mengalokasikan",
+      "definitionEn": "To distribute resources or duties for a particular purpose.",
+      "example": "The government allocated 15% of its budget to renewable energy subsidies."
+    },
+    {
+      "id": "v-50",
+      "word": "comprehensive",
+      "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
+      "category": "Academic Description",
+      "meaningId": "komprehensif / menyeluruh",
+      "definitionEn": "Complete and including everything that is necessary.",
+      "example": "The agency published a comprehensive review of urban housing policies."
+    },
+    {
+      "id": "v-51",
+      "word": "exacerbate",
+      "ipa": "/ɪɡˈzæs.ə.beɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "memperburuk masalah atau situasi",
+      "definitionEn": "To make a problem, bad situation, or negative feeling worse.",
+      "example": "Unplanned urban sprawl can exacerbate traffic congestion and air pollution."
+    },
+    {
+      "id": "v-52",
+      "word": "alleviate",
+      "ipa": "/əˈliː.vi.eɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "meringankan / meredakan",
+      "definitionEn": "To make suffering, deficiency, or a problem less severe.",
+      "example": "Subsidized public transit helps alleviate financial pressure on low-income commuters."
+    },
+    {
+      "id": "v-53",
+      "word": "proliferate",
+      "ipa": "/prəˈlɪf.ər.eɪt/",
+      "category": "Academic Trends",
+      "meaningId": "berkembang biak / meningkat pesat jumlahnya",
+      "definitionEn": "To increase rapidly in number; multiply.",
+      "example": "Remote-work platforms have proliferated since the adoption of cloud infrastructure."
+    },
+    {
+      "id": "v-54",
+      "word": "plateau",
+      "ipa": "/ˈplæt.əʊ/",
+      "category": "Academic Trends",
+      "meaningId": "mendatar / stabil setelah kenaikan",
+      "definitionEn": "To reach a state of little or no change after a period of activity or progress.",
+      "example": "Smartphone ownership plateaued at approximately 88 percent between 2022 and 2025."
+    },
+    {
+      "id": "v-55",
+      "word": "corroborate",
+      "ipa": "/kəˈrɒb.ə.reɪt/",
+      "category": "Academic Research",
+      "meaningId": "menguatkan / membenarkan bukti atau temuan",
+      "definitionEn": "To confirm or give support to a statement, theory, or finding.",
+      "example": "Subsequent clinical trials corroborated the initial hypothesis regarding sleep quality."
+    },
+    {
+      "id": "v-56",
+      "word": "detrimental",
+      "ipa": "/ˌdet.rɪˈmen.təl/",
+      "category": "Evaluation & Impact",
+      "meaningId": "merugikan / berdampak buruk",
+      "definitionEn": "Tending to cause harm.",
+      "example": "Excessive screen exposure before bedtime has a detrimental effect on circadian rhythms."
+    },
+    {
+      "id": "v-57",
+      "word": "conducive",
+      "ipa": "/kənˈdjuː.sɪv/",
+      "category": "Education & Work",
+      "meaningId": "kondusif / mendukung tercapainya sesuatu",
+      "definitionEn": "Making a certain situation or outcome likely or possible.",
+      "example": "Quiet, well-lit libraries provide an environment conducive to deep concentration."
+    },
+    {
+      "id": "v-58",
+      "word": "unprecedented",
+      "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+      "category": "Academic Description",
+      "meaningId": "belum pernah terjadi sebelumnya",
+      "definitionEn": "Never done or known before.",
+      "example": "Coastal cities face unprecedented challenges due to rising sea levels."
+    },
+    {
+      "id": "v-59",
+      "word": "incentivize",
+      "ipa": "/ɪnˈsen.tɪ.vaɪz/",
+      "category": "Economics & Policy",
+      "meaningId": "memberi insentif / mendorong",
+      "definitionEn": "To motivate or encourage someone to do something through rewards.",
+      "example": "Tax rebates were introduced to incentivize households to install rooftop solar panels."
+    },
+    {
+      "id": "v-60",
+      "word": "disparity",
+      "ipa": "/dɪˈspær.ə.ti/",
+      "category": "Society & Economy",
+      "meaningId": "kesenjangan / perbedaan mencolok",
+      "definitionEn": "A great difference, especially one that is unfair.",
+      "example": "There remains a marked disparity in broadband speed between urban and rural districts."
+    },
+    {
+      "id": "v-61",
+      "word": "indigenous",
+      "ipa": "/ɪnˈdɪdʒ.ɪ.nəs/",
+      "category": "Culture & Ecology",
+      "meaningId": "asli / pribumi / endemik",
+      "definitionEn": "Originating or occurring naturally in a particular place; native.",
+      "example": "Restoring indigenous plant species strengthens local biodiversity against drought."
+    },
+    {
+      "id": "v-62",
+      "word": "obsolete",
+      "ipa": "/ˌɒb.səlˈiːt/",
+      "category": "Technology & Change",
+      "meaningId": "usang / tidak lagi terpakai",
+      "definitionEn": "No longer produced or used; out of date.",
+      "example": "Rapid automation has rendered several manual clerical tasks virtually obsolete."
+    },
+    {
+      "id": "v-63",
+      "word": "pragmatic",
+      "ipa": "/præɡˈmæt.ɪk/",
+      "category": "Evaluation & Argument",
+      "meaningId": "pragmatis / praktis dan realistis",
+      "definitionEn": "Dealing with things sensibly and realistically rather than theoretically.",
+      "example": "A pragmatic energy policy balances decarbonization goals with grid reliability."
+    },
+    {
+      "id": "v-64",
+      "word": "empirical",
+      "ipa": "/ɪmˈpɪr.ɪ.kəl/",
+      "category": "Academic Research",
+      "meaningId": "empiris / berdasarkan pengamatan nyata",
+      "definitionEn": "Based on, concerned with, or verifiable by observation or experience rather than theory.",
+      "example": "Policymakers require empirical evidence before scaling pilot education programs."
+    },
+    {
+      "id": "v-65",
+      "word": "volatile",
+      "ipa": "/ˈvɒl.ə.taɪl/",
+      "category": "Economics & Trends",
+      "meaningId": "bergejolak / mudah berubah drastis",
+      "definitionEn": "Liable to change rapidly and unpredictably, especially for the worse.",
+      "example": "Global commodity markets remained highly volatile throughout the third quarter."
+    },
+    {
+      "id": "v-66",
+      "word": "ambiguous",
+      "ipa": "/æmˈbɪɡ.ju.əs/",
+      "category": "Academic Reading",
+      "meaningId": "ambigu / bermakna ganda",
+      "definitionEn": "Open to more than one interpretation; not having one obvious meaning.",
+      "example": "Survey questions must avoid ambiguous wording that could skew respondents' answers."
+    },
+    {
+      "id": "v-67",
+      "word": "resilient",
+      "ipa": "/rɪˈzɪl.jənt/",
+      "category": "Environment & Society",
+      "meaningId": "tangguh / cepat pulih dari tekanan",
+      "definitionEn": "Able to withstand or recover quickly from difficult conditions.",
+      "example": "Mangrove ecosystems make coastlines far more resilient to storm surges."
+    },
+    {
+      "id": "v-68",
+      "word": "scrutinize",
+      "ipa": "/ˈskruː.tɪ.naɪz/",
+      "category": "Academic Research",
+      "meaningId": "meneliti dengan sangat cermat",
+      "definitionEn": "To examine or inspect closely and thoroughly.",
+      "example": "Peer reviewers scrutinized the statistical methodology before approving publication."
+    },
+    {
+      "id": "v-69",
+      "word": "predominantly",
+      "ipa": "/prɪˈdɒm.ɪ.nənt.li/",
+      "category": "Academic Description",
+      "meaningId": "sebagian besar / terutama",
+      "definitionEn": "Mainly; for the most part.",
+      "example": "In 2010, electricity generation in the region relied predominantly on fossil fuels."
+    },
+    {
+      "id": "v-70",
+      "word": "supersede",
+      "ipa": "/ˌsuː.pəˈsiːd/",
+      "category": "Change & Process",
+      "meaningId": "menggantikan posisi sesuatu yang lama",
+      "definitionEn": "To take the place of a person or thing previously in authority or use.",
+      "example": "Digital streaming services have largely superseded physical optical discs."
+    },
+    {
+      "id": "v-71",
+      "word": "constrain",
+      "ipa": "/kənˈstreɪn/",
+      "category": "Economics & Policy",
+      "meaningId": "membatasi / menghambat ruang gerak",
+      "definitionEn": "To severely restrict the scope, extent, or activity of something.",
+      "example": "Limited municipal budgets often constrain the expansion of suburban rail networks."
+    },
+    {
+      "id": "v-72",
+      "word": "catalyst",
+      "ipa": "/ˈkæt.əl.ɪst/",
+      "category": "Change & Process",
+      "meaningId": "katalisator / pemicu perubahan cepat",
+      "definitionEn": "A person or thing that precipitates an event or change.",
+      "example": "Public investment in high-speed rail acted as a catalyst for regional economic growth."
+    },
+    {
+      "id": "v-73",
+      "word": "ubiquity",
+      "ipa": "/juːˈbɪk.wə.ti/",
+      "category": "Technology & Society",
+      "meaningId": "keberadaan di mana-mana",
+      "definitionEn": "The fact of appearing everywhere or of being very common.",
+      "example": "The ubiquity of contactless payments has reduced cash transactions in retail stores."
+    },
+    {
+      "id": "v-74",
+      "word": "adversely",
+      "ipa": "/ˈæd.vɜːs.li/",
+      "category": "Evaluation & Impact",
+      "meaningId": "secara merugikan / berdampak negatif",
+      "definitionEn": "In a way that prevents success or development; harmfully or unfavorably.",
+      "example": "Prolonged drought adversely affected agricultural yields across the southern basin."
+    },
+    {
+      "id": "v-75",
+      "word": "substantiate",
+      "ipa": "/səbˈstæn.ʃi.eɪt/",
+      "category": "Writing Task 2",
+      "meaningId": "membuktikan dengan argumen/data kuat",
+      "definitionEn": "To provide evidence to support or prove the truth of.",
+      "example": "Candidates should substantiate every main claim in Task 2 with a concrete example."
+    },
+    {
+      "id": "v-76",
+      "word": "correlate strongly with",
+      "ipa": "/ˈkɒr.ə.leɪt ˈstrɒŋ.li wɪð/",
+      "category": "Academic Collocations",
+      "meaningId": "berkorelasi erat dengan",
+      "definitionEn": "To have a close mutual relationship or statistical association with something.",
+      "example": "Higher levels of female educational attainment correlate strongly with lower infant mortality rates."
+    },
+    {
+      "id": "v-77",
+      "word": "it is plausible that",
+      "ipa": "/ɪt ɪz ˈplɔː.zə.bəl ðæt/",
+      "category": "Hedging Devices",
+      "meaningId": "masuk akal / cukup beralasan bahwa",
+      "definitionEn": "A cautious academic hedging phrase used to introduce a reasonable or probable explanation.",
+      "example": "It is plausible that flexible working hours contribute to higher employee retention."
+    },
+    {
+      "id": "v-78",
+      "word": "mitigate the adverse effects of",
+      "ipa": "/ˈmɪt.ɪ.ɡeɪt ði ˈæd.vɜːs ɪˈfekts ɒv/",
+      "category": "Academic Collocations",
+      "meaningId": "memitigasi / mengurangi dampak buruk dari",
+      "definitionEn": "To lessen the severity or harmful consequences of a policy, event, or phenomenon.",
+      "example": "Reforestation initiatives help mitigate the adverse effects of industrial carbon emissions."
+    },
+    {
+      "id": "v-79",
+      "word": "conversely",
+      "ipa": "/ˈkɒn.vɜːs.li/",
+      "category": "Discourse Markers",
+      "meaningId": "sebaliknya / di sisi lain yang berlawanan",
+      "definitionEn": "Introduces a statement or idea that reverses or contrasts directly with the previous one.",
+      "example": "Renewable capacity expanded rapidly in northern Europe; conversely, coal reliance persisted elsewhere."
+    },
+    {
+      "id": "v-80",
+      "word": "by the same token",
+      "ipa": "/baɪ ðə seɪm ˈtəʊ.kən/",
+      "category": "Discourse Markers",
+      "meaningId": "dengan alasan yang sama / demikian pula",
+      "definitionEn": "In the same way or for the same reason; used to introduce a parallel point.",
+      "example": "Employers expect adaptability from staff; by the same token, workers deserve fair training budgets."
+    },
+    {
+      "id": "v-81",
+      "word": "warrant further investigation",
+      "ipa": "/ˈwɒr.ənt ˈfɜː.ðər ɪnˌves.tɪˈɡeɪ.ʃən/",
+      "category": "Academic Collocations",
+      "meaningId": "memerlukan penelitian lebih lanjut",
+      "definitionEn": "To justify or require additional scientific or analytical inquiry.",
+      "example": "The preliminary findings are promising, yet they warrant further investigation across larger cohorts."
+    },
+    {
+      "id": "v-82",
+      "word": "appear to be driven by",
+      "ipa": "/əˈpɪər tuː biː ˈdrɪv.ən baɪ/",
+      "category": "Hedging Devices",
+      "meaningId": "tampaknya dipicu / didorong oleh",
+      "definitionEn": "A cautious analytical construction attributing a trend to an underlying cause without overstating certainty.",
+      "example": "Recent shifts in consumer behavior appear to be driven by heightened environmental awareness."
+    },
+    {
+      "id": "v-83",
+      "word": "notwithstanding",
+      "ipa": "/ˌnɒt.wɪðˈstæn.dɪŋ/",
+      "category": "Discourse Markers",
+      "meaningId": "meskipun demikian / terlepas dari",
+      "definitionEn": "In spite of; nevertheless (formal concessive preposition or adverb).",
+      "example": "Notwithstanding initial budget constraints, the municipal transit upgrade was completed ahead of schedule."
+    }
+  ]
+}

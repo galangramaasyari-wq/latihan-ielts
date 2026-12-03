@@ -1,0 +1,184 @@
+{
+  "rubric": {
+    "criteria": [
+      {
+        "key": "taskAchievement",
+        "name": "Task Achievement / Task Response",
+        "weight": "25%",
+        "focusId": "Ketuntasan menjawab seluruh bagian prompt, kejelasan overview (Task 1) atau posisi argumen (Task 2), serta relevansi bukti/data.",
+        "bandDescriptors": {
+          "6.0": "Menjawab semua bagian tugas meskipun beberapa poin kurang mendalam; overview ada namun data pendukung kadang kurang tepat.",
+          "7.0": "Menjawab seluruh bagian prompt secara jelas; Task 1 menyajikan overview tren utama yang akurat, Task 2 mengembangkan argumen utama yang relevan.",
+          "8.0": "Menjawab seluruh aspek tugas secara komprehensif, tajam, dan terstruktur dengan dukungan data atau contoh yang sangat relevan."
+        }
+      },
+      {
+        "key": "coherenceCohesion",
+        "name": "Coherence and Cohesion",
+        "weight": "25%",
+        "focusId": "Alur logika antarparagraf, pembagian paragraf yang jelas (1 ide pokok per paragraf), serta penggunaan kata hubung dan referensi yang alami.",
+        "bandDescriptors": {
+          "6.0": "Informasi tersusun cukup koheren dengan progresi ide yang jelas, tetapi penggunaan cohesive devices terkadang mekanis atau berulang.",
+          "7.0": "Organisasi informasi logis dengan progresi yang jelas di seluruh esai; tiap paragraf memiliki topik sentral yang tegas.",
+          "8.0": "Alur gagasan mengalir mulus tanpa terasa dipaksakan; pemanfaatan paragraf dan referensi pronomina sangat terampil."
+        }
+      },
+      {
+        "key": "lexicalResource",
+        "name": "Lexical Resource",
+        "weight": "25%",
+        "focusId": "Variasi kosakata akademik, ketepatan kolokasi (collocations), kemampuan parafrase prompt, dan minimnya kesalahan ejaan/pemilihan kata.",
+        "bandDescriptors": {
+          "6.0": "Kosakata memadai untuk membahas topik; mencoba memakai kosakata kurang umum meski sesekali kurang tepat dalam pemilihan kata.",
+          "7.0": "Menggunakan variasi kosakata akademik dan kolokasi yang fleksibel dengan kesadaran gaya bahasa, hanya sesekali terjadi kesalahan minor.",
+          "8.0": "Jangkauan kosakata luas dan presisi untuk menyampaikan nuansa makna secara alami; kesalahan ejaan atau kolokasi sangat jarang."
+        }
+      },
+      {
+        "key": "grammaticalRange",
+        "name": "Grammatical Range and Accuracy",
+        "weight": "25%",
+        "focusId": "Keragaman struktur kalimat sederhana dan kompleks (klausa relatif, kondisional, pasif), ketepatan tenses, dan tanda baca.",
+        "bandDescriptors": {
+          "6.0": "Menggunakan kombinasi kalimat sederhana dan kompleks; kesalahan tata bahasa masih muncul namun tidak menghambat pemahaman.",
+          "7.0": "Menghasilkan beragam struktur kalimat kompleks dengan frekuensi kalimat bebas kesalahan (error-free sentences) yang tinggi.",
+          "8.0": "Menguasai variasi struktur gramatikal secara fleksibel dan akurat; mayoritas besar kalimat sepenuhnya bebas kesalahan."
+        }
+      }
+    ],
+    "bandSamples": [
+      {
+        "band": "Band 6.0 (Kompeten Dasar)",
+        "excerpt": "In 2010, private cars were the highest at 52%, while buses were 28% and rail was 20%. After 15 years, cars went down to 31% and rail went up to 46%. Buses stayed almost the same around 23% to 28%.",
+        "analysis": "Data akurat, tetapi kosakata tren masih repetitif ('went down', 'went up') dan belum mengintegrasikan perbandingan proporsi secara halus."
+      },
+      {
+        "band": "Band 7.5+ (Kompeten Akademik)",
+        "excerpt": "In 2010, private vehicles accounted for the largest share of daily journeys at 52%, compared with 28% for buses and 20% for rail. Over the subsequent fifteen years, car usage fell to 31%, while rail ridership more than doubled to reach 46%.",
+        "analysis": "Menggunakan variasi leksikal akademik ('accounted for', 'subsequent', 'more than doubled') dan struktur klausa perbandingan yang presisi."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "wrt-01",
+      "taskType": "Task 1",
+      "title": "Academic Task 1 — Line Graph: Transportasi Komuter (2010–2025)",
+      "minWords": 150,
+      "prompt": "The chart below shows the percentage of commuters using private cars, public buses, and rail transit in a European city between 2010 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "sampleAnswer": "The data illustrates shifts in commuter transport preferences in a European city from 2010 to 2025. Overall, reliance on private cars declined steadily, whereas rail transit experienced substantial growth to become the dominant mode of travel by the end of the period.\n\nIn 2010, private vehicles accounted for the largest share of daily journeys at 52%, compared with 28% for buses and 20% for rail. Over the subsequent fifteen years, car usage fell to 31%, while rail ridership more than doubled to reach 46%. Meanwhile, bus patronage remained relatively stable, fluctuating slightly between 23% and 28%.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-02",
+      "taskType": "Task 1",
+      "title": "Academic Task 1 — Bar Chart: Sumber Energi Listrik di Empat Negara",
+      "minWords": 150,
+      "prompt": "The bar chart compares the proportion of electricity generated from renewable sources, natural gas, and coal across four countries (Germany, Japan, Brazil, and Australia) in 2024. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "sampleAnswer": "The bar chart compares electricity generation across three energy sources in Germany, Japan, Brazil, and Australia in 2024. Overall, Brazil relied overwhelmingly on renewables, whereas coal remained the largest single contributor in Australia, and natural gas played a prominent role in Japan.\n\nIn Brazil, renewable sources accounted for 82% of power generation, dwarfing natural gas (12%) and coal (6%). Germany also generated a majority of its electricity from renewables at 54%, with coal and gas contributing 26% and 20% respectively. Conversely, coal constituted 48% of Australia's electricity mix, while Japan depended primarily on natural gas (41%) and coal (33%), with renewables making up the remaining 26%.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-03",
+      "taskType": "Task 1",
+      "title": "Academic Task 1 — Process Diagram: Daur Ulang Botol Plastik",
+      "minWords": 150,
+      "prompt": "The diagram illustrates the stages involved in recycling used plastic bottles into new consumer products. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "sampleAnswer": "The diagram outlines the linear and circular stages through which discarded plastic bottles are collected, processed, and remanufactured into new goods. Overall, the process comprises eight main stages, beginning with household collection and culminating in the production of reusable items.\n\nInitially, used bottles are deposited into recycling bins and transported by truck to a sorting facility, where they are separated by polymer type and compressed into dense blocks. These bales are then crushed into small plastic flakes, thoroughly washed to remove impurities, and dried. Subsequently, the clean flakes are melted and extruded into uniform raw pellets, which serve as the feedstock for manufacturing new packaging, textiles, and containers.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-04",
+      "taskType": "Task 1",
+      "title": "Academic Task 1 — Map Comparison: Perubahan Tata Ruang Kampus (2005 vs Sekarang)",
+      "minWords": 150,
+      "prompt": "The two maps illustrate the layout of Greenwood University campus in 2005 and its current configuration. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "sampleAnswer": "The maps depict the transformation of Greenwood University campus between 2005 and the present day. Overall, the campus has undergone substantial modernization, characterized by the replacement of open parking areas with academic buildings and pedestrianized green spaces.\n\nIn 2005, a large surface car park occupied the southern entrance, flanked by two small lecture halls to the west. Today, that parking lot has been removed and replaced by a central landscaped plaza and a multi-story Innovation Hub. Additionally, the former outdoor sports field in the northeast has been redeveloped into a student accommodation complex, while vehicle access has been restricted to a perimeter ring road.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-05",
+      "taskType": "Task 1",
+      "title": "General Training Task 1 — Surat Formal Pengaduan Layanan Transportasi",
+      "minWords": 150,
+      "prompt": "You recently experienced severe delays and poor customer service during an intercity train journey. Write a letter to the railway company manager. In your letter:\n- give details of your journey\n- explain what went wrong\n- state what action you would like the company to take.",
+      "sampleAnswer": "Dear Sir or Madam,\n\nI am writing to express my dissatisfaction with the service I experienced on the 08:15 express train from Bandung to Jakarta on 14 November (Booking Reference: TR-8841).\n\nFirstly, the train departed over ninety minutes late without any prior announcement on the platform or mobile application. Furthermore, the air conditioning in Carriage 4 was malfunctioning throughout the journey, and when passengers requested assistance, the onboard staff were unhelpful and failed to offer alternative seating.\n\nGiven that this delay caused me to miss an important client meeting, I kindly request a full refund of my ticket fare in accordance with your passenger charter. I also urge you to review your communication protocols during service disruptions. I look forward to your prompt response.\n\nYours faithfully,\nGalang Rama",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-06",
+      "taskType": "Task 2",
+      "title": "Task 2 (Advantages/Disadvantages) — Kerja Jarak Jauh & Produktivitas",
+      "minWords": 250,
+      "prompt": "Many organizations now allow employees to work from home several days a week. Do the advantages of remote work outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "sampleAnswer": "Hybrid and remote work arrangements have become widespread across modern workplaces. While working outside a traditional office can occasionally hinder spontaneous team collaboration, I believe its benefits for productivity and employee well-being clearly outweigh the drawbacks.\n\nOn the one hand, physical separation may slow down informal communication and make onboarding new staff more challenging. Nevertheless, structured digital workflows and scheduled video check-ins largely mitigate these issues. On the other hand, eliminating daily commutes saves workers significant time and money while reducing urban traffic congestion. Furthermore, many professionals report deeper concentration when completing analytical tasks in a quiet home environment.\n\nIn conclusion, although remote work requires intentional communication habits, its positive impact on work-life balance and focused output makes it a net advantage.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-07",
+      "taskType": "Task 2",
+      "title": "Task 2 (Opinion / Agree-Disagree) — Subsidi Transportasi Publik vs Jalan Raya",
+      "minWords": 250,
+      "prompt": "Governments should spend more money on improving public transportation rather than building new roads for private cars. To what extent do you agree or disagree?",
+      "sampleAnswer": "Traffic congestion and urban air pollution have prompted fierce debate over how municipalities should allocate transport budgets. I strongly agree that governments ought to prioritize public transit infrastructure over expanding road networks for private vehicles.\n\nBuilding additional highways rarely solves congestion in the long term because of induced demand: wider roads simply encourage more residents to purchase cars, quickly recreating bottlenecks. Conversely, investing in high-capacity rail, bus rapid transit, and integrated feeder networks moves far more commuters per square meter while drastically lowering per-capita carbon emissions. For example, cities that have expanded metro coverage alongside affordable fare caps consistently record higher workforce mobility and cleaner air.\n\nAdmittedly, rural regions with low population density still require well-maintained roads for freight and essential travel. However, within growing metropolitan areas, directing public funds toward reliable mass transit is the most sustainable and equitable solution.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-08",
+      "taskType": "Task 2",
+      "title": "Task 2 (Discussion Both Views) — Pendidikan Universitas Gratis vs Berbayar",
+      "minWords": 250,
+      "prompt": "Some people believe that university education should be free for all students, while others argue that students should pay tuition fees. Discuss both views and give your own opinion.",
+      "sampleAnswer": "Whether higher education should be fully state-funded or partially financed by students remains a contentious policy issue. While universal free tuition promotes social mobility, I believe a means-tested fee model offers a fairer and more sustainable balance.\n\nProponents of tuition-free universities argue that financial barriers prevent talented students from low-income backgrounds from reaching their potential. When higher education is accessible to all, society benefits from a more skilled workforce and reduced economic inequality. Conversely, critics point out that funding universities entirely through taxation places a heavy fiscal burden on governments and forces non-graduates to subsidize degree holders who often earn higher lifetime salaries.\n\nIn my view, governments should provide full scholarships and living stipends for low-income students while asking affluent families to contribute toward tuition. This approach preserves equal opportunity without compromising university research budgets.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-09",
+      "taskType": "Task 2",
+      "title": "Task 2 (Problem & Solution) — Sampah Plastik Kemasan & Konsumsi Modern",
+      "minWords": 250,
+      "prompt": "The amount of single-use plastic waste generated by consumer packaging has reached critical levels. What are the main causes of this problem, and what measures can governments and individuals take to solve it?",
+      "sampleAnswer": "Single-use plastic packaging has become ubiquitous in modern retail, creating severe ecological damage in rivers and oceans. This problem stems primarily from the low production cost of petrochemical plastics and convenience-driven shopping habits, yet it can be mitigated through coordinated regulatory and behavioral changes.\n\nA major driver of plastic pollution is that manufacturers rarely bear the environmental cost of post-consumer waste, making virgin plastic cheaper than recyclable alternatives. Simultaneously, busy urban lifestyles have fueled demand for pre-packaged meals and online deliveries wrapped in multiple layers of film. To reverse this trend, governments should impose extended producer responsibility taxes on non-recyclable packaging and ban unnecessary single-use items. On an individual level, consumers can adopt reusable containers and support bulk-refill stores.\n\nUltimately, curbing plastic waste requires shifting economic incentives for corporations while making sustainable choices convenient for everyday shoppers.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-10",
+      "taskType": "Task 2",
+      "title": "Task 2 (Two-Part Question) — Kecerdasan Buatan (AI) di Dunia Kerja",
+      "minWords": 250,
+      "prompt": "Artificial intelligence is increasingly performing tasks once done by humans. Why is this happening, and is this a positive or negative development for society?",
+      "sampleAnswer": "Rapid advances in machine learning and computing power have enabled artificial intelligence to automate tasks ranging from data entry to medical image analysis. This shift is driven by businesses seeking greater efficiency and accuracy, and I consider it a largely positive development provided workers are supported through the transition.\n\nOrganizations adopt AI primarily because algorithms can process vast datasets in seconds without fatigue, lowering operational costs and minimizing human error. For instance, automated diagnostic tools help doctors detect diseases earlier than traditional screening alone. Although critics rightly warn that routine clerical and manufacturing jobs face displacement, technological revolutions have historically created new categories of skilled employment.\n\nIn conclusion, while governments must invest in lifelong reskilling programs to protect vulnerable workers, AI's capacity to boost productivity and solve complex scientific challenges makes it beneficial overall.",
+      "sampleBand": "Band 7.5 Model",
+      "examinerNotes": "Memiliki overview yang jelas di paragraf pembuka, pengelompokan data logis, dan variasi diksi akademik yang presisi."
+    },
+    {
+      "id": "wrt-11",
+      "taskType": "General Training Task 1 (Semi-Formal Letter)",
+      "title": "General Training Task 1 — Surat Permohonan Cuti Pelatihan kepada Manajer",
+      "minWords": 150,
+      "prompt": "You would like to attend a two-day professional data analytics workshop next month that takes place during your normal working hours.\n\nWrite a letter to your line manager. In your letter:\n- explain what the workshop is about and when it takes place\n- describe how the skills you will learn will benefit your team\n- explain how your regular duties will be covered while you are away",
+      "sampleBand": "8.0",
+      "sampleAnswer": "Dear Ms. Carter,\n\nI am writing to request approval for two days of professional development leave on Thursday 14th and Friday 15th May so that I can attend the Applied Data Automation Workshop hosted by the Regional Analytics Institute.\n\nThe program focuses on streamlining database validation and building automated reporting dashboards. Since our department is currently preparing to migrate quarterly financial records to a unified system, these techniques would enable me to reduce manual verification time and minimize reporting errors across the team.\n\nTo ensure there is no disruption to our workflow during my absence, I will complete all weekly reconciliation checks by Wednesday afternoon. Additionally, Daniel Park has kindly agreed to monitor urgent client inquiries and escalate any priority tickets if needed.\n\nThank you very much for considering my request. I would be happy to share a summary of the workshop materials with the team upon my return.\n\nYours sincerely,\nGalang Asyari",
+      "examinerNotes": "Tone semi-formal sangat konsisten ('Dear Ms. Carter' ditutup dengan 'Yours sincerely'), ketiga poin bullet terjawab lengkap dalam paragraf terpisah dengan kosakata profesional yang alami."
+    },
+    {
+      "id": "wrt-12",
+      "taskType": "General Training Task 1 (Informal Letter)",
+      "title": "General Training Task 1 — Surat Undangan & Rekomendasi Wisata untuk Teman",
+      "minWords": 150,
+      "prompt": "An English-speaking friend is planning to visit your city for four days next month and has asked for advice on where to stay and what to do.\n\nWrite a letter to your friend. In your letter:\n- express how excited you are about the visit\n- recommend a suitable neighborhood or type of accommodation\n- suggest two activities or local places you can explore together",
+      "sampleBand": "8.0",
+      "sampleAnswer": "Hi Liam,\n\nIt was wonderful to hear from you! I am thrilled that you have finally booked your tickets to visit next month—four days will give us plenty of time to catch up properly.\n\nSince you enjoy walking everywhere and trying local cafés, I would recommend staying near the Botanical Quarter. There are several reasonably priced boutique guesthouses right next to the central tram line, which makes getting from the airport effortless and puts you within ten minutes of the historic downtown.\n\nWhile you are here, I would love to take you on a morning cycling tour along the riverside park, followed by lunch at the Old Spice Market where you can sample authentic street food. On Saturday afternoon, we could also visit the Maritime Heritage Museum, which has just opened a fascinating interactive gallery.\n\nLet me know your flight arrival time so I can meet you at the station.\n\nWarm wishes,\nGalang",
+      "examinerNotes": "Gaya bahasa informal hangat dan natural ('Hi Liam', 'Warm wishes', kontraksi dan frasa idiomatik yang tepat), mencakup seluruh 3 instruksi soal secara seimbang."
+    }
+  ]
+}

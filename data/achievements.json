@@ -1,0 +1,102 @@
+{
+  "achievements": [
+    {
+      "id": "ach-first-step",
+      "title": "First Step",
+      "description": "Memulai perjalanan belajar di IELTS Academy",
+      "xpReward": 20,
+      "condition": "always"
+    },
+    {
+      "id": "ach-vocab-5",
+      "title": "Word Collector",
+      "description": "Melatih minimal 5 kosakata dengan SRS",
+      "xpReward": 50,
+      "condition": "vocab_5"
+    },
+    {
+      "id": "ach-vocab-25",
+      "title": "Lexicon Builder",
+      "description": "Melatih minimal 25 kosakata akademik",
+      "xpReward": 120,
+      "condition": "vocab_25"
+    },
+    {
+      "id": "ach-lesson-5",
+      "title": "Dedicated Scholar",
+      "description": "Menyelesaikan 5 modul pembelajaran kurikulum",
+      "xpReward": 80,
+      "condition": "lesson_5"
+    },
+    {
+      "id": "ach-grammar-5",
+      "title": "Syntax Master",
+      "description": "Menyelesaikan 5 topik latihan Grammar Lab",
+      "xpReward": 90,
+      "condition": "grammar_5"
+    },
+    {
+      "id": "ach-reading-3",
+      "title": "Analytical Reader",
+      "description": "Menyelesaikan 3 bacaan Reading Lab",
+      "xpReward": 90,
+      "condition": "reading_3"
+    },
+    {
+      "id": "ach-listening-3",
+      "title": "Sharp Ear",
+      "description": "Menyelesaikan 3 paket latihan Listening Lab",
+      "xpReward": 90,
+      "condition": "listening_3"
+    },
+    {
+      "id": "ach-writer",
+      "title": "Essay Builder",
+      "description": "Menyimpan minimal 1 draf Writing",
+      "xpReward": 60,
+      "condition": "writing_1"
+    },
+    {
+      "id": "ach-mock",
+      "title": "Test Taker",
+      "description": "Menyelesaikan 1 simulasi Mock Test",
+      "xpReward": 100,
+      "condition": "mock_1"
+    },
+    {
+      "id": "ach-mock-3",
+      "title": "Band 8 Contender",
+      "description": "Menyelesaikan 3 simulasi penuh Mock Test",
+      "xpReward": 200,
+      "condition": "mock_3"
+    },
+    {
+      "id": "ach-placement",
+      "title": "Diagnostic Navigator",
+      "description": "Menyelesaikan tes penempatan level (Placement Test)",
+      "xpReward": 40,
+      "condition": "placement_1"
+    },
+    {
+      "id": "ach-speaking-5",
+      "title": "Articulate Speaker",
+      "description": "Menyelesaikan minimal 5 sesi latihan Speaking Studio",
+      "xpReward": 90,
+      "condition": "speaking_5"
+    },
+    {
+      "id": "ach-vocab-50",
+      "title": "Academic Wordsmith",
+      "description": "Melatih minimal 50 kosakata akademik dengan SRS",
+      "xpReward": 180,
+      "condition": "vocab_50"
+    },
+    {
+      "id": "ach-lesson-15",
+      "title": "Curriculum Veteran",
+      "description": "Menyelesaikan 15 modul pembelajaran kurikulum",
+      "xpReward": 160,
+      "condition": "lesson_15"
+    }
+  ]
+}
