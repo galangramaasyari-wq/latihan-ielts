@@ -140,11 +140,23 @@ const ROUTE_CONTEXT_HINTS = {
   }
 };
 
+function cleanTextForSpeech(raw) {
+  return String(raw || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/^[\-\*•]\s+/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 class GeminiIeltsAssistant {
   constructor() {
     this.isOpen = false;
     this.isLoading = false;
     this.showSettings = false;
+    this.isSpeaking = false;
     this.currentRoute = 'dashboard';
     this.messages = [];
   }
@@ -173,7 +185,8 @@ class GeminiIeltsAssistant {
       apiKey: ai.apiKey || '',
       model: ai.model || 'gemini-3.5-flash-lite',
       customModel: ai.customModel || '',
-      responseLang: ai.responseLang || 'id'
+      responseLang: ai.responseLang || 'id',
+      autoSpeak: Boolean(ai.autoSpeak)
     };
   }
 
@@ -185,10 +198,74 @@ class GeminiIeltsAssistant {
     return cfg.model || 'gemini-3.5-flash-lite';
   }
 
+  stopSpeaking() {
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+    this.isSpeaking = false;
+    this.syncVoiceControls();
+  }
+
+  speakReply(text) {
+    const cfg = this.getAiConfig();
+    if (!cfg.autoSpeak || !cfg.enabled) return;
+    if (!('speechSynthesis' in window)) return;
+
+    const clean = cleanTextForSpeech(text);
+    if (!clean) return;
+
+    this.stopSpeaking();
+
+    const utterance = new SpeechSynthesisUtterance(clean.slice(0, 1800));
+    utterance.lang = cfg.responseLang === 'en' ? 'en-GB' : 'id-ID';
+    utterance.rate = 0.98;
+
+    utterance.onstart = () => {
+      this.isSpeaking = true;
+      this.syncVoiceControls();
+    };
+    utterance.onend = () => {
+      this.isSpeaking = false;
+      this.syncVoiceControls();
+    };
+    utterance.onerror = () => {
+      this.isSpeaking = false;
+      this.syncVoiceControls();
+    };
+
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      this.isSpeaking = false;
+      this.syncVoiceControls();
+    }
+  }
+
+  syncVoiceControls() {
+    const cfg = this.getAiConfig();
+    const autoBtn = document.getElementById('ai-autospeak-btn');
+    const stopBtn = document.getElementById('ai-stop-speak-btn');
+    const autoCheckbox = document.getElementById('ai-autospeak-input');
+
+    if (autoBtn) {
+      autoBtn.textContent = cfg.autoSpeak ? '🔊' : '🔇';
+      autoBtn.title = cfg.autoSpeak
+        ? 'Mode Selalu Bicara AI: AKTIF (klik untuk matikan)'
+        : 'Mode Selalu Bicara AI: NONAKTIF (klik untuk aktifkan)';
+    }
+    if (stopBtn) {
+      stopBtn.classList.toggle('hidden', !this.isSpeaking);
+    }
+    if (autoCheckbox) {
+      autoCheckbox.checked = cfg.autoSpeak;
+    }
+  }
+
   injectUI() {
     if (document.getElementById('ai-assistant-root')) return;
 
-    // 1. Add toggle switch inside Topbar
     const topbarRight = document.querySelector('.topbar-right');
     if (topbarRight) {
       const toggleWrap = document.createElement('label');
@@ -202,7 +279,6 @@ class GeminiIeltsAssistant {
       topbarRight.insertBefore(toggleWrap, topbarRight.firstChild);
     }
 
-    // 2. Inject Floating Action Button & Drawer Panel
     const root = document.createElement('div');
     root.id = 'ai-assistant-root';
     root.innerHTML = `
@@ -224,6 +300,8 @@ class GeminiIeltsAssistant {
             </div>
           </div>
           <div class="ai-header-actions">
+            <button id="ai-autospeak-btn" class="icon-btn ai-sm-btn" type="button" title="Mode Selalu Bicara AI">🔇</button>
+            <button id="ai-stop-speak-btn" class="icon-btn ai-sm-btn hidden" type="button" title="Hentikan Suara AI">⏹️</button>
             <button id="ai-settings-toggle-btn" class="icon-btn ai-sm-btn" type="button" title="Pengaturan API Key & Model Gemini">⚙️</button>
             <button id="ai-clear-chat-btn" class="icon-btn ai-sm-btn" type="button" title="Bersihkan Riwayat Percakapan">🗑️</button>
             <button id="ai-power-off-btn" class="icon-btn ai-sm-btn" type="button" title="Matikan Asisten AI">⏻</button>
@@ -264,6 +342,13 @@ class GeminiIeltsAssistant {
             </select>
           </div>
 
+          <div class="ai-field">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="ai-autospeak-input" style="width:16px;height:16px;" />
+              <span>Mode Bicara AI (Selalu bacakan balasan AI otomatis)</span>
+            </label>
+          </div>
+
           <div class="ai-settings-footer">
             <button type="button" id="ai-save-settings-btn" class="btn btn-primary" style="width:100%;min-height:40px;">Simpan Konfigurasi</button>
           </div>
@@ -289,6 +374,7 @@ class GeminiIeltsAssistant {
     this.addWelcomeMessage();
     this.populateSettingsForm();
     this.renderQuickPrompts();
+    this.syncVoiceControls();
   }
 
   addWelcomeMessage() {
@@ -312,11 +398,32 @@ class GeminiIeltsAssistant {
         s.ai.enabled = enabled;
       });
       if (!enabled) {
+        this.stopSpeaking();
         this.closeDrawer();
         showToast('Asisten AI dinonaktifkan. Anda dapat mengaktifkannya kembali kapan saja di bilah atas.', 'info');
       } else {
         showToast('Asisten AI aktif dan siap menemani belajar!', 'success');
       }
+    });
+
+    document.getElementById('ai-autospeak-btn')?.addEventListener('click', () => {
+      const nextVal = !this.getAiConfig().autoSpeak;
+      store.update(s => {
+        s.ai = s.ai || {};
+        s.ai.autoSpeak = nextVal;
+      });
+      if (!nextVal) this.stopSpeaking();
+      this.syncVoiceControls();
+      showToast(
+        nextVal
+          ? 'Mode Bicara AI diaktifkan: balasan AI akan dibacakan otomatis.'
+          : 'Mode Bicara AI dimatikan.',
+        'info'
+      );
+    });
+
+    document.getElementById('ai-stop-speak-btn')?.addEventListener('click', () => {
+      this.stopSpeaking();
     });
 
     document.getElementById('ai-fab-btn')?.addEventListener('click', () => {
@@ -327,6 +434,7 @@ class GeminiIeltsAssistant {
     document.getElementById('ai-close-drawer-btn')?.addEventListener('click', () => this.closeDrawer());
 
     document.getElementById('ai-power-off-btn')?.addEventListener('click', () => {
+      this.stopSpeaking();
       store.update(s => {
         s.ai = s.ai || {};
         s.ai.enabled = false;
@@ -358,6 +466,7 @@ class GeminiIeltsAssistant {
       const model = document.getElementById('ai-model-select')?.value || 'gemini-3.5-flash-lite';
       const customModel = document.getElementById('ai-custom-model-input')?.value.trim() || '';
       const responseLang = document.getElementById('ai-lang-select')?.value || 'id';
+      const autoSpeak = Boolean(document.getElementById('ai-autospeak-input')?.checked);
 
       store.update(s => {
         s.ai = {
@@ -366,16 +475,20 @@ class GeminiIeltsAssistant {
           apiKey,
           model,
           customModel,
-          responseLang
+          responseLang,
+          autoSpeak
         };
       });
 
+      if (!autoSpeak) this.stopSpeaking();
       this.toggleSettings(false);
       this.syncVisibility();
+      this.syncVoiceControls();
       showToast(`Konfigurasi disimpan! Model aktif: ${this.getEffectiveModel()}`, 'success');
     });
 
     document.getElementById('ai-clear-chat-btn')?.addEventListener('click', () => {
+      this.stopSpeaking();
       this.addWelcomeMessage();
       showToast('Riwayat percakapan AI dibersihkan.', 'info');
     });
@@ -406,12 +519,14 @@ class GeminiIeltsAssistant {
     const cusInp = document.getElementById('ai-custom-model-input');
     const cusWrap = document.getElementById('ai-custom-model-wrap');
     const langSel = document.getElementById('ai-lang-select');
+    const autoInp = document.getElementById('ai-autospeak-input');
 
     if (keyInp) keyInp.value = cfg.apiKey;
     if (modSel) modSel.value = cfg.model;
     if (cusInp) cusInp.value = cfg.customModel;
     if (cusWrap) cusWrap.classList.toggle('hidden', cfg.model !== 'custom');
     if (langSel) langSel.value = cfg.responseLang;
+    if (autoInp) autoInp.checked = cfg.autoSpeak;
   }
 
   toggleSettings(forceState) {
@@ -451,6 +566,7 @@ class GeminiIeltsAssistant {
 
     if (modelPill) modelPill.textContent = this.getEffectiveModel();
     if (keyWarn) keyWarn.classList.toggle('hidden', Boolean(cfg.apiKey));
+    this.syncVoiceControls();
   }
 
   renderQuickPrompts() {
@@ -479,19 +595,16 @@ class GeminiIeltsAssistant {
       `Halaman Aktif Saat Ini: ${routeInfo.title} (#${this.currentRoute}).`
     ];
 
-    // Capture live writing draft if user is on Writing Studio
     const writingEditor = document.getElementById('writing-editor');
     if (this.currentRoute === 'writing' && writingEditor && writingEditor.value.trim()) {
       parts.push(`Draf Tulisan Pengguna di Editor Writing Studio saat ini:\n"""\n${writingEditor.value.trim().slice(0, 3500)}\n"""`);
     }
 
-    // Capture live speaking transcript if user is on Speaking Studio
     const spkTranscript = document.getElementById('spk-transcript-input');
     if (this.currentRoute === 'speaking' && spkTranscript && spkTranscript.value.trim()) {
       parts.push(`Transkrip Jawaban Speaking Pengguna saat ini:\n"""\n${spkTranscript.value.trim().slice(0, 3500)}\n"""`);
     }
 
-    // Capture visible passage/question text snippet on Reading/Listening/Grammar/Speaking
     const mainEl = document.getElementById('main-content');
     if (mainEl && ['reading', 'listening', 'grammar', 'speaking', 'vocabulary', 'curriculum'].includes(this.currentRoute)) {
       const snippet = mainEl.innerText.replace(/\s+/g, ' ').trim().slice(0, 1400);
@@ -526,14 +639,10 @@ class GeminiIeltsAssistant {
 
   formatMarkdownBasic(text) {
     let html = escapeHtml(text);
-    // Bold **text**
     html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    // Inline code `code`
     html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-    // Bullet lines
     html = html.replace(/^[\-\*]\s+(.+)$/gm, '<li>$1</li>');
     html = html.replace(/(<li>.*<\/li>\n?)+/g, match => `<ul>${match}</ul>`);
-    // Paragraphs / line breaks
     html = html.replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br/>');
     return `<p>${html}</p>`;
   }
@@ -575,6 +684,7 @@ class GeminiIeltsAssistant {
       return;
     }
 
+    this.stopSpeaking();
     this.messages.push({ role: 'user', text: userText });
     this.isLoading = true;
     this.renderMessages();
@@ -585,7 +695,6 @@ class GeminiIeltsAssistant {
     const modelId = this.getEffectiveModel();
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
 
-    // Build conversation history (exclude welcome greeting and error notices)
     const historyContents = this.messages
       .slice(1)
       .filter(m => !m.isError)
@@ -625,6 +734,7 @@ class GeminiIeltsAssistant {
           .trim() || 'Maaf, saya tidak menerima teks respons dari model. Silakan coba lagi.';
 
       this.messages.push({ role: 'assistant', text: replyText });
+      this.speakReply(replyText);
     } catch (err) {
       this.messages.push({
         role: 'assistant',
