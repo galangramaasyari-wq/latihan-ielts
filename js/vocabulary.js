@@ -1,8 +1,7 @@
 import { store } from './storage.js';
-import { addXp, touchStreak, logStudyMinutes } from './gamification.js';
+import { touchStreak, logStudyMinutes } from './gamification.js';
 import { evaluateAchievements } from './achievements.js';
 import { escapeHtml, showToast } from './utils.js';
-import { updateDailyQuestProgress } from './quests.js';
 
 const DAY_MS = 86400000;
 
@@ -328,12 +327,22 @@ export function renderVocabulary(container, appData, { refresh }) {
       store.update(s => {
         s.progress.vocabProgress = s.progress.vocabProgress || {};
         s.progress.vocabProgress[current.id] = entry;
+        s.gamification = s.gamification || { xp: 0, streak: 0, bestStreak: 0 };
+        s.gamification.xp = (Number(s.gamification.xp) || 0) + xp;
+        if (s.quests?.weekly && !s.quests.weekly.claimed) {
+          s.quests.weekly.currentXp = (Number(s.quests.weekly.currentXp) || 0) + xp;
+        }
+        if (Array.isArray(s.quests?.daily)) {
+          s.quests.daily.forEach(q => {
+            if (q.id === 'vocab' || q.route === 'vocabulary') {
+              q.current = Math.min(Number(q.target) || 1, (Number(q.current) || 0) + 1);
+            }
+          });
+        }
       });
 
       touchStreak();
-      addXp(xp);
-      logStudyMinutes(1, 0);
-      updateDailyQuestProgress('vocab', 1);
+      logStudyMinutes(1, xp);
       evaluateAchievements(appData.achievements);
 
       const labelMap = { again: 'Lupa', hard: 'Sulit', good: 'Baik', easy: 'Mudah' };
