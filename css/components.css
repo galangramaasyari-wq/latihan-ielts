@@ -723,7 +723,10 @@
     font-size: 0.86rem;
   }
   .ai-switch-label { display: none; }
-  .ai-topbar-toggle { padding: 4px 8px; min-height: 36px; }
+  .ai-topbar-toggle { padding: 4px 8px; min-height: 36px; gap: 5px; }
+  .ai-switch-slider { width: 30px; height: 17px; }
+  .ai-switch-slider::after { width: 12px; height: 12px; top: 2.5px; left: 2.5px; }
+  .ai-topbar-toggle input:checked + .ai-switch-slider::after { transform: translateX(13px); }
   .ai-drawer {
     width: 100vw;
     border-left: none;
@@ -790,3 +793,6 @@
 .text-insight strong { display: block; font-size: 1.05rem; }
 .word-ok { color: var(--color-success); font-weight: 700; }
 .word-low { color: var(--color-warning); font-weight: 700; }
+```[cite: 21]
+
+Kalau `css/components.css` sudah ditimpa dan dicek di HP, beri tahu saja agar kita lanjut ke **Langkah 2 (Panel / Drawer & Tombol AI di HP)**!
