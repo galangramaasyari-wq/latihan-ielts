@@ -255,6 +255,3 @@ async function bootstrap() {
 }
 
 bootstrap();
-```[cite: 5, 10]
-
-Silakan salin, simpan `js/app.js`, lalu muat ulang halaman di browser dan kabari hasilnya.
