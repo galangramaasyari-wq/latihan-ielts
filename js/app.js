@@ -26,6 +26,9 @@ import {
   getCurrentUser
 } from './supabase-sync.js';
 
+// Ubah ke false jika suatu saat ingin mengembalikan mode bebas akses tanpa login
+const REQUIRE_LOGIN = true;
+
 let APP_DATA = {};
 let activeRouter = null;
 
@@ -67,6 +70,90 @@ function updateAuthButtonUI(user) {
   const labelEl = document.getElementById('auth-btn-label');
   if (!labelEl) return;
   labelEl.textContent = user ? (user.email?.split('@')[0] || 'Akun') : 'Masuk';
+}
+
+function renderLoginWall(mainContainer) {
+  setActiveNav('dashboard', 'Masuk Diperlukan');
+
+  mainContainer.innerHTML = `
+    <div class="card" style="max-width:460px;margin:24px auto;">
+      <h2 style="margin-bottom:8px;">🔐 Login Wajib untuk Mengakses IELTS Academy</h2>
+      <p style="margin-bottom:16px;opacity:0.85;">
+        Silakan masuk atau daftar akun terlebih dahulu agar progres belajar Anda tersimpan aman di cloud.
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button id="wall-tab-login" type="button" class="btn btn-primary">Masuk</button>
+        <button id="wall-tab-register" type="button" class="btn btn-secondary">Daftar Baru</button>
+      </div>
+      <form id="wall-auth-form" style="display:flex;flex-direction:column;gap:10px;">
+        <div id="wall-name-wrapper" style="display:none;">
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Nama Panggilan</span>
+            <input id="wall-name-input" type="text" placeholder="Contoh: Galang" style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+          </label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:4px;">
+          <span>Email</span>
+          <input id="wall-email-input" type="email" placeholder="nama@email.com" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;">
+          <span>Password</span>
+          <input id="wall-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+        </label>
+        <button id="wall-submit-btn" type="submit" class="btn btn-primary" style="margin-top:6px;">Masuk</button>
+      </form>
+    </div>
+  `;
+
+  let isRegister = false;
+  const tabLogin = document.getElementById('wall-tab-login');
+  const tabRegister = document.getElementById('wall-tab-register');
+  const nameWrapper = document.getElementById('wall-name-wrapper');
+  const nameInput = document.getElementById('wall-name-input');
+  const submitBtn = document.getElementById('wall-submit-btn');
+
+  const syncModeUI = () => {
+    tabLogin.className = `btn ${!isRegister ? 'btn-primary' : 'btn-secondary'}`;
+    tabRegister.className = `btn ${isRegister ? 'btn-primary' : 'btn-secondary'}`;
+    nameWrapper.style.display = isRegister ? 'block' : 'none';
+    nameInput.required = isRegister;
+    submitBtn.textContent = isRegister ? 'Buat Akun' : 'Masuk';
+  };
+
+  tabLogin?.addEventListener('click', () => {
+    isRegister = false;
+    syncModeUI();
+  });
+
+  tabRegister?.addEventListener('click', () => {
+    isRegister = true;
+    syncModeUI();
+  });
+
+  document.getElementById('wall-auth-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = document.getElementById('wall-email-input')?.value?.trim() || '';
+    const password = document.getElementById('wall-password-input')?.value || '';
+    const displayName = nameInput?.value?.trim() || '';
+
+    submitBtn.disabled = true;
+    try {
+      if (isRegister) {
+        const res = await signUpWithEmail(email, password, displayName);
+        if (res?.session) {
+          showToast('Akun berhasil dibuat dan langsung masuk!', 'success');
+        } else {
+          showToast('Pendaftaran berhasil! Cek email kamu untuk konfirmasi akun.', 'info');
+        }
+      } else {
+        await signInWithEmail(email, password);
+      }
+    } catch (err) {
+      showToast(err.message || 'Autentikasi gagal.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
 }
 
 function openAuthModal() {
@@ -182,6 +269,14 @@ function openAuthModal() {
   renderForm();
 }
 
+function renderProtectedApp(main) {
+  if (!store.getState().profile?.onboarded) {
+    renderOnboardingModal(() => activeRouter.resolve());
+  } else {
+    activeRouter.resolve();
+  }
+}
+
 async function bootstrap() {
   injectIcons();
   document.getElementById('modal-close-btn')?.addEventListener('click', closeModal);
@@ -224,6 +319,10 @@ async function bootstrap() {
   aiAssistant.init();
 
   activeRouter = new Router(routes, (route, def) => {
+    if (REQUIRE_LOGIN && !getCurrentUser()) {
+      renderLoginWall(main);
+      return;
+    }
     setActiveNav(route, def.title);
     aiAssistant.setRoute(route);
     def.render(main);
@@ -236,15 +335,19 @@ async function bootstrap() {
 
   await initSupabaseSync(user => {
     updateAuthButtonUI(user);
-    if (activeRouter && store.getState().profile?.onboarded) {
-      activeRouter.resolve();
+    if (REQUIRE_LOGIN && !user) {
+      renderLoginWall(main);
+      return;
+    }
+    if (activeRouter) {
+      renderProtectedApp(main);
     }
   });
 
-  if (!store.getState().profile?.onboarded) {
-    renderOnboardingModal(() => activeRouter.resolve());
+  if (!REQUIRE_LOGIN || getCurrentUser()) {
+    renderProtectedApp(main);
   } else {
-    activeRouter.resolve();
+    renderLoginWall(main);
   }
 
   showToast('IELTS Academy siap digunakan!', 'success');
@@ -254,4 +357,4 @@ async function bootstrap() {
   }
 }
 
-bootstrap()
+bootstrap();
