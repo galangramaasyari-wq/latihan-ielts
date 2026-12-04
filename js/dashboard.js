@@ -115,7 +115,7 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
         <div>
           <h2 class="card-title">🎯 Daily Quest & Target Mingguan</h2>
           <p style="font-size:0.88rem;color:var(--color-text-muted);margin-top:2px;">
-            Selesaikan misi harian dan target mingguan untuk mengklaim bonus XP (otomatis tersimpan ke cloud).
+            Klik misi untuk langsung menuju modul latihannya dan klaim bonus XP setelah selesai.
           </p>
         </div>
       </div>
@@ -124,15 +124,23 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
         ${dailyQuests.map(q => {
           const done = (Number(q.current) || 0) >= (Number(q.target) || 1);
           const pct = Math.min(100, Math.round(((Number(q.current) || 0) / Math.max(1, Number(q.target) || 1)) * 100));
-          let actionHtml = `<span style="font-size:0.82rem;color:var(--color-text-muted);white-space:nowrap;">+${q.rewardXp} XP</span>`;
+          const targetRoute = q.route || 'dashboard';
+          const actionText = q.actionLabel || 'Mulai →';
+
+          let actionHtml = `
+            <button type="button" class="btn btn-secondary" data-quick-route="${escapeHtml(targetRoute)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">
+              ${escapeHtml(actionText)} (+${q.rewardXp} XP)
+            </button>
+          `;
           if (q.claimed) {
-            actionHtml = `<span style="font-size:0.82rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Diklaim</span>`;
+            actionHtml = `<span style="font-size:0.82rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Diklaim (+${q.rewardXp} XP)</span>`;
           } else if (done) {
             actionHtml = `<button type="button" class="btn btn-primary" data-claim-daily="${escapeHtml(q.id)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">Klaim +${q.rewardXp} XP</button>`;
           }
+
           return `
             <div style="padding:10px 12px;border:1px solid var(--color-border, #e2e8f0);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <div style="flex:1;min-width:200px;">
+              <div style="flex:1;min-width:200px;cursor:pointer;" data-quick-route="${escapeHtml(targetRoute)}" title="Klik untuk menuju modul">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                   <strong style="font-size:0.92rem;">${escapeHtml(q.icon)} ${escapeHtml(q.title)}</strong>
                   <span style="font-size:0.82rem;color:var(--color-text-muted);">${q.current}/${q.target}</span>
@@ -162,7 +170,7 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
             ? `<span style="font-size:0.84rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Bonus +${weeklyQuest.rewardXp} XP Diklaim</span>`
             : weeklyDone
               ? `<button type="button" id="claim-weekly-btn" class="btn btn-primary" style="padding:6px 12px;font-size:0.85rem;white-space:nowrap;">Klaim +${weeklyQuest.rewardXp} XP</button>`
-              : `<span style="font-size:0.82rem;color:var(--color-text-muted);white-space:nowrap;">Bonus +${weeklyQuest.rewardXp} XP</span>`
+              : `<button type="button" class="btn btn-secondary" data-quick-route="${escapeHtml(next.route)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">Kejar XP → (+${weeklyQuest.rewardXp} XP)</button>`
           }
         </div>
       </div>
@@ -245,8 +253,8 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
     </div>
   `;
 
-  container.querySelectorAll('[data-quick-route]').forEach(btn => {
-    btn.addEventListener('click', () => navigate(btn.getAttribute('data-quick-route')));
+  container.querySelectorAll('[data-quick-route]').forEach(el => {
+    el.addEventListener('click', () => navigate(el.getAttribute('data-quick-route')));
   });
 
   container.querySelectorAll('[data-claim-daily]').forEach(btn => {
