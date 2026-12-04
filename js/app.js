@@ -21,6 +21,8 @@ import {
   initSupabaseSync,
   signInWithEmail,
   signUpWithEmail,
+  sendPasswordReset,
+  updateAccountPassword,
   signOutAccount,
   pushUserProgressNow,
   getCurrentUser
@@ -72,6 +74,53 @@ function updateAuthButtonUI(user) {
   labelEl.textContent = user ? (user.email?.split('@')[0] || 'Akun') : 'Masuk';
 }
 
+function openNewPasswordModal() {
+  openModal(
+    'Buat Password Baru',
+    `
+      <form id="new-password-form" style="display:flex;flex-direction:column;gap:10px;">
+        <p style="font-size:0.9rem;opacity:0.85;">
+          Masukkan password baru untuk akun Anda (minimal 6 karakter).
+        </p>
+        <label style="display:flex;flex-direction:column;gap:4px;">
+          <span>Password Baru</span>
+          <input id="new-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;">
+          <span>Konfirmasi Password Baru</span>
+          <input id="confirm-password-input" type="password" minlength="6" placeholder="Ulangi password baru" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+        </label>
+        <button id="save-new-password-btn" type="submit" class="btn btn-primary" style="margin-top:6px;">
+          Simpan Password Baru
+        </button>
+      </form>
+    `
+  );
+
+  document.getElementById('new-password-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('save-new-password-btn');
+    const pw = document.getElementById('new-password-input')?.value || '';
+    const confirmPw = document.getElementById('confirm-password-input')?.value || '';
+
+    if (pw !== confirmPw) {
+      showToast('Konfirmasi password tidak cocok.', 'error');
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    try {
+      await updateAccountPassword(pw);
+      closeModal();
+      showToast('Password berhasil diperbarui!', 'success');
+    } catch (err) {
+      showToast(err.message || 'Gagal memperbarui password.', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+}
+
 function renderLoginWall(mainContainer) {
   setActiveNav('dashboard', 'Masuk Diperlukan');
 
@@ -96,55 +145,102 @@ function renderLoginWall(mainContainer) {
           <span>Email</span>
           <input id="wall-email-input" type="email" placeholder="nama@email.com" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
         </label>
-        <label style="display:flex;flex-direction:column;gap:4px;">
-          <span>Password</span>
-          <input id="wall-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
-        </label>
+        <div id="wall-password-wrapper">
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Password</span>
+            <input id="wall-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+          </label>
+        </div>
         <button id="wall-submit-btn" type="submit" class="btn btn-primary" style="margin-top:6px;">Masuk</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:0.9rem;">
+          <button id="wall-forgot-btn" type="button" style="background:none;border:none;color:var(--color-primary, #2563eb);cursor:pointer;padding:0;text-decoration:underline;">
+            Lupa Password?
+          </button>
+          <button id="wall-back-login-btn" type="button" style="display:none;background:none;border:none;color:var(--color-primary, #2563eb);cursor:pointer;padding:0;text-decoration:underline;">
+            Kembali ke Masuk
+          </button>
+        </div>
       </form>
     </div>
   `;
 
-  let isRegister = false;
+  // 'login' | 'register' | 'reset'
+  let mode = 'login';
   const tabLogin = document.getElementById('wall-tab-login');
   const tabRegister = document.getElementById('wall-tab-register');
   const nameWrapper = document.getElementById('wall-name-wrapper');
   const nameInput = document.getElementById('wall-name-input');
+  const passwordWrapper = document.getElementById('wall-password-wrapper');
+  const passwordInput = document.getElementById('wall-password-input');
   const submitBtn = document.getElementById('wall-submit-btn');
+  const forgotBtn = document.getElementById('wall-forgot-btn');
+  const backLoginBtn = document.getElementById('wall-back-login-btn');
 
   const syncModeUI = () => {
-    tabLogin.className = `btn ${!isRegister ? 'btn-primary' : 'btn-secondary'}`;
+    const isRegister = mode === 'register';
+    const isReset = mode === 'reset';
+
+    tabLogin.className = `btn ${mode === 'login' ? 'btn-primary' : 'btn-secondary'}`;
     tabRegister.className = `btn ${isRegister ? 'btn-primary' : 'btn-secondary'}`;
+
     nameWrapper.style.display = isRegister ? 'block' : 'none';
     nameInput.required = isRegister;
-    submitBtn.textContent = isRegister ? 'Buat Akun' : 'Masuk';
+
+    passwordWrapper.style.display = isReset ? 'none' : 'block';
+    passwordInput.required = !isReset;
+
+    forgotBtn.style.display = isReset ? 'none' : 'inline';
+    backLoginBtn.style.display = isReset ? 'inline' : 'none';
+
+    if (isRegister) {
+      submitBtn.textContent = 'Buat Akun';
+    } else if (isReset) {
+      submitBtn.textContent = 'Kirim Link Reset Password';
+    } else {
+      submitBtn.textContent = 'Masuk';
+    }
   };
 
   tabLogin?.addEventListener('click', () => {
-    isRegister = false;
+    mode = 'login';
     syncModeUI();
   });
 
   tabRegister?.addEventListener('click', () => {
-    isRegister = true;
+    mode = 'register';
+    syncModeUI();
+  });
+
+  forgotBtn?.addEventListener('click', () => {
+    mode = 'reset';
+    syncModeUI();
+  });
+
+  backLoginBtn?.addEventListener('click', () => {
+    mode = 'login';
     syncModeUI();
   });
 
   document.getElementById('wall-auth-form')?.addEventListener('submit', async e => {
     e.preventDefault();
     const email = document.getElementById('wall-email-input')?.value?.trim() || '';
-    const password = document.getElementById('wall-password-input')?.value || '';
+    const password = passwordInput?.value || '';
     const displayName = nameInput?.value?.trim() || '';
 
     submitBtn.disabled = true;
     try {
-      if (isRegister) {
+      if (mode === 'register') {
         const res = await signUpWithEmail(email, password, displayName);
         if (res?.session) {
           showToast('Akun berhasil dibuat dan langsung masuk!', 'success');
         } else {
           showToast('Pendaftaran berhasil! Cek email kamu untuk konfirmasi akun.', 'info');
         }
+      } else if (mode === 'reset') {
+        await sendPasswordReset(email);
+        showToast('Link reset password telah dikirim! Silakan cek kotak masuk email kamu.', 'success');
+        mode = 'login';
+        syncModeUI();
       } else {
         await signInWithEmail(email, password);
       }
@@ -194,15 +290,28 @@ function openAuthModal() {
     return;
   }
 
+  // 'login' | 'register' | 'reset'
   let mode = 'login';
 
   const renderForm = () => {
     const isRegister = mode === 'register';
+    const isReset = mode === 'reset';
+
+    let titleText = 'Masuk ke Akun IELTS Academy';
+    let submitText = 'Masuk';
+    if (isRegister) {
+      titleText = 'Daftar Akun IELTS Academy';
+      submitText = 'Buat Akun';
+    } else if (isReset) {
+      titleText = 'Reset Password Akun';
+      submitText = 'Kirim Link Reset Password';
+    }
+
     openModal(
-      isRegister ? 'Daftar Akun IELTS Academy' : 'Masuk ke Akun IELTS Academy',
+      titleText,
       `
         <div style="display:flex;gap:8px;margin-bottom:14px;">
-          <button id="tab-login-btn" type="button" class="btn ${!isRegister ? 'btn-primary' : 'btn-secondary'}">Masuk</button>
+          <button id="tab-login-btn" type="button" class="btn ${mode === 'login' ? 'btn-primary' : 'btn-secondary'}">Masuk</button>
           <button id="tab-register-btn" type="button" class="btn ${isRegister ? 'btn-primary' : 'btn-secondary'}">Daftar Baru</button>
         </div>
         <form id="supabase-auth-form" style="display:flex;flex-direction:column;gap:10px;">
@@ -216,13 +325,26 @@ function openAuthModal() {
             <span>Email</span>
             <input id="auth-email-input" type="email" placeholder="nama@email.com" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
           </label>
-          <label style="display:flex;flex-direction:column;gap:4px;">
-            <span>Password</span>
-            <input id="auth-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
-          </label>
+          ${!isReset ? `
+            <label style="display:flex;flex-direction:column;gap:4px;">
+              <span>Password</span>
+              <input id="auth-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+            </label>
+          ` : ''}
           <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="margin-top:6px;">
-            ${isRegister ? 'Buat Akun' : 'Masuk'}
+            ${submitText}
           </button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:0.9rem;">
+            ${!isReset ? `
+              <button id="modal-forgot-btn" type="button" style="background:none;border:none;color:var(--color-primary, #2563eb);cursor:pointer;padding:0;text-decoration:underline;">
+                Lupa Password?
+              </button>
+            ` : `
+              <button id="modal-back-login-btn" type="button" style="background:none;border:none;color:var(--color-primary, #2563eb);cursor:pointer;padding:0;text-decoration:underline;">
+                Kembali ke Masuk
+              </button>
+            `}
+          </div>
         </form>
       `
     );
@@ -237,6 +359,16 @@ function openAuthModal() {
       renderForm();
     });
 
+    document.getElementById('modal-forgot-btn')?.addEventListener('click', () => {
+      mode = 'reset';
+      renderForm();
+    });
+
+    document.getElementById('modal-back-login-btn')?.addEventListener('click', () => {
+      mode = 'login';
+      renderForm();
+    });
+
     document.getElementById('supabase-auth-form')?.addEventListener('submit', async e => {
       e.preventDefault();
       const submitBtn = document.getElementById('auth-submit-btn');
@@ -246,7 +378,7 @@ function openAuthModal() {
 
       if (submitBtn) submitBtn.disabled = true;
       try {
-        if (isRegister) {
+        if (mode === 'register') {
           const res = await signUpWithEmail(email, password, displayName);
           closeModal();
           if (res?.session) {
@@ -254,6 +386,10 @@ function openAuthModal() {
           } else {
             showToast('Pendaftaran berhasil! Cek email kamu untuk konfirmasi akun.', 'info');
           }
+        } else if (mode === 'reset') {
+          await sendPasswordReset(email);
+          closeModal();
+          showToast('Link reset password telah dikirim! Silakan cek kotak masuk email kamu.', 'success');
         } else {
           await signInWithEmail(email, password);
           closeModal();
@@ -333,16 +469,21 @@ async function bootstrap() {
 
   document.getElementById('auth-btn')?.addEventListener('click', openAuthModal);
 
-  await initSupabaseSync(user => {
-    updateAuthButtonUI(user);
-    if (REQUIRE_LOGIN && !user) {
-      renderLoginWall(main);
-      return;
+  await initSupabaseSync(
+    user => {
+      updateAuthButtonUI(user);
+      if (REQUIRE_LOGIN && !user) {
+        renderLoginWall(main);
+        return;
+      }
+      if (activeRouter) {
+        renderProtectedApp(main);
+      }
+    },
+    () => {
+      openNewPasswordModal();
     }
-    if (activeRouter) {
-      renderProtectedApp(main);
-    }
-  });
+  );
 
   if (!REQUIRE_LOGIN || getCurrentUser()) {
     renderProtectedApp(main);
