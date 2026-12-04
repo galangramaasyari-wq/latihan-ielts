@@ -1,20 +1,10 @@
 import { store } from './storage.js';
+import { addXp, touchStreak, logStudyMinutes } from './gamification.js';
 import { evaluateAchievements } from './achievements.js';
 import { escapeHtml, showToast } from './utils.js';
+import { updateDailyQuestProgress } from './quests.js';
 
 const DAY_MS = 86400000;
-
-function getTodayKey(now = Date.now()) {
-  const d = new Date(now);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function getYesterdayKey(now = Date.now()) {
-  return getTodayKey(now - DAY_MS);
-}
 
 export function getVocabEntry(wordId, state = store.getState()) {
   const raw = state.progress.vocabProgress?.[wordId];
@@ -333,45 +323,17 @@ export function renderVocabulary(container, appData, { refresh }) {
     btn.addEventListener('click', () => {
       if (!current) return;
       const rating = btn.getAttribute('data-rate-vocab');
-      const timestamp = Date.now();
-      const { entry, xp } = computeNextReview(curEntry, rating, timestamp);
-      const tKey = getTodayKey(timestamp);
-      const yKey = getYesterdayKey(timestamp);
+      const { entry, xp } = computeNextReview(curEntry, rating, Date.now());
 
       store.update(s => {
         s.progress.vocabProgress = s.progress.vocabProgress || {};
         s.progress.vocabProgress[current.id] = entry;
-        s.gamification = s.gamification || { xp: 0, streak: 0, bestStreak: 0, lastActiveDate: null, dailyLog: {} };
-        s.gamification.xp = (Number(s.gamification.xp) || 0) + xp;
-
-        if (s.gamification.lastActiveDate !== tKey) {
-          if (s.gamification.lastActiveDate === yKey) {
-            s.gamification.streak = (Number(s.gamification.streak) || 0) + 1;
-          } else {
-            s.gamification.streak = 1;
-          }
-          s.gamification.lastActiveDate = tKey;
-          s.gamification.bestStreak = Math.max(Number(s.gamification.bestStreak) || 0, s.gamification.streak);
-        }
-
-        s.gamification.dailyLog = s.gamification.dailyLog || {};
-        const dayEntry = s.gamification.dailyLog[tKey] || { minutes: 0, xp: 0 };
-        dayEntry.minutes = (Number(dayEntry.minutes) || 0) + 1;
-        dayEntry.xp = (Number(dayEntry.xp) || 0) + xp;
-        s.gamification.dailyLog[tKey] = dayEntry;
-
-        if (s.quests?.weekly && !s.quests.weekly.claimed) {
-          s.quests.weekly.currentXp = (Number(s.quests.weekly.currentXp) || 0) + xp;
-        }
-        if (Array.isArray(s.quests?.daily)) {
-          s.quests.daily.forEach(q => {
-            if (q.id === 'vocab' || q.route === 'vocabulary') {
-              q.current = Math.min(Number(q.target) || 1, (Number(q.current) || 0) + 1);
-            }
-          });
-        }
       });
 
+      touchStreak();
+      addXp(xp);
+      logStudyMinutes(1, 0);
+      updateDailyQuestProgress('vocab', 1);
       evaluateAchievements(appData.achievements);
 
       const labelMap = { again: 'Lupa', hard: 'Sulit', good: 'Baik', easy: 'Mudah' };
