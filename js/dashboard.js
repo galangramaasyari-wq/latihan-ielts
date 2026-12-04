@@ -351,6 +351,3 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
     });
   });
 }
-```[cite: 17]
-
-Timpa **`js/dashboard.js`**, cek tampilan di HP, lalu beri tahu kalau masih ada halaman atau bagian tertentu yang terasa kurang nyaman di HP.
