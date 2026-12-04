@@ -3,12 +3,14 @@ import { showToast } from './utils.js';
 
 const SUPABASE_URL = 'https://tnlggsjyhuzmobylnmtw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_4MfOP6PGrZPT5PvWPIYPEQ_CMlGlIqY';
+const SITE_REDIRECT_URL = 'https://galangramaasyari-wq.github.io/latihan-ielts/';
 
 let supabase = null;
 let currentUser = null;
 let syncTimer = null;
 let isApplyingRemoteState = false;
 let initialized = false;
+let recoveryCallback = null;
 
 async function loadSupabaseClient() {
   if (supabase) return supabase;
@@ -87,7 +89,6 @@ export async function pullUserProgress(userId) {
     return data.state;
   }
 
-  // Akun baru / belum punya data di cloud: pastikan mulai dari state bersih.
   resetLocalStateCleanly();
   await pushUserProgressNow(userId);
   return store.getState();
@@ -127,6 +128,7 @@ export async function signUpWithEmail(email, password, displayName = '') {
     email,
     password,
     options: {
+      emailRedirectTo: SITE_REDIRECT_URL,
       data: displayName ? { display_name: displayName } : {}
     }
   });
@@ -153,6 +155,23 @@ export async function signInWithEmail(email, password) {
   return data;
 }
 
+export async function sendPasswordReset(email) {
+  const client = await loadSupabaseClient();
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: SITE_REDIRECT_URL
+  });
+  if (error) throw error;
+}
+
+export async function updateAccountPassword(newPassword) {
+  const client = await loadSupabaseClient();
+  const { data, error } = await client.auth.updateUser({
+    password: newPassword
+  });
+  if (error) throw error;
+  return data;
+}
+
 export async function signOutAccount() {
   clearTimeout(syncTimer);
   currentUser = null;
@@ -166,7 +185,9 @@ export function getCurrentUser() {
   return currentUser;
 }
 
-export async function initSupabaseSync(onAuthChangeCallback) {
+export async function initSupabaseSync(onAuthChangeCallback, onPasswordRecoveryCallback) {
+  recoveryCallback = onPasswordRecoveryCallback || null;
+
   try {
     const client = await loadSupabaseClient();
     const { data: { session } } = await client.auth.getSession();
@@ -182,6 +203,13 @@ export async function initSupabaseSync(onAuthChangeCallback) {
 
     client.auth.onAuthStateChange(async (event, nextSession) => {
       currentUser = nextSession?.user || null;
+
+      if (event === 'PASSWORD_RECOVERY') {
+        if (typeof recoveryCallback === 'function') {
+          recoveryCallback();
+        }
+        return;
+      }
 
       if (event === 'SIGNED_IN' && currentUser) {
         await pullUserProgress(currentUser.id);
