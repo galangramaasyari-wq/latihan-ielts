@@ -1,0 +1,259 @@
+import { store } from './storage.js';
+import { computeAnalytics } from './progress.js';
+import { openModal, closeModal, showToast, escapeHtml } from './utils.js';
+import { evaluateAchievements } from './achievements.js';
+import { renderOnboardingModal } from './onboarding.js';
+import { effectiveStreak, todayStats, lastDays, dateKey } from './gamification.js';
+import { countDueVocab } from './vocabulary.js';
+
+function recommendNext(appData, analytics) {
+  const state = store.getState();
+  const due = countDueVocab(appData.vocabulary || []);
+  if (due > 0) {
+    return { route: 'vocabulary', icon: '🔤', title: `Review ${due} kartu kosakata yang jatuh tempo`, sub: 'Menjaga hafalan tetap kuat — hanya ±3 menit.' };
+  }
+  const done = state.progress.lessonsCompleted || {};
+  const level = state.profile.currentLevel ?? 1;
+  const nextLesson = (appData.lessons || []).find(l => l.level >= level && !done[l.id]);
+  if (nextLesson) {
+    return { route: 'curriculum', icon: '🗺️', title: `Lanjutkan materi: ${nextLesson.title}`, sub: `Level ${nextLesson.level} • ${nextLesson.skill}` };
+  }
+  const skills = [
+    ['listening', '🎧', 'Listening Lab', analytics.listeningPct],
+    ['reading', '📖', 'Reading Lab', analytics.readingPct],
+    ['writing', '✍️', 'Writing Studio', analytics.writingPct],
+    ['speaking', '🎙️', 'Speaking Studio', analytics.speakingPct]
+  ].sort((a, b) => a[3] - b[3]);
+  const [route, icon, label, pct] = skills[0];
+  return { route, icon, title: `Perkuat ${label}`, sub: `Keterampilan dengan progres terendah (${pct}%).` };
+}
+
+export function renderDashboard(container, appData, { navigate, refresh }) {
+  const state = store.getState();
+  const analytics = computeAnalytics(appData);
+  const streak = effectiveStreak(state);
+  const today = todayStats(state);
+  const goal = Math.max(1, Number(state.profile.dailyMinutes) || 30);
+  const goalPct = Math.min(100, Math.round((today.minutes / goal) * 100));
+  const week = lastDays(7, state);
+  const maxMin = Math.max(goal, ...week.map(d => d.minutes), 1);
+  const next = recommendNext(appData, analytics);
+  const lastMock = (state.progress.mockResults || [])[0];
+  const prevMock = (state.progress.mockResults || [])[1];
+  const name = escapeHtml(state.profile.displayName);
+
+  const quickModules = [
+    { route: 'listening', icon: '🎧', title: 'Listening Lab', sub: 'Audio & Transkrip' },
+    { route: 'reading', icon: '📖', title: 'Reading Lab', sub: 'Teks & Analisis' },
+    { route: 'writing', icon: '✍️', title: 'Writing Studio', sub: 'Esai & Rubrik' },
+    { route: 'speaking', icon: '🎙️', title: 'Speaking Studio', sub: 'Rekam & Cue Card' },
+    { route: 'vocabulary', icon: '🔤', title: 'Vocabulary', sub: 'Kartu SRS' },
+    { route: 'grammar', icon: '📐', title: 'Grammar Lab', sub: 'Tata Bahasa' },
+    { route: 'placement', icon: '🧭', title: 'Placement Test', sub: 'Cek Level Awal' },
+    { route: 'mock-test', icon: '🎯', title: 'Mock Test', sub: 'Simulasi Skor' }
+  ];
+
+  container.innerHTML = `
+    <div class="hero-banner">
+      <div>
+        <h1>Selamat datang, ${name}!</h1>
+        <p>Jalur persiapan <strong>IELTS ${escapeHtml(state.profile.track)}</strong> menuju <strong>Band ${escapeHtml(state.profile.targetBand)}</strong>. Target belajar harian Anda: ${goal} menit/hari.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">Level ${state.profile.currentLevel}</span>
+          <span class="hero-badge">🔥 Streak ${streak} Hari</span>
+          <span class="hero-badge">⭐ ${state.gamification.xp} XP</span>
+        </div>
+      </div>
+      <img class="hero-illustration" src="assets/illustrations/study-hero.svg" alt="IELTS Study Progress" />
+    </div>
+
+    <div class="card next-step-card" style="margin-bottom:16px;">
+      <div>
+        <small style="color:var(--color-text-muted);">Langkah berikutnya untuk Anda</small>
+        <h3 style="margin-top:2px;">${next.icon} ${escapeHtml(next.title)}</h3>
+        <p style="font-size:0.9rem;color:var(--color-text-muted);">${escapeHtml(next.sub)}</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-quick-route="${next.route}">Mulai Sekarang →</button>
+    </div>
+
+    <div class="today-grid">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;">Target Hari Ini</h3>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div class="goal-ring" style="--pct:${goalPct}" role="img" aria-label="Progres target harian ${goalPct} persen">
+            <div class="goal-ring-inner"><div><strong>${today.minutes}</strong><br><small>/ ${goal} mnt</small></div></div>
+          </div>
+          <div style="font-size:0.9rem;display:grid;gap:4px;">
+            <span>⭐ +${today.xp} XP hari ini</span>
+            <span>🔥 Streak: <strong>${streak}</strong> hari (terbaik ${state.gamification.bestStreak || 0})</span>
+            <span style="color:var(--color-text-muted);">${goalPct >= 100 ? '🎉 Target harian tercapai!' : 'Waktu dihitung saat Anda aktif belajar.'}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Aktivitas 7 Hari (menit belajar)</h3>
+        <div class="week-bars" role="img" aria-label="Grafik menit belajar 7 hari terakhir">
+          ${week.map(d => `
+            <div class="week-bar ${d.isToday ? 'is-today' : ''}" title="${d.key}: ${d.minutes} menit, ${d.xp} XP">
+              <span>${d.minutes}</span>
+              <div class="week-bar-fill" style="height:${Math.max(3, Math.round((d.minutes / maxMin) * 70))}px"></div>
+              <span>${escapeHtml(d.label)}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-modules-grid" aria-label="Akses Cepat Modul Latihan">
+      ${quickModules.map(m => `
+        <button type="button" class="quick-module-card" data-quick-route="${m.route}">
+          <span class="qm-icon">${m.icon}</span>
+          <span class="qm-info">
+            <strong>${m.title}</strong>
+            <small>${m.sub}</small>
+          </span>
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="grid-4" style="margin-bottom:20px;">
+      <div class="card kpi-card">
+        <div class="kpi-top"><span>Kurikulum Selesai</span><span>📘</span></div>
+        <div class="kpi-value">${analytics.completedLessons}/${analytics.totalLessons}</div>
+        <div class="kpi-sub">${analytics.lessonPct}% materi selesai</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-top"><span>Kosakata Dikuasai</span><span>🔤</span></div>
+        <div class="kpi-value">${analytics.masteredVocab}/${analytics.totalVocab}</div>
+        <div class="kpi-sub">${analytics.vocabPct}% bank kosakata</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-top"><span>Grammar Lab</span><span>📐</span></div>
+        <div class="kpi-value">${analytics.completedGrammar}/${analytics.totalGrammar}</div>
+        <div class="kpi-sub">${analytics.grammarPct}% topik dikuasai</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-top"><span>Estimasi Band (Mock)</span><span>🎯</span></div>
+        <div class="kpi-value">${lastMock ? Number(lastMock.estimatedBand).toFixed(1) : '—'}</div>
+        <div class="kpi-sub">${lastMock
+          ? `${state.progress.mockResults.length} simulasi${prevMock ? ` • ${lastMock.estimatedBand >= prevMock.estimatedBand ? '▲' : '▼'} dari ${Number(prevMock.estimatedBand).toFixed(1)}` : ''} • target ${escapeHtml(state.profile.targetBand)}`
+          : 'Belum ada simulasi ujian'}</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <h2 class="card-title">Progres 4 Keterampilan & Fondasi</h2>
+      </div>
+      <div class="skill-meter-list">
+        ${[
+          ['Listening Lab', analytics.listeningPct],
+          ['Reading Lab', analytics.readingPct],
+          ['Writing Studio', analytics.writingPct],
+          ['Speaking Studio', analytics.speakingPct],
+          ['Vocabulary Builder', analytics.vocabPct],
+          ['Grammar Lab', analytics.grammarPct]
+        ].map(([label, pct]) => `
+          <div class="skill-meter-row">
+            <div class="skill-meter-head"><span>${label}</span><span>${pct}%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Pengaturan Akun, Cadangan & Reset</h3>
+          <p style="font-size:0.88rem;color:var(--color-text-muted);margin-top:4px;">
+            Progres tersimpan di browser ini. Unduh cadangan agar tidak hilang saat data browser dibersihkan atau berpindah perangkat (API key tidak ikut dicadangkan).
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button id="edit-profile-btn" class="btn btn-secondary" type="button">⚙️ Edit Target Profil</button>
+          <button id="export-progress-btn" class="btn btn-secondary" type="button">⬇️ Unduh Cadangan</button>
+          <button id="import-progress-btn" class="btn btn-secondary" type="button">⬆️ Pulihkan Cadangan</button>
+          <input id="import-progress-input" type="file" accept="application/json,.json" class="hidden" />
+          <button id="open-reset-progress-btn" class="btn btn-secondary" type="button" style="border-color:var(--color-danger);color:var(--color-danger);">🔄 Reset Progres Belajar</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-quick-route]').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.getAttribute('data-quick-route')));
+  });
+
+  document.getElementById('edit-profile-btn')?.addEventListener('click', () => {
+    renderOnboardingModal(() => refresh());
+  });
+
+  document.getElementById('export-progress-btn')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(store.exportState(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ielts-academy-backup-${dateKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Cadangan progres diunduh.', 'success');
+  });
+
+  const importInput = document.getElementById('import-progress-input');
+  document.getElementById('import-progress-btn')?.addEventListener('click', () => importInput?.click());
+  importInput?.addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const payload = JSON.parse(await file.text());
+      if (!window.confirm('Pulihkan cadangan? Progres saat ini di browser ini akan DITIMPA.')) return;
+      store.importState(payload);
+      evaluateAchievements(appData.achievements);
+      showToast('Progres berhasil dipulihkan.', 'success');
+      refresh();
+    } catch (err) {
+      showToast(err.message || 'Berkas cadangan tidak dapat dibaca.', 'error');
+    } finally {
+      importInput.value = '';
+    }
+  });
+
+  document.getElementById('open-reset-progress-btn')?.addEventListener('click', () => {
+    openModal('Reset Progres Belajar', `
+      <div style="display:grid;gap:12px;">
+        <p style="font-size:0.94rem;">
+          Tindakan ini akan menghapus seluruh riwayat latihan Anda (<strong>Kurikulum, Kosakata SRS, Grammar, Listening, Reading, draf Writing, Speaking, Mock Test, XP, streak, dan Lencana</strong>). Tips: unduh cadangan terlebih dahulu.
+        </p>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+          <input id="reset-keep-profile" type="checkbox" checked style="width:18px;height:18px;" />
+          <span>Pertahankan Nama, Jalur IELTS, & Target Band profil saya</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+          <input id="reset-keep-ai" type="checkbox" checked style="width:18px;height:18px;" />
+          <span>Pertahankan pengaturan & API Key IELTS AI Coach</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button id="cancel-reset-progress" class="btn btn-secondary" type="button">Batal</button>
+          <button id="confirm-reset-progress" class="btn btn-primary" type="button" style="background:var(--color-danger);">Ya, Reset Semua Progres</button>
+        </div>
+      </div>
+    `);
+
+    document.getElementById('cancel-reset-progress')?.addEventListener('click', closeModal);
+    document.getElementById('confirm-reset-progress')?.addEventListener('click', () => {
+      const keepProfile = Boolean(document.getElementById('reset-keep-profile')?.checked);
+      const keepAiKey = Boolean(document.getElementById('reset-keep-ai')?.checked);
+      store.resetProgress({ keepProfile, keepAiKey });
+      evaluateAchievements(appData.achievements);
+      closeModal();
+      showToast('Seluruh progres belajar berhasil di-reset ke awal!', 'success');
+      if (!keepProfile) {
+        renderOnboardingModal(() => refresh());
+      } else {
+        refresh();
+      }
+    });
+  });
+}

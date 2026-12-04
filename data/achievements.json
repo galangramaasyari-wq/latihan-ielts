@@ -1,0 +1,102 @@
+{
+  "achievements": [
+    {
+      "id": "ach-first-step",
+      "title": "First Step",
+      "description": "Memulai perjalanan belajar di IELTS Academy",
+      "xpReward": 20,
+      "condition": "always"
+    },
+    {
+      "id": "ach-vocab-5",
+      "title": "Word Collector",
+      "description": "Melatih minimal 5 kosakata dengan SRS",
+      "xpReward": 50,
+      "condition": "vocab_5"
+    },
+    {
+      "id": "ach-vocab-25",
+      "title": "Lexicon Builder",
+      "description": "Melatih minimal 25 kosakata akademik",
+      "xpReward": 120,
+      "condition": "vocab_25"
+    },
+    {
+      "id": "ach-lesson-5",
+      "title": "Dedicated Scholar",
+      "description": "Menyelesaikan 5 modul pembelajaran kurikulum",
+      "xpReward": 80,
+      "condition": "lesson_5"
+    },
+    {
+      "id": "ach-grammar-5",
+      "title": "Syntax Master",
+      "description": "Menyelesaikan 5 topik latihan Grammar Lab",
+      "xpReward": 90,
+      "condition": "grammar_5"
+    },
+    {
+      "id": "ach-reading-3",
+      "title": "Analytical Reader",
+      "description": "Menyelesaikan 3 bacaan Reading Lab",
+      "xpReward": 90,
+      "condition": "reading_3"
+    },
+    {
+      "id": "ach-listening-3",
+      "title": "Sharp Ear",
+      "description": "Menyelesaikan 3 paket latihan Listening Lab",
+      "xpReward": 90,
+      "condition": "listening_3"
+    },
+    {
+      "id": "ach-writer",
+      "title": "Essay Builder",
+      "description": "Menyimpan minimal 1 draf Writing",
+      "xpReward": 60,
+      "condition": "writing_1"
+    },
+    {
+      "id": "ach-mock",
+      "title": "Test Taker",
+      "description": "Menyelesaikan 1 simulasi Mock Test",
+      "xpReward": 100,
+      "condition": "mock_1"
+    },
+    {
+      "id": "ach-mock-3",
+      "title": "Band 8 Contender",
+      "description": "Menyelesaikan 3 simulasi penuh Mock Test",
+      "xpReward": 200,
+      "condition": "mock_3"
+    },
+    {
+      "id": "ach-vocab-50",
+      "title": "Word Master",
+      "description": "Melatih 50 kosakata akademik dengan SRS",
+      "xpReward": 200,
+      "condition": "vocab_50"
+    },
+    {
+      "id": "ach-speaking-3",
+      "title": "Confident Speaker",
+      "description": "Menyelesaikan 3 latihan Speaking berbeda",
+      "xpReward": 80,
+      "condition": "speaking_3"
+    },
+    {
+      "id": "ach-streak-3",
+      "title": "On a Roll",
+      "description": "Belajar 3 hari berturut-turut",
+      "xpReward": 60,
+      "condition": "streak_3"
+    },
+    {
+      "id": "ach-streak-7",
+      "title": "Unstoppable Week",
+      "description": "Belajar 7 hari berturut-turut",
+      "xpReward": 150,
+      "condition": "streak_7"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "IELTS Academy",
+  "short_name": "IELTS Academy",
+  "description": "Platform persiapan IELTS interaktif: Listening, Reading, Writing, Speaking, Vocabulary SRS, dan Mock Test.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2563eb",
+  "lang": "id",
+  "icons": [
+    { "src": "assets/icons/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

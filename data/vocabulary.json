@@ -1,0 +1,967 @@
+{
+  "vocabulary": [
+    {
+      "id": "v-01",
+      "word": "fluctuate",
+      "ipa": "/ˈflʌk.tʃu.eɪt/",
+      "category": "Academic Trends",
+      "meaningId": "berfluktuasi / naik-turun",
+      "definitionEn": "To rise and fall irregularly in number or amount.",
+      "example": "Temperatures fluctuated between 18°C and 29°C throughout the week."
+    },
+    {
+      "id": "v-02",
+      "word": "mitigate",
+      "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+      "category": "Environment & Policy",
+      "meaningId": "mengurangi dampak / memitigasi",
+      "definitionEn": "To make something less harmful, serious, or painful.",
+      "example": "Urban green spaces help mitigate the heat island effect in major cities."
+    },
+    {
+      "id": "v-03",
+      "word": "substantial",
+      "ipa": "/səbˈstæn.ʃəl/",
+      "category": "Academic Description",
+      "meaningId": "besar / signifikan",
+      "definitionEn": "Of considerable importance, size, or worth.",
+      "example": "There was a substantial increase in online course enrollment in 2026."
+    },
+    {
+      "id": "v-04",
+      "word": "deteriorate",
+      "ipa": "/dɪˈtɪə.ri.ə.reɪt/",
+      "category": "Change & Process",
+      "meaningId": "memburuk / menurun kualitasnya",
+      "definitionEn": "To become progressively worse.",
+      "example": "Air quality can deteriorate rapidly during periods of heavy traffic."
+    },
+    {
+      "id": "v-05",
+      "word": "feasible",
+      "ipa": "/ˈfiː.zə.bəl/",
+      "category": "Problem & Solution",
+      "meaningId": "layak / memungkinkan dilakukan",
+      "definitionEn": "Possible to do easily or conveniently.",
+      "example": "Solar microgrids offer a feasible solution for remote island communities."
+    },
+    {
+      "id": "v-06",
+      "word": "ubiquitous",
+      "ipa": "/juːˈbɪk.wɪ.təs/",
+      "category": "Technology & Society",
+      "meaningId": "ada di mana-mana / sangat umum",
+      "definitionEn": "Present, appearing, or found everywhere.",
+      "example": "Smartphones have become ubiquitous tools for daily communication."
+    },
+    {
+      "id": "v-07",
+      "word": "surge",
+      "ipa": "/sɜːdʒ/",
+      "category": "Academic Trends",
+      "meaningId": "lonjakan tajam / melonjak",
+      "definitionEn": "A sudden powerful forward or upward movement.",
+      "example": "There was a sharp surge in demand for electric bicycles after fuel prices rose."
+    },
+    {
+      "id": "v-08",
+      "word": "plummet",
+      "ipa": "/ˈplʌm.ɪt/",
+      "category": "Academic Trends",
+      "meaningId": "anjlok / jatuh drastis",
+      "definitionEn": "To fall or drop straight down at high speed.",
+      "example": "Retail foot traffic plummeted during the severe winter storm."
+    },
+    {
+      "id": "v-09",
+      "word": "plateau",
+      "ipa": "/ˈplæt.əʊ/",
+      "category": "Academic Trends",
+      "meaningId": "mendatar / stabil setelah naik",
+      "definitionEn": "To reach a state of little or no change after a period of activity.",
+      "example": "After five years of rapid expansion, smartphone sales finally plateaued."
+    },
+    {
+      "id": "v-10",
+      "word": "trajectory",
+      "ipa": "/trəˈdʒek.tər.i/",
+      "category": "Academic Trends",
+      "meaningId": "lintasan / arah perkembangan",
+      "definitionEn": "The path followed by a projectile or developing trend.",
+      "example": "Carbon emissions remain on an upward trajectory unless policies change."
+    },
+    {
+      "id": "v-11",
+      "word": "curb",
+      "ipa": "/kɜːb/",
+      "category": "Environment & Policy",
+      "meaningId": "mengendalikan / membatasi",
+      "definitionEn": "To restrain or keep in check.",
+      "example": "Congestion charges were introduced to curb inner-city traffic."
+    },
+    {
+      "id": "v-12",
+      "word": "deplete",
+      "ipa": "/dɪˈpliːt/",
+      "category": "Environment & Policy",
+      "meaningId": "menguras / menipiskan cadangan",
+      "definitionEn": "To use up the supply or resources of.",
+      "example": "Intensive farming can rapidly deplete soil nutrients."
+    },
+    {
+      "id": "v-13",
+      "word": "sustainable",
+      "ipa": "/səˈsteɪ.nə.bəl/",
+      "category": "Environment & Policy",
+      "meaningId": "berkelanjutan / ramah lingkungan",
+      "definitionEn": "Able to be maintained at a certain rate or level without depleting resources.",
+      "example": "Transitioning to sustainable forestry protects biodiversity."
+    },
+    {
+      "id": "v-14",
+      "word": "biodiversity",
+      "ipa": "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",
+      "category": "Environment & Policy",
+      "meaningId": "keanekaragaman hayati",
+      "definitionEn": "The variety of plant and animal life in the world or in a particular habitat.",
+      "example": "Deforestation poses a direct threat to tropical biodiversity."
+    },
+    {
+      "id": "v-15",
+      "word": "exacerbate",
+      "ipa": "/ɪɡˈzæs.ə.beɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "memperparah / memperburuk",
+      "definitionEn": "To make a problem, bad situation, or negative feeling worse.",
+      "example": "Unplanned urban sprawl can exacerbate flooding during monsoon seasons."
+    },
+    {
+      "id": "v-16",
+      "word": "alleviate",
+      "ipa": "/əˈliː.vi.eɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "meringankan / meredakan",
+      "definitionEn": "To make suffering, deficiency, or a problem less severe.",
+      "example": "Subsidized childcare helps alleviate financial pressure on young families."
+    },
+    {
+      "id": "v-17",
+      "word": "incentivize",
+      "ipa": "/ɪnˈsen.tɪ.vaɪz/",
+      "category": "Economy & Work",
+      "meaningId": "memberi insentif / mendorong",
+      "definitionEn": "To motivate or encourage someone to do something.",
+      "example": "Tax credits incentivize businesses to adopt clean manufacturing technologies."
+    },
+    {
+      "id": "v-18",
+      "word": "lucrative",
+      "ipa": "/ˈluː.krə.tɪv/",
+      "category": "Economy & Work",
+      "meaningId": "menguntungkan secara finansial",
+      "definitionEn": "Producing a great deal of profit.",
+      "example": "Software engineering has become a lucrative career path for graduates."
+    },
+    {
+      "id": "v-19",
+      "word": "automation",
+      "ipa": "/ˌɔː.təˈmeɪ.ʃən/",
+      "category": "Technology & Society",
+      "meaningId": "otomatisasi",
+      "definitionEn": "The use of largely automatic equipment in a system of manufacturing or other process.",
+      "example": "Industrial automation has transformed modern supply chains."
+    },
+    {
+      "id": "v-20",
+      "word": "obsolete",
+      "ipa": "/ˌɒb.səlˈiːt/",
+      "category": "Technology & Society",
+      "meaningId": "usang / tidak terpakai lagi",
+      "definitionEn": "No longer produced or used; out of date.",
+      "example": "Streaming platforms have rendered physical DVD rentals largely obsolete."
+    },
+    {
+      "id": "v-21",
+      "word": "proliferate",
+      "ipa": "/prəˈlɪf.ər.eɪt/",
+      "category": "Technology & Society",
+      "meaningId": "berkembang biak / menyebar cepat",
+      "definitionEn": "To increase rapidly in number; multiply.",
+      "example": "Online learning platforms have proliferated over the past decade."
+    },
+    {
+      "id": "v-22",
+      "word": "empirical",
+      "ipa": "/ɪmˈpɪr.ɪ.kəl/",
+      "category": "Science & Research",
+      "meaningId": "empiris / berdasarkan observasi nyata",
+      "definitionEn": "Based on, concerned with, or verifiable by observation or experience rather than theory.",
+      "example": "The researchers gathered empirical data from over 2,000 participants."
+    },
+    {
+      "id": "v-23",
+      "word": "hypothesis",
+      "ipa": "/haɪˈpɒθ.ə.sɪs/",
+      "category": "Science & Research",
+      "meaningId": "hipotesis / dugaan ilmiah",
+      "definitionEn": "A proposed explanation made on the basis of limited evidence as a starting point.",
+      "example": "Subsequent experiments confirmed the team's initial hypothesis."
+    },
+    {
+      "id": "v-24",
+      "word": "correlation",
+      "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+      "category": "Science & Research",
+      "meaningId": "korelasi / hubungan timbal balik",
+      "definitionEn": "A mutual relationship or connection between two or more things.",
+      "example": "Studies show a strong correlation between sleep quality and memory retention."
+    },
+    {
+      "id": "v-25",
+      "word": "scrutinize",
+      "ipa": "/ˈskruː.tɪ.naɪz/",
+      "category": "Science & Research",
+      "meaningId": "meneliti dengan cermat",
+      "definitionEn": "To examine or inspect closely and thoroughly.",
+      "example": "Peer reviewers scrutinize methodology before publishing academic papers."
+    },
+    {
+      "id": "v-26",
+      "word": "curriculum",
+      "ipa": "/kəˈrɪk.jə.ləm/",
+      "category": "Education & Society",
+      "meaningId": "kurikulum",
+      "definitionEn": "The subjects comprising a course of study in a school or college.",
+      "example": "Financial literacy should be integrated into the secondary school curriculum."
+    },
+    {
+      "id": "v-27",
+      "word": "pedagogy",
+      "ipa": "/ˈped.ə.ɡɒdʒ.i/",
+      "category": "Education & Society",
+      "meaningId": "pedagogi / ilmu pengajaran",
+      "definitionEn": "The method and practice of teaching, especially as an academic subject.",
+      "example": "Interactive pedagogy encourages active student participation."
+    },
+    {
+      "id": "v-28",
+      "word": "disparity",
+      "ipa": "/dɪˈspær.ə.ti/",
+      "category": "Education & Society",
+      "meaningId": "kesenjangan / ketimpangan",
+      "definitionEn": "A great difference.",
+      "example": "Broadband subsidies aim to narrow the digital disparity between urban and rural schools."
+    },
+    {
+      "id": "v-29",
+      "word": "affluent",
+      "ipa": "/ˈæf.lu.ənt/",
+      "category": "Economy & Work",
+      "meaningId": "makmur / kaya",
+      "definitionEn": "Having a great deal of money; wealthy.",
+      "example": "Affluent neighborhoods often have greater access to public parks."
+    },
+    {
+      "id": "v-30",
+      "word": "sedentary",
+      "ipa": "/ˈsed.ən.tər.i/",
+      "category": "Health & Lifestyle",
+      "meaningId": "kurang gerak / banyak duduk",
+      "definitionEn": "Tending to spend much time seated; somewhat inactive.",
+      "example": "A sedentary office lifestyle increases the risk of cardiovascular disease."
+    },
+    {
+      "id": "v-31",
+      "word": "prevalent",
+      "ipa": "/ˈprev.əl.ənt/",
+      "category": "Health & Lifestyle",
+      "meaningId": "umum terjadi / meluas",
+      "definitionEn": "Widespread in a particular area or at a particular time.",
+      "example": "Burnout has become increasingly prevalent among remote workers."
+    },
+    {
+      "id": "v-32",
+      "word": "detrimental",
+      "ipa": "/ˌdet.rɪˈmen.təl/",
+      "category": "Health & Lifestyle",
+      "meaningId": "merugikan / berdampak buruk",
+      "definitionEn": "Tending to cause harm.",
+      "example": "Excessive screen time before bed has a detrimental effect on sleep."
+    },
+    {
+      "id": "v-33",
+      "word": "conducive",
+      "ipa": "/kənˈdjuː.sɪv/",
+      "category": "Health & Lifestyle",
+      "meaningId": "kondusif / mendukung",
+      "definitionEn": "Making a certain situation or outcome likely or possible.",
+      "example": "A quiet, well-lit room is conducive to deep concentration."
+    },
+    {
+      "id": "v-34",
+      "word": "infrastructure",
+      "ipa": "/ˈɪn.frəˌstrʌk.tʃər/",
+      "category": "Urbanization & Transport",
+      "meaningId": "infrastruktur",
+      "definitionEn": "The basic physical and organizational structures and facilities needed for society.",
+      "example": "Modernizing rail infrastructure reduces highway congestion."
+    },
+    {
+      "id": "v-35",
+      "word": "congestion",
+      "ipa": "/kənˈdʒes.tʃən/",
+      "category": "Urbanization & Transport",
+      "meaningId": "kemacetan / kepadatan berlebih",
+      "definitionEn": "The state of being overcrowded, especially with traffic.",
+      "example": "Dedicated bus lanes help ease peak-hour traffic congestion."
+    },
+    {
+      "id": "v-36",
+      "word": "pedestrianize",
+      "ipa": "/pəˈdes.tri.ə.naɪz/",
+      "category": "Urbanization & Transport",
+      "meaningId": "menjadikan area khusus pejalan kaki",
+      "definitionEn": "To make a street or area into one where vehicles are not allowed.",
+      "example": "The city council decided to pedestrianize the historic market square."
+    },
+    {
+      "id": "v-37",
+      "word": "amenity",
+      "ipa": "/əˈmiː.nə.ti/",
+      "category": "Urbanization & Transport",
+      "meaningId": "fasilitas umum / kenyamanan",
+      "definitionEn": "A desirable or useful feature or facility of a building or place.",
+      "example": "Local amenities include a library, sports complex, and community clinic."
+    },
+    {
+      "id": "v-38",
+      "word": "controversial",
+      "ipa": "/ˌkɒn.trəˈvɜː.ʃəl/",
+      "category": "Argumentation & Linking",
+      "meaningId": "kontroversial / memicu perdebatan",
+      "definitionEn": "Giving rise or likely to give rise to public disagreement.",
+      "example": "Mandatory retirement ages remain a controversial topic in labor policy."
+    },
+    {
+      "id": "v-39",
+      "word": "unprecedented",
+      "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+      "category": "Argumentation & Linking",
+      "meaningId": "belum pernah terjadi sebelumnya",
+      "definitionEn": "Never done or known before.",
+      "example": "Global cities are experiencing unprecedented rates of demographic aging."
+    },
+    {
+      "id": "v-40",
+      "word": "inevitable",
+      "ipa": "/ɪnˈev.ɪ.tə.bəl/",
+      "category": "Argumentation & Linking",
+      "meaningId": "tak terelakkan",
+      "definitionEn": "Certain to happen; unavoidable.",
+      "example": "Some job displacement is inevitable as artificial intelligence matures."
+    },
+    {
+      "id": "v-41",
+      "word": "paramount",
+      "ipa": "/ˈpær.ə.maʊnt/",
+      "category": "Argumentation & Linking",
+      "meaningId": "paling utama / sangat penting",
+      "definitionEn": "More important than anything else; supreme.",
+      "example": "Data privacy is of paramount importance in digital healthcare."
+    },
+    {
+      "id": "v-42",
+      "word": "advocate",
+      "ipa": "/ˈæd.və.keɪt/",
+      "category": "Argumentation & Linking",
+      "meaningId": "mendukung / menganjurkan",
+      "definitionEn": "To publicly recommend or support.",
+      "example": "Many economists advocate investing in vocational training programs."
+    },
+    {
+      "id": "v-43",
+      "word": "skeptical",
+      "ipa": "/ˈskep.tɪ.kəl/",
+      "category": "Argumentation & Linking",
+      "meaningId": "skeptis / ragu-ragu",
+      "definitionEn": "Not easily convinced; having doubts or reservations.",
+      "example": "Some residents remain skeptical about the long-term benefits of the project."
+    },
+    {
+      "id": "v-44",
+      "word": "undermine",
+      "ipa": "/ˌʌn.dəˈmaɪn/",
+      "category": "Argumentation & Linking",
+      "meaningId": "melemahkan / merusak bertahap",
+      "definitionEn": "To lessen the effectiveness, power, or ability of.",
+      "example": "Misinformation can undermine public trust in scientific institutions."
+    },
+    {
+      "id": "v-45",
+      "word": "foster",
+      "ipa": "/ˈfɒs.tər/",
+      "category": "Education & Society",
+      "meaningId": "menumbuhkan / mendorong perkembangan",
+      "definitionEn": "To encourage or promote the development of.",
+      "example": "Cross-cultural exchange programs foster mutual understanding."
+    },
+    {
+      "id": "v-46",
+      "word": "vulnerable",
+      "ipa": "/ˈvʌl.nər.ə.bəl/",
+      "category": "Environment & Policy",
+      "meaningId": "rentan",
+      "definitionEn": "Susceptible to physical or emotional attack or harm.",
+      "example": "Low-lying coastal settlements are highly vulnerable to rising sea levels."
+    },
+    {
+      "id": "v-47",
+      "word": "intrinsic",
+      "ipa": "/ɪnˈtrɪn.zɪk/",
+      "category": "Psychology & Culture",
+      "meaningId": "intrinsik / hakiki dari dalam",
+      "definitionEn": "Belonging naturally; essential.",
+      "example": "Intrinsic motivation often leads to better long-term learning outcomes than rewards."
+    },
+    {
+      "id": "v-48",
+      "word": "preserve",
+      "ipa": "/prɪˈzɜːv/",
+      "category": "Psychology & Culture",
+      "meaningId": "melestarikan / menjaga",
+      "definitionEn": "To maintain something in its original or existing state.",
+      "example": "Museums play a vital role in preserving indigenous languages and artifacts."
+    },
+    {
+      "id": "v-49",
+      "word": "allocate",
+      "ipa": "/ˈæl.ə.keɪt/",
+      "category": "Economy & Work",
+      "meaningId": "mengalokasikan",
+      "definitionEn": "To distribute resources or duties for a particular purpose.",
+      "example": "The government allocated 15% of its budget to renewable energy subsidies."
+    },
+    {
+      "id": "v-50",
+      "word": "comprehensive",
+      "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
+      "category": "Academic Description",
+      "meaningId": "komprehensif / menyeluruh",
+      "definitionEn": "Complete and including everything that is necessary.",
+      "example": "The agency published a comprehensive review of urban housing policies."
+    },
+    {
+      "id": "v-51",
+      "word": "underpin",
+      "ipa": "/ˌʌn.dəˈpɪn/",
+      "category": "Argumentation & Linking",
+      "meaningId": "mendasari / menopang",
+      "definitionEn": "To support or form the basis of an idea, argument, or system.",
+      "example": "Strong public investment underpins the country's economic growth."
+    },
+    {
+      "id": "v-52",
+      "word": "acknowledge",
+      "ipa": "/əkˈnɒl.ɪdʒ/",
+      "category": "Argumentation & Linking",
+      "meaningId": "mengakui",
+      "definitionEn": "To accept or admit that something is true or exists.",
+      "example": "Critics acknowledge that the policy has reduced air pollution."
+    },
+    {
+      "id": "v-53",
+      "word": "compensate",
+      "ipa": "/ˈkɒm.pen.seɪt/",
+      "category": "Problem & Solution",
+      "meaningId": "mengimbangi / mengganti rugi",
+      "definitionEn": "To balance or cancel out the negative effect of something.",
+      "example": "Higher wages cannot fully compensate for long working hours."
+    },
+    {
+      "id": "v-54",
+      "word": "implement",
+      "ipa": "/ˈɪm.plɪ.ment/",
+      "category": "Problem & Solution",
+      "meaningId": "menerapkan / melaksanakan",
+      "definitionEn": "To put a plan, system, or decision into action.",
+      "example": "The council plans to implement a congestion charge next year."
+    },
+    {
+      "id": "v-55",
+      "word": "hinder",
+      "ipa": "/ˈhɪn.dər/",
+      "category": "Problem & Solution",
+      "meaningId": "menghambat",
+      "definitionEn": "To make it difficult for something to develop or happen.",
+      "example": "Poor infrastructure hinders economic development in rural areas."
+    },
+    {
+      "id": "v-56",
+      "word": "overcome",
+      "ipa": "/ˌəʊ.vəˈkʌm/",
+      "category": "Problem & Solution",
+      "meaningId": "mengatasi",
+      "definitionEn": "To succeed in dealing with a problem or difficulty.",
+      "example": "Many students overcome language barriers within a year of study abroad."
+    },
+    {
+      "id": "v-57",
+      "word": "consume",
+      "ipa": "/kənˈsjuːm/",
+      "category": "Economy & Work",
+      "meaningId": "mengonsumsi",
+      "definitionEn": "To use up a resource such as energy, food, or time.",
+      "example": "Households in cities consume far more electricity than rural ones."
+    },
+    {
+      "id": "v-58",
+      "word": "expenditure",
+      "ipa": "/ɪkˈspen.dɪ.tʃər/",
+      "category": "Economy & Work",
+      "meaningId": "pengeluaran",
+      "definitionEn": "The total amount of money spent on something.",
+      "example": "Government expenditure on education rose by 12% in 2020."
+    },
+    {
+      "id": "v-59",
+      "word": "inflation",
+      "ipa": "/ɪnˈfleɪ.ʃən/",
+      "category": "Economy & Work",
+      "meaningId": "inflasi",
+      "definitionEn": "A general increase in prices and fall in the value of money.",
+      "example": "Rising inflation reduced the purchasing power of ordinary families."
+    },
+    {
+      "id": "v-60",
+      "word": "workforce",
+      "ipa": "/ˈwɜːk.fɔːs/",
+      "category": "Economy & Work",
+      "meaningId": "tenaga kerja",
+      "definitionEn": "All the people who are employed in a country, company, or industry.",
+      "example": "An ageing workforce is a challenge for many developed economies."
+    },
+    {
+      "id": "v-61",
+      "word": "outsource",
+      "ipa": "/ˈaʊt.sɔːs/",
+      "category": "Economy & Work",
+      "meaningId": "mengalihdayakan",
+      "definitionEn": "To pay another company to do work that would normally be done within your own organisation.",
+      "example": "Many firms outsource customer service to reduce costs."
+    },
+    {
+      "id": "v-62",
+      "word": "subsidise",
+      "ipa": "/ˈsʌb.sɪ.daɪz/",
+      "category": "Economy & Work",
+      "meaningId": "memberi subsidi",
+      "definitionEn": "To pay part of the cost of something so that it is cheaper for others.",
+      "example": "The government subsidises public transport to encourage commuters to leave their cars at home."
+    },
+    {
+      "id": "v-63",
+      "word": "deforestation",
+      "ipa": "/diːˌfɒr.ɪˈsteɪ.ʃən/",
+      "category": "Environment & Policy",
+      "meaningId": "penggundulan hutan",
+      "definitionEn": "The destruction of large areas of forest, usually by cutting down trees.",
+      "example": "Deforestation is a major cause of habitat loss in tropical regions."
+    },
+    {
+      "id": "v-64",
+      "word": "renewable",
+      "ipa": "/rɪˈnjuː.ə.bəl/",
+      "category": "Environment & Policy",
+      "meaningId": "terbarukan",
+      "definitionEn": "Able to be replaced naturally, so that it never runs out.",
+      "example": "Solar and wind are the fastest-growing renewable energy sources."
+    },
+    {
+      "id": "v-65",
+      "word": "emission",
+      "ipa": "/ɪˈmɪʃ.ən/",
+      "category": "Environment & Policy",
+      "meaningId": "emisi",
+      "definitionEn": "The release of gas or other substances into the air.",
+      "example": "Carbon emissions from transport have increased steadily since 1990."
+    },
+    {
+      "id": "v-66",
+      "word": "conserve",
+      "ipa": "/kənˈsɜːv/",
+      "category": "Environment & Policy",
+      "meaningId": "melestarikan / menghemat",
+      "definitionEn": "To protect something from damage or loss and use it carefully.",
+      "example": "Campaigns encourage residents to conserve water during droughts."
+    },
+    {
+      "id": "v-67",
+      "word": "legislation",
+      "ipa": "/ˌledʒ.ɪˈsleɪ.ʃən/",
+      "category": "Environment & Policy",
+      "meaningId": "undang-undang / legislasi",
+      "definitionEn": "Laws, considered as a group, made by a government.",
+      "example": "New legislation requires factories to publish their pollution data."
+    },
+    {
+      "id": "v-68",
+      "word": "urbanisation",
+      "ipa": "/ˌɜː.bən.aɪˈzeɪ.ʃən/",
+      "category": "Urbanization & Transport",
+      "meaningId": "urbanisasi",
+      "definitionEn": "The process by which towns and cities grow as more people move to live in them.",
+      "example": "Rapid urbanisation has put pressure on housing and public services."
+    },
+    {
+      "id": "v-69",
+      "word": "commuter",
+      "ipa": "/kəˈmjuː.tər/",
+      "category": "Urbanization & Transport",
+      "meaningId": "komuter / penglaju",
+      "definitionEn": "A person who travels regularly between home and work.",
+      "example": "Commuters spend an average of 52 minutes travelling each day."
+    },
+    {
+      "id": "v-70",
+      "word": "overcrowded",
+      "ipa": "/ˌəʊ.vəˈkraʊ.dɪd/",
+      "category": "Urbanization & Transport",
+      "meaningId": "terlalu padat",
+      "definitionEn": "Containing too many people or things.",
+      "example": "Overcrowded buses are a common complaint during rush hour."
+    },
+    {
+      "id": "v-71",
+      "word": "residential",
+      "ipa": "/ˌrez.ɪˈden.ʃəl/",
+      "category": "Urbanization & Transport",
+      "meaningId": "permukiman / perumahan",
+      "definitionEn": "Relating to an area where people live rather than work.",
+      "example": "Traffic in residential areas should be limited to 30 km/h."
+    },
+    {
+      "id": "v-72",
+      "word": "accessibility",
+      "ipa": "/əkˌses.əˈbɪl.ə.ti/",
+      "category": "Urbanization & Transport",
+      "meaningId": "aksesibilitas / kemudahan akses",
+      "definitionEn": "The quality of being easy to reach, enter, or use.",
+      "example": "Improved accessibility has made the museum popular with older visitors."
+    },
+    {
+      "id": "v-73",
+      "word": "adolescent",
+      "ipa": "/ˌæd.əˈles.ənt/",
+      "category": "Psychology & Culture",
+      "meaningId": "remaja",
+      "definitionEn": "A young person who is developing from a child into an adult.",
+      "example": "Adolescents need more sleep than adults for healthy brain development."
+    },
+    {
+      "id": "v-74",
+      "word": "motivation",
+      "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
+      "category": "Psychology & Culture",
+      "meaningId": "motivasi",
+      "definitionEn": "The reason or enthusiasm that makes someone want to do something.",
+      "example": "Lack of motivation is a major reason students abandon online courses."
+    },
+    {
+      "id": "v-75",
+      "word": "conform",
+      "ipa": "/kənˈfɔːm/",
+      "category": "Psychology & Culture",
+      "meaningId": "menyesuaikan diri / mematuhi",
+      "definitionEn": "To behave in the way that most people in a group do or expect.",
+      "example": "Teenagers often conform to the habits of their peer group."
+    },
+    {
+      "id": "v-76",
+      "word": "perception",
+      "ipa": "/pəˈsep.ʃən/",
+      "category": "Psychology & Culture",
+      "meaningId": "persepsi",
+      "definitionEn": "The way you think about or understand someone or something.",
+      "example": "Public perception of nuclear power has changed over the past decade."
+    },
+    {
+      "id": "v-77",
+      "word": "heritage",
+      "ipa": "/ˈher.ɪ.tɪdʒ/",
+      "category": "Psychology & Culture",
+      "meaningId": "warisan budaya",
+      "definitionEn": "The traditions, buildings, and values that a society has had for many years.",
+      "example": "Tourism can help to protect a region's cultural heritage."
+    },
+    {
+      "id": "v-78",
+      "word": "stereotype",
+      "ipa": "/ˈster.i.ə.taɪp/",
+      "category": "Psychology & Culture",
+      "meaningId": "stereotip",
+      "definitionEn": "A fixed, oversimplified idea about a type of person or thing.",
+      "example": "Advertising often reinforces gender stereotypes."
+    },
+    {
+      "id": "v-79",
+      "word": "phenomenon",
+      "ipa": "/fəˈnɒm.ɪ.nən/",
+      "category": "Science & Research",
+      "meaningId": "fenomena",
+      "definitionEn": "A fact or event that can be observed, especially one that is unusual or interesting.",
+      "example": "Global warming is a phenomenon that affects every continent."
+    },
+    {
+      "id": "v-80",
+      "word": "investigate",
+      "ipa": "/ɪnˈves.tɪ.geɪt/",
+      "category": "Science & Research",
+      "meaningId": "menyelidiki",
+      "definitionEn": "To examine something carefully in order to find out the facts.",
+      "example": "Researchers investigated the link between diet and memory."
+    },
+    {
+      "id": "v-81",
+      "word": "outcome",
+      "ipa": "/ˈaʊt.kʌm/",
+      "category": "Science & Research",
+      "meaningId": "hasil / dampak",
+      "definitionEn": "The result or effect of an action, situation, or event.",
+      "example": "The outcome of the trial was positive for most patients."
+    },
+    {
+      "id": "v-82",
+      "word": "sample",
+      "ipa": "/ˈsɑːm.pəl/",
+      "category": "Science & Research",
+      "meaningId": "sampel",
+      "definitionEn": "A small number of people or things chosen to represent a larger group.",
+      "example": "A sample of 500 adults was surveyed about their sleeping habits."
+    },
+    {
+      "id": "v-83",
+      "word": "verify",
+      "ipa": "/ˈver.ɪ.faɪ/",
+      "category": "Science & Research",
+      "meaningId": "memverifikasi",
+      "definitionEn": "To check that something is true, accurate, or real.",
+      "example": "Scientists must verify their findings through repeated experiments."
+    },
+    {
+      "id": "v-84",
+      "word": "breakthrough",
+      "ipa": "/ˈbreɪk.θruː/",
+      "category": "Science & Research",
+      "meaningId": "terobosan",
+      "definitionEn": "An important discovery or development that helps to solve a problem.",
+      "example": "The vaccine was hailed as a major medical breakthrough."
+    },
+    {
+      "id": "v-85",
+      "word": "innovation",
+      "ipa": "/ˌɪn.əˈveɪ.ʃən/",
+      "category": "Technology & Society",
+      "meaningId": "inovasi",
+      "definitionEn": "A new idea, method, or device.",
+      "example": "Technological innovation has transformed the way we communicate."
+    },
+    {
+      "id": "v-86",
+      "word": "privacy",
+      "ipa": "/ˈprɪv.ə.si/",
+      "category": "Technology & Society",
+      "meaningId": "privasi",
+      "definitionEn": "The right to keep personal information and activities secret.",
+      "example": "Many users are concerned about privacy on social media platforms."
+    },
+    {
+      "id": "v-87",
+      "word": "digital",
+      "ipa": "/ˈdɪdʒ.ɪ.təl/",
+      "category": "Technology & Society",
+      "meaningId": "digital",
+      "definitionEn": "Using or relating to computer technology and electronic data.",
+      "example": "The digital divide leaves some rural communities without reliable internet."
+    },
+    {
+      "id": "v-88",
+      "word": "dependence",
+      "ipa": "/dɪˈpen.dəns/",
+      "category": "Technology & Society",
+      "meaningId": "ketergantungan",
+      "definitionEn": "The state of relying on something or someone for support.",
+      "example": "Over-dependence on smartphones can reduce face-to-face interaction."
+    },
+    {
+      "id": "v-89",
+      "word": "accessible",
+      "ipa": "/əkˈses.ə.bəl/",
+      "category": "Technology & Society",
+      "meaningId": "mudah diakses / terjangkau",
+      "definitionEn": "Easy to reach, obtain, or understand.",
+      "example": "Online courses make higher education accessible to more people."
+    },
+    {
+      "id": "v-90",
+      "word": "obesity",
+      "ipa": "/əʊˈbiː.sə.ti/",
+      "category": "Health & Lifestyle",
+      "meaningId": "obesitas",
+      "definitionEn": "A medical condition in which a person has too much body fat.",
+      "example": "Childhood obesity has doubled in many countries since 1990."
+    },
+    {
+      "id": "v-91",
+      "word": "nutrition",
+      "ipa": "/njuˈtrɪʃ.ən/",
+      "category": "Health & Lifestyle",
+      "meaningId": "gizi / nutrisi",
+      "definitionEn": "The food you eat and its effect on your health.",
+      "example": "Good nutrition is essential for children's physical development."
+    },
+    {
+      "id": "v-92",
+      "word": "chronic",
+      "ipa": "/ˈkrɒn.ɪk/",
+      "category": "Health & Lifestyle",
+      "meaningId": "kronis",
+      "definitionEn": "Lasting for a long time or constantly recurring.",
+      "example": "Chronic stress can weaken the immune system."
+    },
+    {
+      "id": "v-93",
+      "word": "lifespan",
+      "ipa": "/ˈlaɪf.spæn/",
+      "category": "Health & Lifestyle",
+      "meaningId": "harapan hidup / rentang usia",
+      "definitionEn": "The length of time that a person or animal lives.",
+      "example": "Average lifespan has increased by almost ten years since 1960."
+    },
+    {
+      "id": "v-94",
+      "word": "compulsory",
+      "ipa": "/kəmˈpʌl.sər.i/",
+      "category": "Education & Society",
+      "meaningId": "wajib",
+      "definitionEn": "Required by law or a rule; you must do it.",
+      "example": "Education is compulsory for all children aged five to sixteen."
+    },
+    {
+      "id": "v-95",
+      "word": "literacy",
+      "ipa": "/ˈlɪt.ər.ə.si/",
+      "category": "Education & Society",
+      "meaningId": "literasi / melek huruf",
+      "definitionEn": "The ability to read and write.",
+      "example": "Adult literacy rates have risen sharply in the last thirty years."
+    },
+    {
+      "id": "v-96",
+      "word": "tuition",
+      "ipa": "/tjuˈɪʃ.ən/",
+      "category": "Education & Society",
+      "meaningId": "uang kuliah / pengajaran",
+      "definitionEn": "Teaching, or the fee paid for it, especially at college or university.",
+      "example": "Rising tuition fees discourage some students from attending university."
+    },
+    {
+      "id": "v-97",
+      "word": "discipline",
+      "ipa": "/ˈdɪs.ə.plɪn/",
+      "category": "Education & Society",
+      "meaningId": "disiplin",
+      "definitionEn": "Training that produces obedience and self-control, or a branch of knowledge.",
+      "example": "Strict discipline at school can improve exam results but may reduce creativity."
+    },
+    {
+      "id": "v-98",
+      "word": "approximately",
+      "ipa": "/əˈprɒk.sɪ.mət.li/",
+      "category": "Academic Description",
+      "meaningId": "kira-kira / sekitar",
+      "definitionEn": "Close to a particular number or amount, but not exactly.",
+      "example": "Approximately 40% of respondents preferred online shopping."
+    },
+    {
+      "id": "v-99",
+      "word": "proportion",
+      "ipa": "/prəˈpɔː.ʃən/",
+      "category": "Academic Description",
+      "meaningId": "proporsi",
+      "definitionEn": "A part or share of a whole, considered in relation to the whole.",
+      "example": "A large proportion of the budget is spent on healthcare."
+    },
+    {
+      "id": "v-100",
+      "word": "constitute",
+      "ipa": "/ˈkɒn.stɪ.tjuːt/",
+      "category": "Academic Description",
+      "meaningId": "membentuk / merupakan",
+      "definitionEn": "To be or form the parts of something.",
+      "example": "Women constitute nearly half of the workforce in the sector."
+    },
+    {
+      "id": "v-101",
+      "word": "dominate",
+      "ipa": "/ˈdɒm.ɪ.neɪt/",
+      "category": "Academic Description",
+      "meaningId": "mendominasi",
+      "definitionEn": "To have the most influence or to be the largest part of something.",
+      "example": "Car travel dominates daily commuting in most suburban areas."
+    },
+    {
+      "id": "v-102",
+      "word": "steadily",
+      "ipa": "/ˈsted.ɪ.li/",
+      "category": "Academic Trends",
+      "meaningId": "secara stabil / bertahap",
+      "definitionEn": "In a regular, continuous way without sudden changes.",
+      "example": "The number of subscribers rose steadily over the decade."
+    },
+    {
+      "id": "v-103",
+      "word": "decline",
+      "ipa": "/dɪˈklaɪn/",
+      "category": "Academic Trends",
+      "meaningId": "menurun",
+      "definitionEn": "To become smaller, fewer, or less strong.",
+      "example": "Newspaper sales have declined sharply since the introduction of smartphones."
+    },
+    {
+      "id": "v-104",
+      "word": "peak",
+      "ipa": "/piːk/",
+      "category": "Academic Trends",
+      "meaningId": "mencapai puncak",
+      "definitionEn": "To reach the highest point or value.",
+      "example": "Visitor numbers peaked in July before falling in autumn."
+    },
+    {
+      "id": "v-105",
+      "word": "remain",
+      "ipa": "/rɪˈmeɪn/",
+      "category": "Academic Trends",
+      "meaningId": "tetap / bertahan",
+      "definitionEn": "To continue to be in the same state or condition.",
+      "example": "Unemployment remained stable at around 5% throughout the period."
+    },
+    {
+      "id": "v-106",
+      "word": "transform",
+      "ipa": "/trænsˈfɔːm/",
+      "category": "Change & Process",
+      "meaningId": "mengubah secara menyeluruh",
+      "definitionEn": "To change the form, appearance, or nature of something completely.",
+      "example": "The internet has transformed the way people work and study."
+    },
+    {
+      "id": "v-107",
+      "word": "evolve",
+      "ipa": "/ɪˈvɒlv/",
+      "category": "Change & Process",
+      "meaningId": "berkembang / berevolusi",
+      "definitionEn": "To develop gradually over time.",
+      "example": "Teaching methods have evolved significantly over the last century."
+    }
+  ]
+}
