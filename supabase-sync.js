@@ -1,15 +1,31 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { store } from './storage.js';
 import { showToast } from './utils.js';
 
 const SUPABASE_URL = 'https://tnlggsjyhuzmobylnmtw.supabase.co';
-const SUPABASE_ANON_KEY = sb_publishable_4MfOP6PGrZPT5PvWPIYPEQ_CMlGlIqY;
+const SUPABASE_ANON_KEY = 'sb_publishable_4MfOP6PGrZPT5PvWPIYPEQ_CMlGlIqY';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
+let supabase = null;
 let currentUser = null;
 let syncTimer = null;
 let isApplyingRemoteState = false;
+let initialized = false;
+
+async function loadSupabaseClient() {
+  if (supabase) return supabase;
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'TEMPEL_PUBLISHABLE_OR_ANON_KEY_DISINI') {
+    throw new Error('SUPABASE_ANON_KEY belum diisi pada js/supabase-sync.js.');
+  }
+
+  let mod;
+  try {
+    mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  } catch {
+    mod = await import('https://esm.sh/@supabase/supabase-js@2');
+  }
+
+  supabase = mod.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  return supabase;
+}
 
 function buildCloudState(localState) {
   const copy = JSON.parse(JSON.stringify(localState));
@@ -45,7 +61,8 @@ function applyCloudStateToStore(cloudState) {
 }
 
 export async function pullUserProgress(userId) {
-  const { data, error } = await supabase
+  const client = await loadSupabaseClient();
+  const { data, error } = await client
     .from('user_progress')
     .select('state, updated_at')
     .eq('user_id', userId)
@@ -67,6 +84,7 @@ export async function pullUserProgress(userId) {
 
 export async function pushUserProgressNow(userId = currentUser?.id) {
   if (!userId) return;
+  const client = await loadSupabaseClient();
 
   const payload = {
     user_id: userId,
@@ -74,12 +92,13 @@ export async function pushUserProgressNow(userId = currentUser?.id) {
     updated_at: new Date().toISOString()
   };
 
-  const { error } = await supabase
+  const { error } = await client
     .from('user_progress')
     .upsert(payload, { onConflict: 'user_id' });
 
   if (error) {
     console.error('[Supabase] Gagal menyimpan progres:', error.message);
+    throw error;
   }
 }
 
@@ -87,12 +106,13 @@ export function schedulePushProgress(delayMs = 1500) {
   if (!currentUser || isApplyingRemoteState) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => {
-    pushUserProgressNow(currentUser.id);
+    pushUserProgressNow(currentUser.id).catch(() => {});
   }, delayMs);
 }
 
 export async function signUpWithEmail(email, password, displayName = '') {
-  const { data, error } = await supabase.auth.signUp({
+  const client = await loadSupabaseClient();
+  const { data, error } = await client.auth.signUp({
     email,
     password,
     options: {
@@ -112,7 +132,8 @@ export async function signUpWithEmail(email, password, displayName = '') {
 }
 
 export async function signInWithEmail(email, password) {
-  const { data, error } = await supabase.auth.signInWithPassword({
+  const client = await loadSupabaseClient();
+  const { data, error } = await client.auth.signInWithPassword({
     email,
     password
   });
@@ -123,7 +144,8 @@ export async function signInWithEmail(email, password) {
 
 export async function signOutAccount() {
   clearTimeout(syncTimer);
-  const { error } = await supabase.auth.signOut();
+  const client = await loadSupabaseClient();
+  const { error } = await client.auth.signOut();
   if (error) throw error;
 }
 
@@ -132,33 +154,44 @@ export function getCurrentUser() {
 }
 
 export async function initSupabaseSync(onAuthChangeCallback) {
-  const { data: { session } } = await supabase.auth.getSession();
-  currentUser = session?.user || null;
+  try {
+    const client = await loadSupabaseClient();
+    const { data: { session } } = await client.auth.getSession();
+    currentUser = session?.user || null;
 
-  if (currentUser) {
-    await pullUserProgress(currentUser.id);
-  }
-
-  if (typeof onAuthChangeCallback === 'function') {
-    onAuthChangeCallback(currentUser);
-  }
-
-  supabase.auth.onAuthStateChange(async (event, nextSession) => {
-    currentUser = nextSession?.user || null;
-
-    if (event === 'SIGNED_IN' && currentUser) {
+    if (currentUser) {
       await pullUserProgress(currentUser.id);
-      showToast(`Masuk sebagai ${currentUser.email}`, 'success');
-    } else if (event === 'SIGNED_OUT') {
-      showToast('Anda telah keluar dari akun.', 'info');
     }
 
     if (typeof onAuthChangeCallback === 'function') {
       onAuthChangeCallback(currentUser);
     }
-  });
 
-  store.subscribe(() => {
-    schedulePushProgress(1500);
-  });
+    client.auth.onAuthStateChange(async (event, nextSession) => {
+      currentUser = nextSession?.user || null;
+
+      if (event === 'SIGNED_IN' && currentUser) {
+        await pullUserProgress(currentUser.id);
+        showToast(`Masuk sebagai ${currentUser.email}`, 'success');
+      } else if (event === 'SIGNED_OUT') {
+        showToast('Anda telah keluar dari akun.', 'info');
+      }
+
+      if (typeof onAuthChangeCallback === 'function') {
+        onAuthChangeCallback(currentUser);
+      }
+    });
+
+    if (!initialized) {
+      initialized = true;
+      store.subscribe(() => {
+        schedulePushProgress(1500);
+      });
+    }
+  } catch (err) {
+    console.warn('[Supabase] Mode offline/lokal aktif:', err.message);
+    if (typeof onAuthChangeCallback === 'function') {
+      onAuthChangeCallback(null);
+    }
+  }
 }
