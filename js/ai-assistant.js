@@ -151,6 +151,15 @@ function cleanTextForSpeech(raw) {
     .trim();
 }
 
+function getAvailableVoices() {
+  if (!('speechSynthesis' in window)) return [];
+  try {
+    return window.speechSynthesis.getVoices() || [];
+  } catch {
+    return [];
+  }
+}
+
 class GeminiIeltsAssistant {
   constructor() {
     this.isOpen = false;
@@ -186,7 +195,8 @@ class GeminiIeltsAssistant {
       model: ai.model || 'gemini-3.5-flash-lite',
       customModel: ai.customModel || '',
       responseLang: ai.responseLang || 'id',
-      autoSpeak: Boolean(ai.autoSpeak)
+      autoSpeak: Boolean(ai.autoSpeak),
+      voiceUri: ai.voiceUri || ''
     };
   }
 
@@ -196,6 +206,45 @@ class GeminiIeltsAssistant {
       return cfg.customModel.trim();
     }
     return cfg.model || 'gemini-3.5-flash-lite';
+  }
+
+  populateVoiceOptions(selectedUri = '') {
+    const sel = document.getElementById('ai-voice-select');
+    if (!sel) return;
+
+    const voices = getAvailableVoices();
+    const currentUri = selectedUri || this.getAiConfig().voiceUri || '';
+
+    const optionsHtml = [
+      `<option value="">Otomatis (Sesuai Bahasa Penjelasan)</option>`,
+      ...voices.map(v => {
+        const uri = v.voiceURI || v.name;
+        const label = `${v.name} (${v.lang})${v.localService ? '' : ' • Cloud'}`;
+        return `<option value="${escapeHtml(uri)}" ${uri === currentUri ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+      })
+    ].join('');
+
+    sel.innerHTML = optionsHtml;
+    if (currentUri) {
+      sel.value = currentUri;
+    }
+  }
+
+  resolveVoice(cfg, targetLang) {
+    const voices = getAvailableVoices();
+    if (!voices.length) return null;
+
+    if (cfg.voiceUri) {
+      const exact = voices.find(v => v.voiceURI === cfg.voiceUri || v.name === cfg.voiceUri);
+      if (exact) return exact;
+    }
+
+    const langPrefix = targetLang.toLowerCase().split('-')[0];
+    return (
+      voices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+      voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix)) ||
+      null
+    );
   }
 
   stopSpeaking() {
@@ -218,9 +267,16 @@ class GeminiIeltsAssistant {
 
     this.stopSpeaking();
 
+    const targetLang = cfg.responseLang === 'en' ? 'en-GB' : 'id-ID';
     const utterance = new SpeechSynthesisUtterance(clean.slice(0, 1800));
-    utterance.lang = cfg.responseLang === 'en' ? 'en-GB' : 'id-ID';
+    utterance.lang = targetLang;
     utterance.rate = 0.98;
+
+    const chosenVoice = this.resolveVoice(cfg, targetLang);
+    if (chosenVoice) {
+      utterance.voice = chosenVoice;
+      if (chosenVoice.lang) utterance.lang = chosenVoice.lang;
+    }
 
     utterance.onstart = () => {
       this.isSpeaking = true;
@@ -310,7 +366,7 @@ class GeminiIeltsAssistant {
         </div>
 
         <div id="ai-settings-panel" class="ai-settings-panel hidden">
-          <div class="ai-settings-title">🔑 Konfigurasi Gemini API</div>
+          <div class="ai-settings-title">🔑 Konfigurasi Gemini API & Suara</div>
           <div class="ai-field">
             <label for="ai-api-key-input">Gemini API Key (Google AI Studio)</label>
             <div class="ai-key-row">
@@ -340,6 +396,14 @@ class GeminiIeltsAssistant {
               <option value="en">Full English (Immersive IELTS Practice)</option>
               <option value="bilingual">Bilingual (Indonesia + Inggris)</option>
             </select>
+          </div>
+
+          <div class="ai-field">
+            <label for="ai-voice-select">Suara Browser (TTS)</label>
+            <select id="ai-voice-select">
+              <option value="">Otomatis (Sesuai Bahasa Penjelasan)</option>
+            </select>
+            <small>Daftar suara berasal dari perangkat/browser yang Anda gunakan.</small>
           </div>
 
           <div class="ai-field">
@@ -390,6 +454,12 @@ class GeminiIeltsAssistant {
   }
 
   bindEvents() {
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', () => {
+        this.populateVoiceOptions();
+      });
+    }
+
     const masterSwitch = document.getElementById('ai-master-switch');
     masterSwitch?.addEventListener('change', e => {
       const enabled = e.target.checked;
@@ -466,6 +536,7 @@ class GeminiIeltsAssistant {
       const model = document.getElementById('ai-model-select')?.value || 'gemini-3.5-flash-lite';
       const customModel = document.getElementById('ai-custom-model-input')?.value.trim() || '';
       const responseLang = document.getElementById('ai-lang-select')?.value || 'id';
+      const voiceUri = document.getElementById('ai-voice-select')?.value || '';
       const autoSpeak = Boolean(document.getElementById('ai-autospeak-input')?.checked);
 
       store.update(s => {
@@ -476,6 +547,7 @@ class GeminiIeltsAssistant {
           model,
           customModel,
           responseLang,
+          voiceUri,
           autoSpeak
         };
       });
@@ -527,6 +599,7 @@ class GeminiIeltsAssistant {
     if (cusWrap) cusWrap.classList.toggle('hidden', cfg.model !== 'custom');
     if (langSel) langSel.value = cfg.responseLang;
     if (autoInp) autoInp.checked = cfg.autoSpeak;
+    this.populateVoiceOptions(cfg.voiceUri);
   }
 
   toggleSettings(forceState) {
@@ -542,6 +615,7 @@ class GeminiIeltsAssistant {
     this.isOpen = true;
     document.getElementById('ai-drawer')?.classList.remove('hidden');
     document.getElementById('ai-fab-btn')?.classList.add('active');
+    this.populateVoiceOptions();
     this.renderQuickPrompts();
     const input = document.getElementById('ai-chat-input');
     setTimeout(() => input?.focus(), 80);
