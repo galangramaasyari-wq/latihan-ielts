@@ -88,8 +88,12 @@ function openAuthModal() {
     );
 
     document.getElementById('sync-now-btn')?.addEventListener('click', async () => {
-      await pushUserProgressNow(user.id);
-      showToast('Progres berhasil disinkronkan ke cloud!', 'success');
+      try {
+        await pushUserProgressNow(user.id);
+        showToast('Progres berhasil disinkronkan ke cloud!', 'success');
+      } catch (err) {
+        showToast(err.message || 'Gagal menyinkronkan progres.', 'error');
+      }
     });
 
     document.getElementById('logout-btn')?.addEventListener('click', async () => {
@@ -103,7 +107,7 @@ function openAuthModal() {
     return;
   }
 
-  let mode = 'login'; // 'login' | 'register'
+  let mode = 'login';
 
   const renderForm = () => {
     const isRegister = mode === 'register';
@@ -251,3 +255,13 @@ async function bootstrap() {
 }
 
 bootstrap();
+```[cite: 5, 10]
+
+---
+
+### Cara Mencoba Sekarang
+1. Pastikan ketiga file (`index.html`, `js/supabase-sync.js`, `js/app.js`) sudah tersimpan di lokasi yang tepat[cite: 4, 5].
+2. Jalankan server lokal di folder `IELTS-Academy` (`python -m http.server 8000`) lalu buka di browser[cite: 5].
+3. Klik tombol **🔐 Masuk** di pojok kanan atas, lalu coba **Daftar Baru** dengan email dan password[cite: 4].
+
+Silakan tes dan kabari apakah halaman tampil normal atau masih ada pesan error di Console!
