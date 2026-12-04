@@ -35,6 +35,15 @@ function buildCloudState(localState) {
   return copy;
 }
 
+function resetLocalStateCleanly() {
+  isApplyingRemoteState = true;
+  try {
+    store.resetProgress({ keepProfile: false, keepAiKey: true });
+  } finally {
+    isApplyingRemoteState = false;
+  }
+}
+
 function applyCloudStateToStore(cloudState) {
   if (!cloudState || typeof cloudState !== 'object') return;
   isApplyingRemoteState = true;
@@ -78,6 +87,8 @@ export async function pullUserProgress(userId) {
     return data.state;
   }
 
+  // Akun baru / belum punya data di cloud: pastikan mulai dari state bersih.
+  resetLocalStateCleanly();
   await pushUserProgressNow(userId);
   return store.getState();
 }
@@ -144,9 +155,11 @@ export async function signInWithEmail(email, password) {
 
 export async function signOutAccount() {
   clearTimeout(syncTimer);
+  currentUser = null;
   const client = await loadSupabaseClient();
   const { error } = await client.auth.signOut();
   if (error) throw error;
+  resetLocalStateCleanly();
 }
 
 export function getCurrentUser() {
@@ -174,6 +187,7 @@ export async function initSupabaseSync(onAuthChangeCallback) {
         await pullUserProgress(currentUser.id);
         showToast(`Masuk sebagai ${currentUser.email}`, 'success');
       } else if (event === 'SIGNED_OUT') {
+        resetLocalStateCleanly();
         showToast('Anda telah keluar dari akun.', 'info');
       }
 
