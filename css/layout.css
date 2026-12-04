@@ -224,11 +224,14 @@
   .page-title { font-size: 1.05rem; }
   .page-subtitle { display: none; }
   .topbar-right { gap: 5px; }
-  .streak-badge { display: none; }
+  .streak-badge,
+  .xp-badge { display: none; }
+  #auth-btn-label { display: none; }
+  #auth-btn { min-width: 38px; min-height: 38px; padding: 6px 8px; }
   .pill-badge { padding: 5px 9px; font-size: 0.78rem; }
-  .icon-btn { min-width: 40px; min-height: 40px; padding: 6px 8px; }
+  .icon-btn { min-width: 38px; min-height: 38px; padding: 6px 8px; }
   .main-content {
-    padding: 14px 12px calc(86px + env(safe-area-inset-bottom));
+    padding: 14px 12px calc(128px + env(safe-area-inset-bottom));
   }
   .card {
     padding: 16px 14px;
@@ -273,6 +276,8 @@
 /* === Extra Small Phones (<= 380px) === */
 @media (max-width: 380px) {
   .grid-4 { grid-template-columns: 1fr; }
-  .xp-badge { display: none; }
   .bottom-nav-item { min-width: 48px; font-size: 0.68rem; }
 }
+```[cite: 18]
+
+Kalau `css/layout.css` sudah selesai ditimpa, beri tahu saja supaya kita kirimkan `css/components.css` secara terpisah.
