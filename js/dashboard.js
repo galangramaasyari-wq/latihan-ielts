@@ -75,7 +75,7 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
     </div>
 
     <div class="card next-step-card" style="margin-bottom:16px;">
-      <div>
+      <div style="flex:1;min-width:0;">
         <small style="color:var(--color-text-muted);">Langkah berikutnya untuk Anda</small>
         <h3 style="margin-top:2px;">${next.icon} ${escapeHtml(next.title)}</h3>
         <p style="font-size:0.9rem;color:var(--color-text-muted);">${escapeHtml(next.sub)}</p>
@@ -128,49 +128,49 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
           const actionText = q.actionLabel || 'Mulai →';
 
           let actionHtml = `
-            <button type="button" class="btn btn-secondary" data-quick-route="${escapeHtml(targetRoute)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">
+            <button type="button" class="btn btn-secondary" data-quick-route="${escapeHtml(targetRoute)}" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">
               ${escapeHtml(actionText)} (+${q.rewardXp} XP)
             </button>
           `;
           if (q.claimed) {
-            actionHtml = `<span style="font-size:0.82rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Diklaim (+${q.rewardXp} XP)</span>`;
+            actionHtml = `<span style="font-size:0.82rem;font-weight:600;color:var(--color-success, #16a34a);">✓ Diklaim (+${q.rewardXp} XP)</span>`;
           } else if (done) {
-            actionHtml = `<button type="button" class="btn btn-primary" data-claim-daily="${escapeHtml(q.id)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">Klaim +${q.rewardXp} XP</button>`;
+            actionHtml = `<button type="button" class="btn btn-primary" data-claim-daily="${escapeHtml(q.id)}" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Klaim +${q.rewardXp} XP</button>`;
           }
 
           return `
-            <div style="padding:10px 12px;border:1px solid var(--color-border, #e2e8f0);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <div style="flex:1;min-width:200px;cursor:pointer;" data-quick-route="${escapeHtml(targetRoute)}" title="Klik untuk menuju modul">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                  <strong style="font-size:0.92rem;">${escapeHtml(q.icon)} ${escapeHtml(q.title)}</strong>
-                  <span style="font-size:0.82rem;color:var(--color-text-muted);">${q.current}/${q.target}</span>
+            <div style="padding:12px;border:1px solid var(--color-border, #e2e8f0);border-radius:12px;display:grid;gap:10px;">
+              <div style="cursor:pointer;" data-quick-route="${escapeHtml(targetRoute)}" title="Klik untuk menuju modul">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+                  <strong style="font-size:0.92rem;line-height:1.35;">${escapeHtml(q.icon)} ${escapeHtml(q.title)}</strong>
+                  <span style="font-size:0.82rem;color:var(--color-text-muted);flex-shrink:0;">${q.current}/${q.target}</span>
                 </div>
                 <div class="progress-track" style="height:7px;">
                   <div class="progress-fill" style="width:${pct}%"></div>
                 </div>
               </div>
-              <div>${actionHtml}</div>
+              <div style="display:flex;justify-content:flex-end;">${actionHtml}</div>
             </div>
           `;
         }).join('')}
       </div>
 
-      <div style="padding:12px 14px;border-radius:10px;background:var(--color-surface-alt, rgba(148,163,184,0.1));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-        <div style="flex:1;min-width:220px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong style="font-size:0.94rem;">🏆 Target Mingguan: Kumpulkan ${weeklyQuest.targetXp} XP</strong>
-            <span style="font-size:0.84rem;color:var(--color-text-muted);">${weeklyQuest.currentXp} / ${weeklyQuest.targetXp} XP</span>
+      <div style="padding:12px 14px;border-radius:12px;background:var(--color-surface-alt, rgba(148,163,184,0.1));display:grid;gap:10px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:0.94rem;line-height:1.35;">🏆 Target Mingguan: Kumpulkan ${weeklyQuest.targetXp} XP</strong>
+            <span style="font-size:0.84rem;color:var(--color-text-muted);flex-shrink:0;">${weeklyQuest.currentXp} / ${weeklyQuest.targetXp} XP</span>
           </div>
           <div class="progress-track" style="height:8px;">
             <div class="progress-fill" style="width:${weeklyPct}%"></div>
           </div>
         </div>
-        <div>
+        <div style="display:flex;justify-content:flex-end;">
           ${weeklyQuest.claimed
-            ? `<span style="font-size:0.84rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Bonus +${weeklyQuest.rewardXp} XP Diklaim</span>`
+            ? `<span style="font-size:0.84rem;font-weight:600;color:var(--color-success, #16a34a);">✓ Bonus +${weeklyQuest.rewardXp} XP Diklaim</span>`
             : weeklyDone
-              ? `<button type="button" id="claim-weekly-btn" class="btn btn-primary" style="padding:6px 12px;font-size:0.85rem;white-space:nowrap;">Klaim +${weeklyQuest.rewardXp} XP</button>`
-              : `<button type="button" class="btn btn-secondary" data-quick-route="${escapeHtml(next.route)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">Kejar XP → (+${weeklyQuest.rewardXp} XP)</button>`
+              ? `<button type="button" id="claim-weekly-btn" class="btn btn-primary" style="min-height:38px;padding:6px 12px;font-size:0.85rem;">Klaim +${weeklyQuest.rewardXp} XP</button>`
+              : `<button type="button" class="btn btn-secondary" data-quick-route="${escapeHtml(next.route)}" style="min-height:38px;padding:6px 12px;font-size:0.84rem;">Kejar XP → (+${weeklyQuest.rewardXp} XP)</button>`
           }
         </div>
       </div>
@@ -351,3 +351,6 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
     });
   });
 }
+```[cite: 17]
+
+Timpa **`js/dashboard.js`**, cek tampilan di HP, lalu beri tahu kalau masih ada halaman atau bagian tertentu yang terasa kurang nyaman di HP.
