@@ -5,6 +5,7 @@ import { evaluateAchievements } from './achievements.js';
 import { renderOnboardingModal } from './onboarding.js';
 import { effectiveStreak, todayStats, lastDays, dateKey } from './gamification.js';
 import { countDueVocab } from './vocabulary.js';
+import { ensureQuestsState, claimDailyQuest, claimWeeklyQuest } from './quests.js';
 
 function recommendNext(appData, analytics) {
   const state = store.getState();
@@ -29,6 +30,7 @@ function recommendNext(appData, analytics) {
 }
 
 export function renderDashboard(container, appData, { navigate, refresh }) {
+  ensureQuestsState();
   const state = store.getState();
   const analytics = computeAnalytics(appData);
   const streak = effectiveStreak(state);
@@ -41,6 +43,11 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
   const lastMock = (state.progress.mockResults || [])[0];
   const prevMock = (state.progress.mockResults || [])[1];
   const name = escapeHtml(state.profile.displayName);
+
+  const dailyQuests = state.quests?.daily || [];
+  const weeklyQuest = state.quests?.weekly || { targetXp: 250, currentXp: 0, rewardXp: 150, claimed: false };
+  const weeklyPct = Math.min(100, Math.round(((Number(weeklyQuest.currentXp) || 0) / Math.max(1, Number(weeklyQuest.targetXp) || 250)) * 100));
+  const weeklyDone = (Number(weeklyQuest.currentXp) || 0) >= (Number(weeklyQuest.targetXp) || 250);
 
   const quickModules = [
     { route: 'listening', icon: '🎧', title: 'Listening Lab', sub: 'Audio & Transkrip' },
@@ -99,6 +106,64 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
               <div class="week-bar-fill" style="height:${Math.max(3, Math.round((d.minutes / maxMin) * 70))}px"></div>
               <span>${escapeHtml(d.label)}</span>
             </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h2 class="card-title">🎯 Daily Quest & Target Mingguan</h2>
+          <p style="font-size:0.88rem;color:var(--color-text-muted);margin-top:2px;">
+            Selesaikan misi harian dan target mingguan untuk mengklaim bonus XP (otomatis tersimpan ke cloud).
+          </p>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:10px;margin-bottom:16px;">
+        ${dailyQuests.map(q => {
+          const done = (Number(q.current) || 0) >= (Number(q.target) || 1);
+          const pct = Math.min(100, Math.round(((Number(q.current) || 0) / Math.max(1, Number(q.target) || 1)) * 100));
+          let actionHtml = `<span style="font-size:0.82rem;color:var(--color-text-muted);white-space:nowrap;">+${q.rewardXp} XP</span>`;
+          if (q.claimed) {
+            actionHtml = `<span style="font-size:0.82rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Diklaim</span>`;
+          } else if (done) {
+            actionHtml = `<button type="button" class="btn btn-primary" data-claim-daily="${escapeHtml(q.id)}" style="padding:6px 12px;font-size:0.84rem;white-space:nowrap;">Klaim +${q.rewardXp} XP</button>`;
+          }
+          return `
+            <div style="padding:10px 12px;border:1px solid var(--color-border, #e2e8f0);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:200px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <strong style="font-size:0.92rem;">${escapeHtml(q.icon)} ${escapeHtml(q.title)}</strong>
+                  <span style="font-size:0.82rem;color:var(--color-text-muted);">${q.current}/${q.target}</span>
+                </div>
+                <div class="progress-track" style="height:7px;">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <div>${actionHtml}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="padding:12px 14px;border-radius:10px;background:var(--color-surface-alt, rgba(148,163,184,0.1));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:0.94rem;">🏆 Target Mingguan: Kumpulkan ${weeklyQuest.targetXp} XP</strong>
+            <span style="font-size:0.84rem;color:var(--color-text-muted);">${weeklyQuest.currentXp} / ${weeklyQuest.targetXp} XP</span>
+          </div>
+          <div class="progress-track" style="height:8px;">
+            <div class="progress-fill" style="width:${weeklyPct}%"></div>
+          </div>
+        </div>
+        <div>
+          ${weeklyQuest.claimed
+            ? `<span style="font-size:0.84rem;font-weight:600;color:var(--color-success, #16a34a);white-space:nowrap;">✓ Bonus +${weeklyQuest.rewardXp} XP Diklaim</span>`
+            : weeklyDone
+              ? `<button type="button" id="claim-weekly-btn" class="btn btn-primary" style="padding:6px 12px;font-size:0.85rem;white-space:nowrap;">Klaim +${weeklyQuest.rewardXp} XP</button>`
+              : `<span style="font-size:0.82rem;color:var(--color-text-muted);white-space:nowrap;">Bonus +${weeklyQuest.rewardXp} XP</span>`
+          }
         </div>
       </div>
     </div>
@@ -182,6 +247,27 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
 
   container.querySelectorAll('[data-quick-route]').forEach(btn => {
     btn.addEventListener('click', () => navigate(btn.getAttribute('data-quick-route')));
+  });
+
+  container.querySelectorAll('[data-claim-daily]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qId = btn.getAttribute('data-claim-daily');
+      const gained = claimDailyQuest(qId);
+      if (gained > 0) {
+        evaluateAchievements(appData.achievements);
+        showToast(`Misi harian selesai! +${gained} XP ditambahkan.`, 'success');
+        refresh();
+      }
+    });
+  });
+
+  document.getElementById('claim-weekly-btn')?.addEventListener('click', () => {
+    const gained = claimWeeklyQuest();
+    if (gained > 0) {
+      evaluateAchievements(appData.achievements);
+      showToast(`Target mingguan tercapai! Bonus +${gained} XP ditambahkan.`, 'success');
+      refresh();
+    }
   });
 
   document.getElementById('edit-profile-btn')?.addEventListener('click', () => {
