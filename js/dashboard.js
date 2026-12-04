@@ -43,6 +43,11 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
   const lastMock = (state.progress.mockResults || [])[0];
   const prevMock = (state.progress.mockResults || [])[1];
   const name = escapeHtml(state.profile.displayName);
+  const targetBandLabel = escapeHtml(state.profile.targetBand);
+  const estBandLabel = lastMock ? Number(lastMock.estimatedBand).toFixed(1) : '—';
+  const totalSkillPct = Math.round(
+    (analytics.listeningPct + analytics.readingPct + analytics.writingPct + analytics.speakingPct) / 4
+  );
 
   const dailyQuests = state.quests?.daily || [];
   const weeklyQuest = state.quests?.weekly || { targetXp: 250, currentXp: 0, rewardXp: 150, claimed: false };
@@ -62,16 +67,32 @@ export function renderDashboard(container, appData, { navigate, refresh }) {
 
   container.innerHTML = `
     <div class="hero-banner">
-      <div>
+      <div class="hero-main">
         <h1>Selamat datang, ${name}!</h1>
-        <p>Jalur persiapan <strong>IELTS ${escapeHtml(state.profile.track)}</strong> menuju <strong>Band ${escapeHtml(state.profile.targetBand)}</strong>. Target belajar harian Anda: ${goal} menit/hari.</p>
+        <p>Jalur persiapan <strong>IELTS ${escapeHtml(state.profile.track)}</strong> menuju <strong>Band ${targetBandLabel}</strong>. Target belajar harian Anda: ${goal} menit/hari.</p>
         <div class="hero-badges">
           <span class="hero-badge">Level ${state.profile.currentLevel}</span>
           <span class="hero-badge">🔥 Streak ${streak} Hari</span>
           <span class="hero-badge">⭐ ${state.gamification.xp} XP</span>
         </div>
       </div>
-      <img class="hero-illustration" src="assets/illustrations/study-hero.svg" alt="IELTS Study Progress" />
+      <div class="hero-focus-panel" aria-label="Ringkasan Target dan Aksi Cepat">
+        <div class="hero-focus-head">
+          <span>Target Band ${targetBandLabel}</span>
+          <strong>Est. ${estBandLabel}</strong>
+        </div>
+        <div class="hero-focus-metric">
+          <span>4 Skill Rata-rata: <strong>${totalSkillPct}%</strong></span>
+          <span>Hari ini: <strong>${goalPct}%</strong></span>
+        </div>
+        <div class="hero-focus-bar">
+          <div class="hero-focus-bar-fill" style="width:${goalPct}%"></div>
+        </div>
+        <div class="hero-focus-actions">
+          <button type="button" class="hero-cta-btn" data-quick-route="${next.route}">Lanjut Belajar</button>
+          <button type="button" class="hero-ghost-btn" data-quick-route="mock-test">Mock Test</button>
+        </div>
+      </div>
     </div>
 
     <div class="card next-step-card" style="margin-bottom:16px;">
