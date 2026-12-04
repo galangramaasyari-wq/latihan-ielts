@@ -1,4 +1,4 @@
-import { injectIcons, fetchJSON, closeModal, showToast } from './utils.js';
+import { injectIcons, fetchJSON, openModal, closeModal, showToast } from './utils.js';
 import { store } from './storage.js';
 import { Router } from './router.js';
 import { initNavigation, setActiveNav } from './navigation.js';
@@ -17,6 +17,14 @@ import { renderWritingView } from './writing.js';
 import { renderSpeakingView } from './speaking.js';
 import { renderMockTestView } from './mock-test.js';
 import { aiAssistant } from './ai-assistant.js';
+import {
+  initSupabaseSync,
+  signInWithEmail,
+  signUpWithEmail,
+  signOutAccount,
+  pushUserProgressNow,
+  getCurrentUser
+} from './supabase-sync.js';
 
 let APP_DATA = {};
 let activeRouter = null;
@@ -55,6 +63,121 @@ async function loadAllData() {
   });
 }
 
+function updateAuthButtonUI(user) {
+  const labelEl = document.getElementById('auth-btn-label');
+  if (!labelEl) return;
+  labelEl.textContent = user ? (user.email?.split('@')[0] || 'Akun') : 'Masuk';
+}
+
+function openAuthModal() {
+  const user = getCurrentUser();
+
+  if (user) {
+    openModal(
+      'Akun & Sinkronisasi Cloud',
+      `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <p>Anda sedang masuk sebagai <strong>${user.email || 'Pengguna'}</strong>.</p>
+          <p style="font-size:0.9rem;opacity:0.85;">Progres belajar otomatis tersinkronisasi ke tabel <code>user_progress</code> di Supabase.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button id="sync-now-btn" type="button" class="btn btn-primary">Simpan Progres Sekarang</button>
+            <button id="logout-btn" type="button" class="btn btn-secondary">Keluar (Logout)</button>
+          </div>
+        </div>
+      `
+    );
+
+    document.getElementById('sync-now-btn')?.addEventListener('click', async () => {
+      await pushUserProgressNow(user.id);
+      showToast('Progres berhasil disinkronkan ke cloud!', 'success');
+    });
+
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      try {
+        await signOutAccount();
+        closeModal();
+      } catch (err) {
+        showToast(err.message || 'Gagal logout.', 'error');
+      }
+    });
+    return;
+  }
+
+  let mode = 'login'; // 'login' | 'register'
+
+  const renderForm = () => {
+    const isRegister = mode === 'register';
+    openModal(
+      isRegister ? 'Daftar Akun IELTS Academy' : 'Masuk ke Akun IELTS Academy',
+      `
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button id="tab-login-btn" type="button" class="btn ${!isRegister ? 'btn-primary' : 'btn-secondary'}">Masuk</button>
+          <button id="tab-register-btn" type="button" class="btn ${isRegister ? 'btn-primary' : 'btn-secondary'}">Daftar Baru</button>
+        </div>
+        <form id="supabase-auth-form" style="display:flex;flex-direction:column;gap:10px;">
+          ${isRegister ? `
+            <label style="display:flex;flex-direction:column;gap:4px;">
+              <span>Nama Panggilan</span>
+              <input id="auth-name-input" type="text" placeholder="Contoh: Galang" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+            </label>
+          ` : ''}
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Email</span>
+            <input id="auth-email-input" type="email" placeholder="nama@email.com" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;">
+            <span>Password</span>
+            <input id="auth-password-input" type="password" minlength="6" placeholder="Minimal 6 karakter" required style="padding:8px 10px;border-radius:8px;border:1px solid var(--color-border, #cbd5e1);background:var(--color-surface, #fff);color:inherit;" />
+          </label>
+          <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="margin-top:6px;">
+            ${isRegister ? 'Buat Akun' : 'Masuk'}
+          </button>
+        </form>
+      `
+    );
+
+    document.getElementById('tab-login-btn')?.addEventListener('click', () => {
+      mode = 'login';
+      renderForm();
+    });
+
+    document.getElementById('tab-register-btn')?.addEventListener('click', () => {
+      mode = 'register';
+      renderForm();
+    });
+
+    document.getElementById('supabase-auth-form')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const email = document.getElementById('auth-email-input')?.value?.trim() || '';
+      const password = document.getElementById('auth-password-input')?.value || '';
+      const displayName = document.getElementById('auth-name-input')?.value?.trim() || '';
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        if (isRegister) {
+          const res = await signUpWithEmail(email, password, displayName);
+          closeModal();
+          if (res?.session) {
+            showToast('Akun berhasil dibuat dan langsung masuk!', 'success');
+          } else {
+            showToast('Pendaftaran berhasil! Cek email kamu untuk konfirmasi akun.', 'info');
+          }
+        } else {
+          await signInWithEmail(email, password);
+          closeModal();
+        }
+      } catch (err) {
+        showToast(err.message || 'Autentikasi gagal.', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  };
+
+  renderForm();
+}
+
 async function bootstrap() {
   injectIcons();
   document.getElementById('modal-close-btn')?.addEventListener('click', closeModal);
@@ -76,7 +199,6 @@ async function bootstrap() {
     return;
   }
 
-  // Lencana dievaluasi otomatis setiap state berubah (dijaga dari rekursi di achievements.js).
   store.subscribe(() => evaluateAchievements(APP_DATA.achievements));
   evaluateAchievements(APP_DATA.achievements);
   startStudyTimer();
@@ -105,6 +227,15 @@ async function bootstrap() {
   });
 
   initNavigation(route => activeRouter.navigate(route));
+
+  document.getElementById('auth-btn')?.addEventListener('click', openAuthModal);
+
+  await initSupabaseSync(user => {
+    updateAuthButtonUI(user);
+    if (activeRouter && store.getState().profile?.onboarded) {
+      activeRouter.resolve();
+    }
+  });
 
   if (!store.getState().profile?.onboarded) {
     renderOnboardingModal(() => activeRouter.resolve());
