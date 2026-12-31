@@ -1,0 +1,484 @@
+{
+  "sets": [
+    {
+      "id": "lis-01",
+      "title": "Section 1 — Pendaftaran Keanggotaan Perpustakaan Kota",
+      "section": "Section 1",
+      "audioSrc": "assets/audio/listening-intro.wav",
+      "transcript": "Librarian: Good morning, welcome to City Central Library. How can I help you?\nStudent: Hi, I would like to register for a library membership card.\nLibrarian: Certainly. May I have your surname please?\nStudent: Yes, it is Henderson, H-E-N-D-E-R-S-O-N.\nLibrarian: Thank you. And what is your postcode?\nStudent: It is CB4 2QT.\nLibrarian: Great. Membership is free for students, and you can borrow up to 8 books for three weeks. If you need to renew them, you can do so online before the due date to avoid a 50-pence daily fine.",
+      "questions": [
+        {
+          "question": "What is the student's surname?",
+          "options": [
+            "Harrison",
+            "Henderson",
+            "Hendricks"
+          ],
+          "answer": "Henderson",
+          "explanation": "Dieja langsung: H-E-N-D-E-R-S-O-N."
+        },
+        {
+          "question": "What is the student's postcode?",
+          "options": [
+            "CB4 2QT",
+            "CB14 2QT",
+            "CD4 2QT"
+          ],
+          "answer": "CB4 2QT",
+          "explanation": "Disebutkan secara eksplisit sebagai CB4 2QT."
+        },
+        {
+          "question": "How much does membership cost for students?",
+          "options": [
+            "£5 per year",
+            "Free",
+            "£10 deposit"
+          ],
+          "answer": "Free",
+          "explanation": "Disebutkan 'Membership is free for students'."
+        },
+        {
+          "question": "How many books can a student borrow at one time?",
+          "options": [
+            "5",
+            "8",
+            "10"
+          ],
+          "answer": "8",
+          "explanation": "Disebutkan 'borrow up to 8 books for three weeks'."
+        },
+        {
+          "question": "How can borrowers avoid paying a daily late fine?",
+          "options": [
+            "By calling the librarian",
+            "By renewing books online before the due date",
+            "By paying in advance"
+          ],
+          "answer": "By renewing books online before the due date",
+          "explanation": "Disebutkan pada kalimat terakhir transkrip."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-02",
+      "title": "Section 1 — Pemesanan Akomodasi & Asrama Mahasiswa",
+      "section": "Section 1",
+      "audioSrc": "assets/audio/section-chime.wav",
+      "transcript": "Officer: University Housing Office, speaking.\nApplicant: Hello, I'm calling to ask about studio apartments for the autumn semester starting in September.\nOfficer: Sure. Our North Campus studios are £620 per month, including water and high-speed internet, though electricity is billed separately.\nApplicant: That sounds reasonable. Is there a deposit required?\nOfficer: Yes, a refundable deposit of £300 is due upon signing the contract. Also, please note that all residences are strictly non-smoking, and parking permits cost an extra £45 per term.",
+      "questions": [
+        {
+          "question": "When does the autumn semester begin?",
+          "options": [
+            "August",
+            "September",
+            "October"
+          ],
+          "answer": "September",
+          "explanation": "Disebutkan 'starting in September'."
+        },
+        {
+          "question": "What is the monthly rent for a North Campus studio?",
+          "options": [
+            "£520",
+            "£620",
+            "£650"
+          ],
+          "answer": "£620",
+          "explanation": "Biaya sewa bulanan adalah £620."
+        },
+        {
+          "question": "Which utility is NOT included in the monthly rent?",
+          "options": [
+            "Water",
+            "High-speed internet",
+            "Electricity"
+          ],
+          "answer": "Electricity",
+          "explanation": "'Electricity is billed separately'."
+        },
+        {
+          "question": "How much is the refundable security deposit?",
+          "options": [
+            "£250",
+            "£300",
+            "£450"
+          ],
+          "answer": "£300",
+          "explanation": "Deposit yang dapat dikembalikan sebesar £300."
+        },
+        {
+          "question": "What is the additional charge for a parking permit per term?",
+          "options": [
+            "£35",
+            "£45",
+            "£60"
+          ],
+          "answer": "£45",
+          "explanation": "'Parking permits cost an extra £45 per term'."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-03",
+      "title": "Section 2 — Orientasi Pusat Olahraga & Kebugaran Kampus",
+      "section": "Section 2",
+      "audioSrc": "assets/audio/listening-intro.wav",
+      "transcript": "Guide: Welcome everyone to the Riverside Sports Complex. Our facility opens from 6:30 AM until 10:00 PM on weekdays, and from 8:00 AM to 8:00 PM on weekends. On the ground floor, you will find our Olympic-sized swimming pool—please remember that swimming caps are mandatory for all users. Upstairs on the first floor is the main cardio and weights gym. If you are new to resistance training, we strongly recommend booking a free 30-minute induction session with a certified trainer at the reception desk.",
+      "questions": [
+        {
+          "question": "What time does the sports complex open on weekdays?",
+          "options": [
+            "6:00 AM",
+            "6:30 AM",
+            "8:00 AM"
+          ],
+          "answer": "6:30 AM",
+          "explanation": "Buka pukul 6:30 AM pada hari kerja."
+        },
+        {
+          "question": "What item is compulsory for everyone using the swimming pool?",
+          "options": [
+            "Goggles",
+            "Swimming caps",
+            "Towels"
+          ],
+          "answer": "Swimming caps",
+          "explanation": "'Swimming caps are mandatory for all users'."
+        },
+        {
+          "question": "Where is the main cardio and weights gym located?",
+          "options": [
+            "Basement",
+            "Ground floor",
+            "First floor"
+          ],
+          "answer": "First floor",
+          "explanation": "Disebutkan 'Upstairs on the first floor'."
+        },
+        {
+          "question": "How long is the complimentary gym induction session?",
+          "options": [
+            "20 minutes",
+            "30 minutes",
+            "45 minutes"
+          ],
+          "answer": "30 minutes",
+          "explanation": "'A free 30-minute induction session'."
+        },
+        {
+          "question": "Where should members book their induction session?",
+          "options": [
+            "Online portal",
+            "Reception desk",
+            "Poolside office"
+          ],
+          "answer": "Reception desk",
+          "explanation": "Pemesanan dilakukan di meja resepsionis."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-04",
+      "title": "Section 2 — Tur Museum Sejarah Maritim & Pameran Baru",
+      "section": "Section 2",
+      "audioSrc": "assets/audio/section-chime.wav",
+      "transcript": "Curator: Good afternoon and welcome to the Harbor Maritime Museum. Before you explore the galleries, let me highlight a few updates. The East Wing, which usually houses our 18th-century navigation instruments, is temporarily closed until November for roof repairs. However, our special exhibition on polar exploration has just opened in the Main Hall. Audio guides are available in six languages at the cloakroom for £3. Photography without flash is permitted in all permanent galleries, though strictly prohibited in the polar exhibition.",
+      "questions": [
+        {
+          "question": "Why is the East Wing temporarily closed?",
+          "options": [
+            "Staff shortage",
+            "Roof repairs",
+            "Exhibit relocation"
+          ],
+          "answer": "Roof repairs",
+          "explanation": "Tutup sementara hingga November karena perbaikan atap."
+        },
+        {
+          "question": "Where is the special exhibition on polar exploration located?",
+          "options": [
+            "East Wing",
+            "Main Hall",
+            "West Gallery"
+          ],
+          "answer": "Main Hall",
+          "explanation": "Pameran khusus dibuka di Main Hall."
+        },
+        {
+          "question": "How many languages are available on the audio guides?",
+          "options": [
+            "Four",
+            "Six",
+            "Eight"
+          ],
+          "answer": "Six",
+          "explanation": "'Available in six languages'."
+        },
+        {
+          "question": "Where can visitors pick up an audio guide?",
+          "options": [
+            "Ticket booth",
+            "Cloakroom",
+            "Gift shop"
+          ],
+          "answer": "Cloakroom",
+          "explanation": "Tersedia di cloakroom seharga £3."
+        },
+        {
+          "question": "What is the rule regarding photography?",
+          "options": [
+            "No photography anywhere",
+            "Flash photography allowed everywhere",
+            "No flash in permanent galleries, and no photos in the polar exhibition"
+          ],
+          "answer": "No flash in permanent galleries, and no photos in the polar exhibition",
+          "explanation": "Foto tanpa flash boleh di galeri permanen, dilarang di pameran polar."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-05",
+      "title": "Section 3 — Diskusi Proyek Riset Energi Terbarukan",
+      "section": "Section 3",
+      "audioSrc": "assets/audio/listening-intro.wav",
+      "transcript": "Tutor: So Maya and Liam, how is your joint presentation on urban solar adoption progressing?\nMaya: Pretty well, Dr. Evans. We initially planned to compare five European cities, but gathering reliable municipal data took too long, so we narrowed our scope to Copenhagen and Freiburg.\nLiam: Yes, that allowed us to analyze household subsidy policies in much greater depth. One surprising finding was that community-owned solar cooperatives had higher long-term participation than private leasing schemes.\nTutor: That's an insightful angle. Just make sure you include a brief section on grid storage limitations in your conclusion.",
+      "questions": [
+        {
+          "question": "Why did Maya and Liam reduce the number of cities in their study?",
+          "options": [
+            "Lack of interest",
+            "Collecting reliable municipal data took too long",
+            "Word limit restrictions"
+          ],
+          "answer": "Collecting reliable municipal data took too long",
+          "explanation": "Pengumpulan data kota memakan waktu terlalu lama."
+        },
+        {
+          "question": "Which two cities did the students finally focus on?",
+          "options": [
+            "Berlin and Oslo",
+            "Copenhagen and Freiburg",
+            "Amsterdam and Vienna"
+          ],
+          "answer": "Copenhagen and Freiburg",
+          "explanation": "Fokus dipersempit menjadi Copenhagen dan Freiburg."
+        },
+        {
+          "question": "What surprised the students in their findings?",
+          "options": [
+            "Solar panels were too expensive",
+            "Community-owned solar cooperatives had higher long-term participation",
+            "Private leasing was more popular"
+          ],
+          "answer": "Community-owned solar cooperatives had higher long-term participation",
+          "explanation": "Koperasi surya milik komunitas memiliki partisipasi jangka panjang lebih tinggi."
+        },
+        {
+          "question": "What does Dr. Evans suggest adding to the conclusion?",
+          "options": [
+            "Cost comparison charts",
+            "Grid storage limitations",
+            "Interview transcripts"
+          ],
+          "answer": "Grid storage limitations",
+          "explanation": "Tutor menyarankan pembahasan keterbatasan penyimpanan jaringan listrik."
+        },
+        {
+          "question": "What type of assignment are Maya and Liam preparing?",
+          "options": [
+            "A lab report",
+            "A joint presentation",
+            "A literature review"
+          ],
+          "answer": "A joint presentation",
+          "explanation": "Disebutkan pada kalimat pertama tutor."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-06",
+      "title": "Section 3 — Evaluasi Metodologi Survei Psikologi Kognitif",
+      "section": "Section 3",
+      "audioSrc": "assets/audio/section-chime.wav",
+      "transcript": "Daniel: I've drafted the questionnaire for our study on digital distractions during university lectures.\nChloe: Let's look at it. Hmm, 35 questions seems quite lengthy—students might rush through the final section and give inaccurate answers.\nDaniel: Good point. If we cut it down to 20 focused items, completion quality should improve. Also, instead of relying solely on self-reported screen time, should we ask participants to check their phone's built-in usage tracker?\nChloe: Definitely! Objective usage logs will make our statistical correlation far more credible.",
+      "questions": [
+        {
+          "question": "What is the main topic of Daniel and Chloe's research?",
+          "options": [
+            "Online exam anxiety",
+            "Digital distractions during lectures",
+            "Sleep patterns of students"
+          ],
+          "answer": "Digital distractions during lectures",
+          "explanation": "Topik riset adalah gangguan digital saat kuliah."
+        },
+        {
+          "question": "What concern does Chloe raise about the initial questionnaire?",
+          "options": [
+            "The questions are too personal",
+            "It is too long at 35 questions",
+            "It lacks multiple-choice items"
+          ],
+          "answer": "It is too long at 35 questions",
+          "explanation": "Chloe khawatir 35 pertanyaan terlalu panjang sehingga responden terburu-buru."
+        },
+        {
+          "question": "How many questions do they decide to keep?",
+          "options": [
+            "15",
+            "20",
+            "25"
+          ],
+          "answer": "20",
+          "explanation": "Dipangkas menjadi 20 item yang terfokus."
+        },
+        {
+          "question": "How do they plan to measure phone usage more accurately?",
+          "options": [
+            "By observing students in class",
+            "By checking built-in phone usage trackers",
+            "By interviewing professors"
+          ],
+          "answer": "By checking built-in phone usage trackers",
+          "explanation": "Menggunakan catatan penggunaan bawaan ponsel."
+        },
+        {
+          "question": "Why does Chloe support using objective usage logs?",
+          "options": [
+            "It saves paper",
+            "It makes their statistical correlation more credible",
+            "It is faster to analyze"
+          ],
+          "answer": "It makes their statistical correlation more credible",
+          "explanation": "Data objektif membuat korelasi statistik jauh lebih kredibel."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-07",
+      "title": "Section 4 — Kuliah Akademik: Ekologi Hutan Bakau & Penyerapan Karbon",
+      "section": "Section 4",
+      "audioSrc": "assets/audio/listening-intro.wav",
+      "transcript": "Lecturer: Today we examine coastal mangrove ecosystems, often referred to as 'blue carbon' powerhouses. Unlike terrestrial forests that store most of their carbon in tree trunks and leaves, mangroves sequester up to four times more carbon per hectare—primarily within their waterlogged, oxygen-poor soils. Because decomposition occurs extremely slowly in anaerobic mud, trapped organic carbon can remain locked away for millennia. Unfortunately, rapid coastal aquaculture and urban expansion have destroyed roughly one-third of global mangrove cover since 1980, releasing vast quantities of stored greenhouse gases.",
+      "questions": [
+        {
+          "question": "What term is commonly used to describe coastal mangrove ecosystems?",
+          "options": [
+            "Green corridors",
+            "Blue carbon powerhouses",
+            "Tidal barriers"
+          ],
+          "answer": "Blue carbon powerhouses",
+          "explanation": "Disebutkan 'often referred to as blue carbon powerhouses'."
+        },
+        {
+          "question": "Where do mangroves store the majority of their carbon?",
+          "options": [
+            "In their leaves",
+            "In tree trunks",
+            "In waterlogged soils"
+          ],
+          "answer": "In waterlogged soils",
+          "explanation": "Disimpan terutama di dalam tanah tergenang yang minim oksigen."
+        },
+        {
+          "question": "Why does organic carbon remain trapped in mangrove mud for thousands of years?",
+          "options": [
+            "Cold ocean temperatures",
+            "Extremely slow decomposition in anaerobic conditions",
+            "High salt concentration"
+          ],
+          "answer": "Extremely slow decomposition in anaerobic conditions",
+          "explanation": "Dekomposisi berlangsung sangat lambat pada lumpur anaerob."
+        },
+        {
+          "question": "Approximately how much global mangrove cover has been lost since 1980?",
+          "options": [
+            "One-quarter",
+            "One-third",
+            "One-half"
+          ],
+          "answer": "One-third",
+          "explanation": "Sekitar sepertiga ('roughly one-third') tutupan mangrove telah hilang."
+        },
+        {
+          "question": "Which human activities are cited as primary drivers of mangrove loss?",
+          "options": [
+            "Mining and tourism",
+            "Coastal aquaculture and urban expansion",
+            "Shipping and fishing"
+          ],
+          "answer": "Coastal aquaculture and urban expansion",
+          "explanation": "Akuakultur pesisir dan ekspansi perkotaan."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    },
+    {
+      "id": "lis-08",
+      "title": "Section 4 — Kuliah Akademik: Sejarah & Dampak Arsitektur Bioklimatik",
+      "section": "Section 4",
+      "audioSrc": "assets/audio/section-chime.wav",
+      "transcript": "Lecturer: Bioclimatic architecture seeks to harmonize building design with local climate conditions rather than relying heavily on mechanical heating and cooling. Ancient examples include traditional windcatchers in arid Middle Eastern cities, which channel prevailing breezes down into living spaces while venting warm air upward. In contemporary urban design, architects combine passive solar orientation, high-thermal-mass materials, and vegetated facades. Recent monitoring of commercial office towers utilizing bioclimatic principles demonstrates energy savings of 35 to 45 percent compared with conventional glass-curtain skyscrapers.",
+      "questions": [
+        {
+          "question": "What is the core objective of bioclimatic architecture?",
+          "options": [
+            "To maximize building height",
+            "To align building design with local climate conditions",
+            "To eliminate all glass windows"
+          ],
+          "answer": "To align building design with local climate conditions",
+          "explanation": "Menyelaraskan desain bangunan dengan kondisi iklim setempat."
+        },
+        {
+          "question": "How did traditional Middle Eastern windcatchers cool buildings?",
+          "options": [
+            "Using underground ice",
+            "Channeling breezes downward and venting warm air upward",
+            "Spraying water on roofs"
+          ],
+          "answer": "Channeling breezes downward and venting warm air upward",
+          "explanation": "Menyalurkan angin sejuk ke bawah dan membuang udara hangat ke atas."
+        },
+        {
+          "question": "Which feature is mentioned as part of contemporary bioclimatic design?",
+          "options": [
+            "Automated blinds",
+            "Vegetated facades",
+            "Steel domes"
+          ],
+          "answer": "Vegetated facades",
+          "explanation": "Menggabungkan orientasi surya pasif, massa termal tinggi, dan fasad bervegetasi."
+        },
+        {
+          "question": "How much energy can bioclimatic office towers save compared to conventional skyscrapers?",
+          "options": [
+            "15 to 25 percent",
+            "35 to 45 percent",
+            "50 to 60 percent"
+          ],
+          "answer": "35 to 45 percent",
+          "explanation": "Penghematan energi sebesar 35 hingga 45 persen."
+        },
+        {
+          "question": "What type of conventional building is used as a comparison benchmark?",
+          "options": [
+            "Brick warehouses",
+            "Glass-curtain skyscrapers",
+            "Suburban shopping malls"
+          ],
+          "answer": "Glass-curtain skyscrapers",
+          "explanation": "Dibandingkan dengan gedung pencakar langit berdinding kaca konvensional."
+        }
+      ],
+      "audioNote": "Gunakan pemutar audio atau Web Speech Narration (EN-GB) untuk mendengarkan dialog/monolog secara penuh."
+    }
+  ]
+}
