@@ -1,0 +1,326 @@
+{
+  "placement": [
+    {
+      "question": "She _____ to the library every Saturday morning to prepare for her exams.",
+      "options": [
+        "go",
+        "goes",
+        "going",
+        "is go"
+      ],
+      "answer": "goes"
+    },
+    {
+      "question": "There aren't _____ seats left in the main lecture hall.",
+      "options": [
+        "much",
+        "many",
+        "a little",
+        "some"
+      ],
+      "answer": "many"
+    },
+    {
+      "question": "Yesterday, the researcher _____ an important discovery about renewable batteries.",
+      "options": [
+        "makes",
+        "made",
+        "has made",
+        "was make"
+      ],
+      "answer": "made"
+    },
+    {
+      "question": "We need to submit the assignment _____ Friday at 5:00 PM.",
+      "options": [
+        "in",
+        "at",
+        "by",
+        "since"
+      ],
+      "answer": "by"
+    },
+    {
+      "question": "This chart is much _____ to understand than the previous table.",
+      "options": [
+        "easy",
+        "easier",
+        "easiest",
+        "more easy"
+      ],
+      "answer": "easier"
+    },
+    {
+      "question": "While the professor _____, several students took detailed notes.",
+      "options": [
+        "spoke",
+        "was speaking",
+        "speaks",
+        "has spoken"
+      ],
+      "answer": "was speaking"
+    },
+    {
+      "question": "Urban air quality has improved significantly _____ the new emission law took effect.",
+      "options": [
+        "for",
+        "during",
+        "since",
+        "while"
+      ],
+      "answer": "since"
+    },
+    {
+      "question": "Choose the closest synonym for 'rapid':",
+      "options": [
+        "gradual",
+        "swift",
+        "steady",
+        "minimal"
+      ],
+      "answer": "swift"
+    },
+    {
+      "question": "If public transport _____ more reliable, fewer people would commute by car.",
+      "options": [
+        "is",
+        "were",
+        "will be",
+        "has been"
+      ],
+      "answer": "were"
+    },
+    {
+      "question": "The new policy aims to _____ plastic waste in coastal cities.",
+      "options": [
+        "curb",
+        "expand",
+        "trigger",
+        "neglect"
+      ],
+      "answer": "curb"
+    },
+    {
+      "question": "By the time the conference started, most delegates _____ already arrived.",
+      "options": [
+        "have",
+        "had",
+        "were",
+        "will have"
+      ],
+      "answer": "had"
+    },
+    {
+      "question": "_____ the heavy rainfall, the outdoor environmental survey proceeded as scheduled.",
+      "options": [
+        "Although",
+        "Whereas",
+        "Despite",
+        "However"
+      ],
+      "answer": "Despite"
+    },
+    {
+      "question": "The number of international students enrolling in STEM programs _____ risen steadily.",
+      "options": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "answer": "has"
+    },
+    {
+      "question": "A sharp _____ in housing prices has made city-center living unaffordable for many graduates.",
+      "options": [
+        "surge",
+        "surging",
+        "surged",
+        "surges"
+      ],
+      "answer": "surge"
+    },
+    {
+      "question": "The report, _____ was published last month, highlights severe water shortages.",
+      "options": [
+        "who",
+        "where",
+        "which",
+        "what"
+      ],
+      "answer": "which"
+    },
+    {
+      "question": "Governments should invest in solar energy _____ relying exclusively on fossil fuels.",
+      "options": [
+        "rather than",
+        "in addition",
+        "as a result",
+        "on the contrary"
+      ],
+      "answer": "rather than"
+    },
+    {
+      "question": "Had the city invested in flood defenses earlier, the damage _____ far less severe.",
+      "options": [
+        "will be",
+        "would be",
+        "would have been",
+        "had been"
+      ],
+      "answer": "would have been"
+    },
+    {
+      "question": "The findings of the study are _____ with earlier research conducted in Scandinavia.",
+      "options": [
+        "consistent",
+        "consist",
+        "consistency",
+        "consistently"
+      ],
+      "answer": "consistent"
+    },
+    {
+      "question": "Not only _____ carbon emissions, but electric buses also reduce urban noise pollution.",
+      "options": [
+        "they cut",
+        "do they cut",
+        "cut they",
+        "they are cutting"
+      ],
+      "answer": "do they cut"
+    },
+    {
+      "question": "The committee recommended that the municipality _____ stricter zoning regulations.",
+      "options": [
+        "adopts",
+        "adopt",
+        "adopted",
+        "adopting"
+      ],
+      "answer": "adopt"
+    },
+    {
+      "question": "Economic growth in rural regions remains sluggish, _____ metropolitan areas continue to thrive.",
+      "options": [
+        "despite",
+        "whereas",
+        "therefore",
+        "moreover"
+      ],
+      "answer": "whereas"
+    },
+    {
+      "question": "What does 'mitigate' most closely mean in an academic context?",
+      "options": [
+        "worsen",
+        "alleviate",
+        "ignore",
+        "calculate"
+      ],
+      "answer": "alleviate"
+    },
+    {
+      "question": "The phenomenon _____ to as 'urban heat island' occurs when cities replace natural land cover with concrete.",
+      "options": [
+        "referring",
+        "referred",
+        "refers",
+        "reference"
+      ],
+      "answer": "referred"
+    },
+    {
+      "question": "Scarcely _____ the clinical trial begun when unexpected side effects were observed.",
+      "options": [
+        "has",
+        "had",
+        "did",
+        "was"
+      ],
+      "answer": "had"
+    },
+    {
+      "question": "The author's argument is largely _____, lacking empirical evidence to support its core claims.",
+      "options": [
+        "speculative",
+        "unanimous",
+        "tangible",
+        "irrefutable"
+      ],
+      "answer": "speculative"
+    },
+    {
+      "question": "By 2035, renewable sources _____ projected to account for over half of global electricity generation.",
+      "options": [
+        "is",
+        "are",
+        "has been",
+        "was"
+      ],
+      "answer": "are"
+    },
+    {
+      "question": "Many historians contend that the industrial revolution _____ profound social stratification.",
+      "options": [
+        "brought about",
+        "called off",
+        "gave in",
+        "put out"
+      ],
+      "answer": "brought about"
+    },
+    {
+      "question": "_____ its ubiquity in modern manufacturing, rare-earth mining poses severe ecological risks.",
+      "options": [
+        "Notwithstanding",
+        "Furthermore",
+        "Consequently",
+        "Albeit"
+      ],
+      "answer": "Notwithstanding"
+    },
+    {
+      "question": "The legislation was enacted with a view to _____ small enterprises against predatory pricing.",
+      "options": [
+        "protect",
+        "protecting",
+        "protected",
+        "protection"
+      ],
+      "answer": "protecting"
+    },
+    {
+      "question": "Seldom _____ such a comprehensive synthesis of longitudinal demographic data been compiled.",
+      "options": [
+        "has",
+        "have",
+        "is",
+        "was"
+      ],
+      "answer": "has"
+    }
+  ],
+  "moduleQuizzes": {
+    "foundation": [
+      {
+        "question": "Berapa total durasi ujian IELTS (Listening, Reading, Writing)?",
+        "options": [
+          "2 jam 30 menit",
+          "2 jam 45 menit",
+          "3 jam penuh"
+        ],
+        "answer": "2 jam 30 menit"
+      },
+      {
+        "question": "Bagian mana yang berbeda antara IELTS Academic dan General Training?",
+        "options": [
+          "Listening & Speaking",
+          "Reading & Writing",
+          "Hanya Speaking"
+        ],
+        "answer": "Reading & Writing"
+      }
+    ]
+  }
+}
