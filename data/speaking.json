@@ -1,0 +1,608 @@
+{
+  "questions": [
+    {
+      "id": "spk-01",
+      "part": "Part 1",
+      "question": "What kind of daily routine helps you stay productive?"
+    },
+    {
+      "id": "spk-02",
+      "part": "Part 1",
+      "question": "Do you prefer studying or working in a quiet place or with background noise?"
+    },
+    {
+      "id": "spk-03",
+      "part": "Part 1",
+      "question": "What is your hometown best known for?"
+    },
+    {
+      "id": "spk-04",
+      "part": "Part 1",
+      "question": "Has your neighborhood changed much over the last few years?"
+    },
+    {
+      "id": "spk-05",
+      "part": "Part 1",
+      "question": "How do you usually travel to work or university?"
+    },
+    {
+      "id": "spk-06",
+      "part": "Part 1",
+      "question": "Do you prefer taking the train or traveling by car for long journeys?"
+    },
+    {
+      "id": "spk-07",
+      "part": "Part 1",
+      "question": "What kind of books or articles do you enjoy reading in your free time?"
+    },
+    {
+      "id": "spk-08",
+      "part": "Part 1",
+      "question": "Did you enjoy reading when you were a child?"
+    },
+    {
+      "id": "spk-09",
+      "part": "Part 1",
+      "question": "How often do you cook meals at home?"
+    },
+    {
+      "id": "spk-10",
+      "part": "Part 1",
+      "question": "What is a traditional dish from your country that you would recommend to visitors?"
+    },
+    {
+      "id": "spk-11",
+      "part": "Part 1",
+      "question": "What do you usually do to unwind after a busy week?"
+    },
+    {
+      "id": "spk-12",
+      "part": "Part 1",
+      "question": "Do you think getting enough sleep is difficult for people nowadays?"
+    },
+    {
+      "id": "spk-13",
+      "part": "Part 1",
+      "question": "What kind of weather do you enjoy the most?"
+    },
+    {
+      "id": "spk-14",
+      "part": "Part 1",
+      "question": "How does the weather affect your daily activities or mood?"
+    },
+    {
+      "id": "spk-15",
+      "part": "Part 1",
+      "question": "Are there any new skills you would like to learn in the near future?"
+    },
+    {
+      "id": "spk-16",
+      "part": "Part 3",
+      "question": "How has technology changed the way people learn foreign languages compared to ten years ago?"
+    },
+    {
+      "id": "spk-17",
+      "part": "Part 3",
+      "question": "Do you think artificial intelligence will eventually replace human language teachers?"
+    },
+    {
+      "id": "spk-18",
+      "part": "Part 3",
+      "question": "Why do so many young people migrate from rural areas to major cities?"
+    },
+    {
+      "id": "spk-19",
+      "part": "Part 3",
+      "question": "What problems can rapid urbanization cause for local infrastructure and housing?"
+    },
+    {
+      "id": "spk-20",
+      "part": "Part 3",
+      "question": "Should governments impose higher taxes on private cars to encourage public transport use?"
+    },
+    {
+      "id": "spk-21",
+      "part": "Part 3",
+      "question": "How can employers maintain strong teamwork when staff work remotely?"
+    },
+    {
+      "id": "spk-22",
+      "part": "Part 3",
+      "question": "Do you think people today have a better work-life balance than previous generations?"
+    },
+    {
+      "id": "spk-23",
+      "part": "Part 3",
+      "question": "What role should schools play in teaching students about environmental protection?"
+    },
+    {
+      "id": "spk-24",
+      "part": "Part 3",
+      "question": "Who bears greater responsibility for reducing plastic waste: corporations or individual consumers?"
+    },
+    {
+      "id": "spk-25",
+      "part": "Part 3",
+      "question": "Why do some people resist adopting new technologies in the workplace?"
+    },
+    {
+      "id": "spk-26",
+      "part": "Part 3",
+      "question": "How does reading printed books differ from reading digital articles on screens?"
+    },
+    {
+      "id": "spk-27",
+      "part": "Part 3",
+      "question": "In what ways can tourism benefit a local economy without damaging cultural heritage?"
+    },
+    {
+      "id": "spk-28",
+      "part": "Part 3",
+      "question": "What qualities make someone an effective leader in modern organizations?"
+    },
+    {
+      "id": "spk-29",
+      "part": "Part 3",
+      "question": "Should university curricula focus more on practical job skills or theoretical knowledge?"
+    },
+    {
+      "id": "spk-30",
+      "part": "Part 3",
+      "question": "How might healthcare and life expectancy change over the next thirty years?"
+    },
+    {
+      "id": "spk-31",
+      "part": "Part 1",
+      "question": "Do you prefer spending your weekends indoors or outdoors?"
+    },
+    {
+      "id": "spk-32",
+      "part": "Part 1",
+      "question": "What kind of music helps you concentrate or relax?"
+    },
+    {
+      "id": "spk-33",
+      "part": "Part 1",
+      "question": "How often do you use public transportation in your city?"
+    },
+    {
+      "id": "spk-34",
+      "part": "Part 1",
+      "question": "Do you enjoy taking photos when you visit new places?"
+    },
+    {
+      "id": "spk-35",
+      "part": "Part 1",
+      "question": "Are you more of a morning person or a night owl?"
+    },
+    {
+      "id": "spk-36",
+      "part": "Part 1",
+      "question": "What kinds of apps do you use most frequently on your phone?"
+    },
+    {
+      "id": "spk-37",
+      "part": "Part 1",
+      "question": "Do you like wearing formal clothes or casual outfits?"
+    },
+    {
+      "id": "spk-38",
+      "part": "Part 1",
+      "question": "How do you usually keep in touch with friends who live far away?"
+    },
+    {
+      "id": "spk-39",
+      "part": "Part 1",
+      "question": "Have you ever tried growing plants or vegetables at home?"
+    },
+    {
+      "id": "spk-40",
+      "part": "Part 1",
+      "question": "What is your favorite time of year, and why?"
+    },
+    {
+      "id": "spk-41",
+      "part": "Part 1",
+      "question": "Do you prefer shopping online or visiting physical stores?"
+    },
+    {
+      "id": "spk-42",
+      "part": "Part 1",
+      "question": "Did you learn any musical instrument when you were at school?"
+    },
+    {
+      "id": "spk-43",
+      "part": "Part 1",
+      "question": "What kind of movies or documentaries do you like watching?"
+    },
+    {
+      "id": "spk-44",
+      "part": "Part 1",
+      "question": "Do you think it is important to take short breaks during work or study?"
+    },
+    {
+      "id": "spk-45",
+      "part": "Part 1",
+      "question": "Would you ever like to live in a small coastal town?"
+    },
+    {
+      "id": "spk-46",
+      "part": "Part 3",
+      "question": "Do you think social media brings people closer together or makes them feel more isolated?"
+    },
+    {
+      "id": "spk-47",
+      "part": "Part 3",
+      "question": "How should cities balance economic growth with preserving public green spaces?"
+    },
+    {
+      "id": "spk-48",
+      "part": "Part 3",
+      "question": "Is it better for young graduates to work for a large corporation or a small startup?"
+    },
+    {
+      "id": "spk-49",
+      "part": "Part 3",
+      "question": "Why are traditional crafts and local languages disappearing in many regions?"
+    },
+    {
+      "id": "spk-50",
+      "part": "Part 3",
+      "question": "Should governments subsidize electric vehicles or invest more in public rail networks?"
+    },
+    {
+      "id": "spk-51",
+      "part": "Part 3",
+      "question": "How has online shopping transformed the character of local high streets and markets?"
+    },
+    {
+      "id": "spk-52",
+      "part": "Part 3",
+      "question": "Do you believe standardized exams accurately measure a student's true ability?"
+    },
+    {
+      "id": "spk-53",
+      "part": "Part 3",
+      "question": "What challenges do aging populations pose for healthcare and pension systems?"
+    },
+    {
+      "id": "spk-54",
+      "part": "Part 3",
+      "question": "How can individuals verify trustworthy news in the era of fast digital media?"
+    },
+    {
+      "id": "spk-55",
+      "part": "Part 3",
+      "question": "Should museums and national parks be free for local residents?"
+    },
+    {
+      "id": "spk-56",
+      "part": "Part 3",
+      "question": "In what ways does international travel help reduce cultural stereotypes?"
+    },
+    {
+      "id": "spk-57",
+      "part": "Part 3",
+      "question": "Do you think a four-day workweek could become standard in the future?"
+    },
+    {
+      "id": "spk-58",
+      "part": "Part 3",
+      "question": "Why do people sometimes procrastinate on important long-term goals?"
+    },
+    {
+      "id": "spk-59",
+      "part": "Part 3",
+      "question": "How can parents encourage children to develop healthy screen-time habits?"
+    },
+    {
+      "id": "spk-60",
+      "part": "Part 3",
+      "question": "What makes a neighborhood feel genuinely safe and welcoming for everyone?"
+    }
+  ],
+  "cueCards": [
+    {
+      "id": "cue-01",
+      "topic": "Describe a useful skill you learned recently.",
+      "bullets": [
+        "What the skill is",
+        "How and where you learned it",
+        "Why you decided to learn it",
+        "And explain how this skill helps you in daily life or work."
+      ]
+    },
+    {
+      "id": "cue-02",
+      "topic": "Describe a memorable train or long-distance journey you took.",
+      "bullets": [
+        "Where you went and who you traveled with",
+        "How long the journey took",
+        "What you saw or did during the trip",
+        "And explain why this journey was memorable."
+      ]
+    },
+    {
+      "id": "cue-03",
+      "topic": "Describe a book or article that taught you something valuable.",
+      "bullets": [
+        "What it was about",
+        "When and why you read it",
+        "What key idea stood out to you",
+        "And explain how it influenced your thinking or habits."
+      ]
+    },
+    {
+      "id": "cue-04",
+      "topic": "Describe a quiet place where you like to study, work, or relax.",
+      "bullets": [
+        "Where this place is located",
+        "What it looks like",
+        "How often you go there",
+        "And explain why you find this place peaceful."
+      ]
+    },
+    {
+      "id": "cue-05",
+      "topic": "Describe a piece of technology that has improved your productivity.",
+      "bullets": [
+        "What the technology or software is",
+        "How you started using it",
+        "What tasks it helps you complete",
+        "And explain why it is important to you."
+      ]
+    },
+    {
+      "id": "cue-06",
+      "topic": "Describe a time when you solved a difficult problem at work or school.",
+      "bullets": [
+        "What the problem was",
+        "What caused it",
+        "How you approached and resolved it",
+        "And explain how you felt after solving it."
+      ]
+    },
+    {
+      "id": "cue-07",
+      "topic": "Describe an environmental initiative or green space in your city.",
+      "bullets": [
+        "Where it is located",
+        "What people do there",
+        "How it benefits the local community",
+        "And explain why more cities need similar initiatives."
+      ]
+    },
+    {
+      "id": "cue-08",
+      "topic": "Describe a person who inspired you to work hard or learn something new.",
+      "bullets": [
+        "Who this person is",
+        "How you know them",
+        "What qualities or achievements they have",
+        "And explain how they motivated you."
+      ]
+    },
+    {
+      "id": "cue-09",
+      "topic": "Describe a healthy habit you practice regularly.",
+      "bullets": [
+        "What the habit is",
+        "When and how you started it",
+        "How you stay consistent",
+        "And explain how it improves your physical or mental well-being."
+      ]
+    },
+    {
+      "id": "cue-10",
+      "topic": "Describe a historical building or cultural landmark you have visited.",
+      "bullets": [
+        "Where it is situated",
+        "What makes its architecture or history unique",
+        "Who you visited it with",
+        "And explain why it is worth preserving."
+      ]
+    },
+    {
+      "id": "cue-11",
+      "topic": "Describe a small business or online project you admire.",
+      "bullets": [
+        "What products or services it offers",
+        "How you discovered it",
+        "What makes it stand out from competitors",
+        "And explain why you think it is successful."
+      ]
+    },
+    {
+      "id": "cue-12",
+      "topic": "Describe an important decision you made that had a positive outcome.",
+      "bullets": [
+        "What the decision was",
+        "What options you considered",
+        "How you made your final choice",
+        "And explain how it changed your situation for the better."
+      ]
+    },
+    {
+      "id": "cue-13",
+      "topic": "Describe a helpful piece of advice someone gave you.",
+      "bullets": [
+        "Who gave you the advice",
+        "What the situation was",
+        "What the advice was",
+        "And explain how it helped you afterward."
+      ]
+    },
+    {
+      "id": "cue-14",
+      "topic": "Describe a public park or garden you enjoy visiting.",
+      "bullets": [
+        "Where it is located",
+        "How often you go there",
+        "What activities people do in it",
+        "And explain why you like spending time there."
+      ]
+    },
+    {
+      "id": "cue-15",
+      "topic": "Describe an electronic device that makes your daily life easier.",
+      "bullets": [
+        "What the device is",
+        "When you started using it",
+        "How you use it in your routine",
+        "And explain why it is so useful to you."
+      ]
+    },
+    {
+      "id": "cue-16",
+      "topic": "Describe a time you worked with others to complete a challenging task.",
+      "bullets": [
+        "What the task was",
+        "Who you worked with",
+        "What role you played in the team",
+        "And explain how you felt when it was finished."
+      ]
+    },
+    {
+      "id": "cue-17",
+      "topic": "Describe a city you would like to visit for the first time.",
+      "bullets": [
+        "Which city it is",
+        "Where it is located",
+        "What you would like to see or do there",
+        "And explain why it appeals to you."
+      ]
+    },
+    {
+      "id": "cue-18",
+      "topic": "Describe a traditional festival or celebration in your country.",
+      "bullets": [
+        "What the celebration is called",
+        "When it usually takes place",
+        "How people celebrate it",
+        "And explain why it is meaningful to you."
+      ]
+    },
+    {
+      "id": "cue-19",
+      "topic": "Describe a time when you had to wait a long time for something.",
+      "bullets": [
+        "What you were waiting for",
+        "How long you had to wait",
+        "What you did to pass the time",
+        "And explain how you felt about the experience."
+      ]
+    },
+    {
+      "id": "cue-20",
+      "topic": "Describe an inspiring teacher or mentor you have known.",
+      "bullets": [
+        "Who this person is",
+        "How you met them",
+        "What they taught you",
+        "And explain why they inspired you."
+      ]
+    },
+    {
+      "id": "cue-21",
+      "topic": "Describe a goal you set for yourself and successfully achieved.",
+      "bullets": [
+        "What the goal was",
+        "Why you chose it",
+        "What steps you took to achieve it",
+        "And explain what you learned from the process."
+      ]
+    },
+    {
+      "id": "cue-22",
+      "topic": "Describe a quiet place where you like to read, study, or think.",
+      "bullets": [
+        "Where this place is",
+        "How you discovered it",
+        "What it looks and sounds like",
+        "And explain why you prefer it over other places."
+      ]
+    },
+    {
+      "id": "cue-23",
+      "topic": "Describe a small business or café in your neighborhood that you admire.",
+      "bullets": [
+        "What kind of business it is",
+        "Where it is situated",
+        "What makes its service or products special",
+        "And explain why you recommend it to others."
+      ]
+    },
+    {
+      "id": "cue-24",
+      "topic": "Describe a positive change you made to your daily lifestyle recently.",
+      "bullets": [
+        "What the change was",
+        "Why you decided to make it",
+        "Whether it was difficult to maintain",
+        "And explain how it has improved your well-being."
+      ]
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      {
+        "key": "fluencyCoherence",
+        "name": "Fluency and Coherence",
+        "weight": "25%",
+        "focusId": "Kelancaran berbicara tanpa jeda panjang mencari kosakata, kemampuan mengembangkan jawaban secara runtut, dan penggunaan penanda wacana (discourse markers).",
+        "bandDescriptors": {
+          "6.0": "Mampu berbicara panjang lebar meski sesekali ragu, mengulang kata, atau mengoreksi diri; memakai kata hubung dasar dengan cukup tepat.",
+          "7.0": "Berbicara lancar tanpa usaha berlebih; jeda hanya sesekali untuk mencari ide, bukan kosakata dasar; penanda wacana bervariasi.",
+          "8.0": "Berbicara sangat lancar dengan keraguan minimal yang bersifat alami (berpikir konseptual); pengembangan topik koheren dan mendalam."
+        }
+      },
+      {
+        "key": "lexicalResource",
+        "name": "Lexical Resource",
+        "weight": "25%",
+        "focusId": "Kekayaan diksi, penggunaan frasa idiomatik yang tepat konteks, kolokasi alami, dan kemampuan memparafrase saat lupa satu istilah.",
+        "bandDescriptors": {
+          "6.0": "Kosakata cukup untuk membahas topik familiar maupun abstrak secara rinci, meski parafrase belum selalu mulus.",
+          "7.0": "Menggunakan kosakata fleksibel untuk berbagai topik, menyertakan beberapa ungkapan idiomatik dan kolokasi alami secara tepat.",
+          "8.0": "Menggunakan kosakata luas secara presisi dan idiomatik; mampu memparafrase hambatan bahasa dengan sangat mulus."
+        }
+      },
+      {
+        "key": "grammaticalRange",
+        "name": "Grammatical Range and Accuracy",
+        "weight": "25%",
+        "focusId": "Fleksibilitas penggunaan struktur kalimat kompleks (tenses naratif, pengandaian, modal spekulasi di Part 3) serta akurasi gramatikal.",
+        "bandDescriptors": {
+          "6.0": "Mengombinasikan struktur sederhana dan kompleks dengan fleksibilitas terbatas; kesalahan sering muncul pada kalimat kompleks.",
+          "7.0": "Menggunakan beragam struktur kompleks secara fleksibel; cukup banyak kalimat bebas kesalahan meski sesekali terjadi slip minor.",
+          "8.0": "Menggunakan variasi struktur gramatikal secara luas dan akurat; sebagian besar tuturan sepenuhnya bebas kesalahan."
+        }
+      },
+      {
+        "key": "pronunciation",
+        "name": "Pronunciation",
+        "weight": "25%",
+        "focusId": "Kejelasan artikulasi bunyi individu, penekanan suku kata (word stress), intonasi kalimat (sentence stress & pitch), dan keterpahaman.",
+        "bandDescriptors": {
+          "6.0": "Umumnya mudah dipahami sepanjang sesi meski pelafalan kata tertentu atau intonasi kadang kurang tepat.",
+          "7.0": "Menunjukkan seluruh fitur pelafalan positif dari Band 6 dengan kontrol intonasi dan ritme yang lebih konsisten serta mudah dipahami.",
+          "8.0": "Sangat mudah dipahami sepanjang waktu; aksen ibu tidak mengganggu kejelasan; penggunaan intonasi dan penekanan sangat ekspresif."
+        }
+      }
+    ],
+    "bandSamples": [
+      {
+        "band": "Band 6.0 Sample Response (Part 1)",
+        "question": "What kind of daily routine helps you stay productive?",
+        "response": "I usually wake up at 6 AM and drink coffee first. After that, I check my to-do list on my laptop and do the hardest work in the morning because my brain is still fresh. Sometimes I get distracted by my phone, so I try to put it in another room.",
+        "analysis": "Jawaban langsung, runtut, dan mudah dipahami, namun struktur kalimat dan kosakata ('hardest work', 'still fresh') masih tergolong umum."
+      },
+      {
+        "band": "Band 7.5+ Sample Response (Part 1)",
+        "question": "What kind of daily routine helps you stay productive?",
+        "response": "I find that starting my morning with a structured time-blocking routine makes a huge difference. Before checking messages, I dedicate the first ninety minutes to high-focus analytical tasks while my concentration is at its peak. Keeping my phone out of reach also prevents unnecessary context switching.",
+        "analysis": "Menggunakan penanda wacana alami ('I find that...'), kolokasi presisi ('structured time-blocking', 'at its peak', 'context switching'), dan ritme kalimat kompleks yang lancar."
+      }
+    ]
+  }
+}

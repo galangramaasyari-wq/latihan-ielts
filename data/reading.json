@@ -1,0 +1,802 @@
+{
+  "passages": [
+    {
+      "id": "read-01",
+      "title": "Vertical Farming in Dense Metropolitan Areas",
+      "text": "As global urban populations continue to expand, traditional agriculture faces mounting pressure from shrinking arable land and unpredictable weather patterns. Vertical farming—the practice of growing crops in vertically stacked layers inside controlled indoor environments—has emerged as a promising supplement to conventional food supply chains.\n\nBy utilizing hydroponic and aeroponic nutrient delivery systems alongside LED lighting tailored to specific plant wavelengths, indoor farms can operate year-round while consuming up to 90 percent less water than open-field farming. Furthermore, locating production facilities within city limits drastically reduces transportation distances, preserving nutritional freshness and cutting supply-chain carbon emissions.\n\nHowever, high electricity consumption for climate control and artificial illumination remains a significant economic hurdle, particularly for staple grains such as wheat and rice that require extensive space and energy. Consequently, most commercial vertical farms currently focus on high-margin leafy greens, culinary herbs, and strawberries until renewable energy costs decline further.",
+      "questions": [
+        {
+          "question": "Vertical farming completely replaces traditional agriculture worldwide.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebutnya sebagai 'a promising supplement', bukan pengganti total."
+        },
+        {
+          "question": "Indoor vertical farms can reduce water usage by up to 90 percent compared with open-field farming.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan secara eksplisit pada paragraf kedua."
+        },
+        {
+          "question": "Most vertical farms currently generate their electricity from rooftop wind turbines.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanation": "Sumber pembangkit listrik tidak dibahas dalam teks."
+        },
+        {
+          "question": "Why are staple grains rarely grown in commercial vertical farms?",
+          "options": [
+            "They cannot grow under LED lights",
+            "They require large amounts of space and energy",
+            "Consumers prefer open-field grains"
+          ],
+          "answer": "They require large amounts of space and energy",
+          "explanation": "Paragraf ketiga menyebut kendala biaya listrik untuk biji-bijian pokok yang butuh ruang dan energi besar."
+        },
+        {
+          "question": "Which crops are currently most profitable for indoor vertical farms?",
+          "options": [
+            "Wheat and corn",
+            "Leafy greens, herbs, and strawberries",
+            "Root vegetables"
+          ],
+          "answer": "Leafy greens, herbs, and strawberries",
+          "explanation": "Disebutkan pada kalimat terakhir bacaan."
+        }
+      ]
+    },
+    {
+      "id": "read-02",
+      "title": "The Evolution of Urban Public Transit and Congestion Pricing",
+      "text": "Rapid motorization during the twentieth century reshaped metropolitan landscapes around private automobiles, resulting in chronic traffic congestion, deteriorating air quality, and lost economic productivity. To reverse these trends, several major cities—beginning with Singapore in 1975 and later London and Stockholm—implemented congestion pricing schemes that charge motorists for entering central business districts during peak hours.\n\nEmpirical evaluations demonstrate that well-designed congestion charges typically reduce inner-city traffic volumes by 15 to 25 percent within the first year of operation. Crucially, the public acceptability of such policies depends heavily on how revenues are allocated. In Stockholm, public opposition fell sharply once residents experienced faster bus commutes and saw toll revenues reinvested directly into expanding rail and cycle networks.\n\nCritics argue that flat road charges disproportionately burden low-income commuters who lack viable transit alternatives. To address equity concerns, urban planners increasingly advocate pairing congestion fees with targeted discounts for off-peak travel, commercial deliveries, and low-income households.",
+      "questions": [
+        {
+          "question": "London was the very first city in the world to introduce congestion pricing.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut Singapura memulainya lebih dulu pada 1975."
+        },
+        {
+          "question": "Congestion pricing typically lowers central traffic volume by 15% to 25% in its initial year.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada awal paragraf kedua."
+        },
+        {
+          "question": "What helped increase public support for congestion pricing in Stockholm?",
+          "options": [
+            "Lowering fuel taxes",
+            "Reinvesting toll revenue into public transit and bike lanes",
+            "Banning private cars completely"
+          ],
+          "answer": "Reinvesting toll revenue into public transit and bike lanes",
+          "explanation": "Pendapatan tol diinvestasikan kembali untuk memperluas jaringan kereta dan sepeda."
+        },
+        {
+          "question": "All low-income commuters in London receive full exemptions from congestion charges.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanation": "Teks hanya menyebut perencana kota menganjurkan diskon bertarget secara umum, bukan pengecualian penuh khusus di London."
+        },
+        {
+          "question": "What equity measure do urban planners propose alongside congestion fees?",
+          "options": [
+            "Higher parking fines",
+            "Targeted discounts for off-peak travel and low-income households",
+            "Free electric vehicles"
+          ],
+          "answer": "Targeted discounts for off-peak travel and low-income households",
+          "explanation": "Disebutkan pada kalimat terakhir."
+        }
+      ]
+    },
+    {
+      "id": "read-03",
+      "title": "Neuroplasticity and Lifelong Second Language Acquisition",
+      "text": "For decades, the 'Critical Period Hypothesis' suggested that human brains lose their capacity to acquire a second language fluently after puberty. While younger learners undeniably exhibit a natural advantage in mastering native-like pronunciation, contemporary neuroimaging research reveals that the adult brain retains remarkable neuroplasticity—the ability to reorganize neural pathways in response to new learning experiences.\n\nLongitudinal studies comparing bilingual and monolingual older adults indicate that sustained language study strengthens executive control networks in the prefrontal cortex. Specifically, regularly switching between two linguistic systems enhances working memory, selective attention, and cognitive flexibility. Moreover, researchers have observed that lifelong bilingualism may delay the onset of dementia symptoms by four to five years compared with monolingual peers.\n\nUnlike children who absorb languages implicitly through play, adults benefit most from explicit metacognitive strategies, spaced repetition, and meaningful communicative practice. Thus, motivation and consistent study habits often outweigh biological age in determining adult proficiency.",
+      "questions": [
+        {
+          "question": "Neuroimaging studies prove that adults cannot form new neural pathways for language learning.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Otak dewasa tetap mempertahankan neuroplastisitas yang luar biasa."
+        },
+        {
+          "question": "Children generally have an advantage over adults in acquiring native-like pronunciation.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada kalimat kedua paragraf pertama."
+        },
+        {
+          "question": "Which cognitive benefit is linked to switching between two languages?",
+          "options": [
+            "Improved eyesight",
+            "Enhanced working memory and cognitive flexibility",
+            "Faster physical reflexes"
+          ],
+          "answer": "Enhanced working memory and cognitive flexibility",
+          "explanation": "Disebutkan pada paragraf kedua."
+        },
+        {
+          "question": "Lifelong bilingualism completely prevents all forms of dementia.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut menunda munculnya gejala ('delay the onset') 4–5 tahun, bukan mencegah total."
+        },
+        {
+          "question": "What factors often matter more than age for adult language learners?",
+          "options": [
+            "Living abroad for ten years",
+            "Motivation and consistent study habits",
+            "Studying exclusively from grammar textbooks"
+          ],
+          "answer": "Motivation and consistent study habits",
+          "explanation": "Disebutkan pada kalimat terakhir bacaan."
+        }
+      ]
+    },
+    {
+      "id": "read-04",
+      "title": "Microplastics in Marine Food Webs and Remediation Strategies",
+      "text": "Microplastics—plastic fragments measuring less than five millimeters in diameter—have infiltrated every layer of the world's oceans, from surface waters to deep-sea trenches. These particles originate either as primary microplastics, such as synthetic textile fibers shed during laundry cycles, or as secondary microplastics resulting from the photodegradation of larger plastic debris.\n\nBecause microplastics resemble natural plankton in size, filter-feeding organisms including mussels, zooplankton, and juvenile fish frequently ingest them. Once inside the digestive tract, plastics can cause physical blockages and leach toxic chemical additives, which subsequently bioaccumulate up the marine food web into commercial seafood consumed by humans.\n\nAddressing this crisis requires interventions across the entire product lifecycle. Wastewater treatment plants are testing fine-mesh membrane bioreactors capable of capturing over 95 percent of microfibers, while material scientists are developing marine-biodegradable polymers derived from seaweed and crustacean shells.",
+      "questions": [
+        {
+          "question": "Microplastics are defined as plastic particles smaller than five millimeters.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Definisi eksplisit pada kalimat pertama."
+        },
+        {
+          "question": "How are secondary microplastics formed?",
+          "options": [
+            "From cosmetic microbeads",
+            "Through the photodegradation of larger plastic waste",
+            "From volcanic ash"
+          ],
+          "answer": "Through the photodegradation of larger plastic waste",
+          "explanation": "Terbentuk dari fotodegradasi sampah plastik yang lebih besar."
+        },
+        {
+          "question": "Why do filter-feeding marine animals frequently consume microplastics?",
+          "options": [
+            "They are attracted to bright colors",
+            "Microplastics are similar in size to natural plankton",
+            "Plastics taste like algae"
+          ],
+          "answer": "Microplastics are similar in size to natural plankton",
+          "explanation": "Ukurannya menyerupai plankton alami."
+        },
+        {
+          "question": "Membrane bioreactors in wastewater plants can trap more than 95% of microfibers.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada paragraf ketiga."
+        },
+        {
+          "question": "Seaweed-based polymers are currently cheaper to produce than conventional polyethylene.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanation": "Perbandingan biaya produksi tidak disebutkan dalam teks."
+        }
+      ]
+    },
+    {
+      "id": "read-05",
+      "title": "The Psychology of Procrastination and Time Perception",
+      "text": "Procrastination is frequently misunderstood as a mere failure of time management or laziness. However, behavioral psychologists increasingly view chronic procrastination as an emotion-regulation problem: individuals delay tasks not because they cannot schedule their day, but because they seek immediate relief from negative moods such as boredom, self-doubt, or fear of failure associated with a challenging assignment.\n\nThis phenomenon is closely linked to 'present bias'—the tendency of the human brain to prioritize immediate comfort over future rewards. When confronted with a complex project, the amygdala triggers a mild threat response, prompting the person to switch to low-effort distractions like checking social media, which delivers a quick dopamine hit.\n\nEmpirical interventions suggest that breaking intimidating goals into tiny, concrete initial actions—such as writing a single rough paragraph—reduces emotional friction. Additionally, practicing self-compassion rather than harsh self-criticism after a delay lowers anxiety and makes individuals significantly more likely to resume work promptly.",
+      "questions": [
+        {
+          "question": "Behavioral psychologists define chronic procrastination primarily as poor calendar scheduling.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebutnya sebagai masalah regulasi emosi, bukan sekadar manajemen waktu."
+        },
+        {
+          "question": "What is 'present bias' according to the passage?",
+          "options": [
+            "Forgetting past mistakes",
+            "Prioritizing immediate comfort over future rewards",
+            "Overestimating future free time"
+          ],
+          "answer": "Prioritizing immediate comfort over future rewards",
+          "explanation": "Definisi eksplisit pada paragraf kedua."
+        },
+        {
+          "question": "Why do people often turn to social media when facing a difficult task?",
+          "options": [
+            "To find academic references",
+            "To get a quick dopamine hit and relieve mild threat stress",
+            "Because social media improves focus"
+          ],
+          "answer": "To get a quick dopamine hit and relieve mild threat stress",
+          "explanation": "Untuk mengalihkan respons ancaman ringan dan mendapat dorongan dopamin cepat."
+        },
+        {
+          "question": "Harsh self-criticism helps procrastinators finish their work faster.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Justru belas kasih pada diri sendiri (self-compassion) yang menurunkan kecemasan dan membantu melanjutkan kerja."
+        },
+        {
+          "question": "Which practical strategy helps lower emotional friction when starting a large project?",
+          "options": [
+            "Waiting until the night before the deadline",
+            "Breaking the goal into a tiny, concrete first step",
+            "Working for eight hours without breaks"
+          ],
+          "answer": "Breaking the goal into a tiny, concrete first step",
+          "explanation": "Memecah tujuan menjadi tindakan awal kecil yang konkret."
+        }
+      ]
+    },
+    {
+      "id": "read-06",
+      "title": "Rewilding Ecosystems and Trophic Cascades",
+      "text": "Rewilding is a progressive conservation strategy aimed at restoring natural ecosystems by reintroducing keystone species and allowing ecological processes to self-regulate with minimal human intervention. Unlike traditional conservation, which often focuses on preserving static landscapes, rewilding embraces dynamic ecological change.\n\nA landmark illustration of rewilding occurred in Yellowstone National Park following the reintroduction of gray wolves in 1995. Prior to their return, unchecked elk populations had overgrazed riverbank willows and aspens, destabilizing stream banks and reducing habitats for songbirds and beavers. Once wolves restored natural predation pressure, elk altered their grazing behavior, enabling riparian forests to regenerate—a chain reaction ecologists call a 'trophic cascade'.\n\nDespite its ecological successes, rewilding can spark friction with rural farmers concerned about livestock predation or crop damage. Successful programs therefore combine ecological restoration with compensation funds, protective fencing, and eco-tourism revenue sharing.",
+      "questions": [
+        {
+          "question": "Rewilding relies on continuous, intensive human management of landscapes.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut 'with minimal human intervention'."
+        },
+        {
+          "question": "What happened in Yellowstone before gray wolves were reintroduced in 1995?",
+          "options": [
+            "Wolves attacked local tourists",
+            "Overabundant elk overgrazed riverbank trees",
+            "Beavers dammed all major rivers"
+          ],
+          "answer": "Overabundant elk overgrazed riverbank trees",
+          "explanation": "Populasi rusa elk yang tak terkendali memakan habis pohon willow dan aspen di tepi sungai."
+        },
+        {
+          "question": "What does the term 'trophic cascade' refer to in the passage?",
+          "options": [
+            "A type of waterfall in Yellowstone",
+            "An ecological chain reaction triggered by a top predator",
+            "A seasonal migration of songbirds"
+          ],
+          "answer": "An ecological chain reaction triggered by a top predator",
+          "explanation": "Reaksi berantai ekologis setelah predator puncak dipulihkan."
+        },
+        {
+          "question": "All farmers surrounding Yellowstone welcomed the reintroduction of wolves.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Rewilding memicu gesekan dengan peternak pedesaan yang khawatir ternaknya dimangsa."
+        },
+        {
+          "question": "How do successful rewilding initiatives address rural community concerns?",
+          "options": [
+            "By relocating farms to cities",
+            "Through compensation funds, fencing, and eco-tourism revenue sharing",
+            "By banning livestock farming"
+          ],
+          "answer": "Through compensation funds, fencing, and eco-tourism revenue sharing",
+          "explanation": "Disebutkan pada kalimat terakhir bacaan."
+        }
+      ]
+    },
+    {
+      "id": "read-07",
+      "title": "Microplastics in Freshwater Ecosystems",
+      "text": "Although public concern over plastic pollution often focuses on marine garbage patches, recent hydrological surveys indicate that freshwater rivers and lakes carry comparable concentrations of microplastics—particles smaller than five millimeters in diameter. These fragments originate from the breakdown of discarded packaging, synthetic clothing fibers shed during laundry cycles, and industrial pellets lost in transit.\n\nOnce suspended in freshwater systems, microplastics are readily ingested by plankton, invertebrates, and juvenile fish, entering food webs and potentially accumulating in higher predators. Researchers warn that these particles can also act as carriers for chemical pollutants absorbed from surrounding water, compounding toxicological risks.\n\nBecause municipal wastewater treatment plants were not originally engineered to capture microscopic fibers, upgrading filtration stages and adopting washing-machine lint traps represent immediate, cost-effective interventions. Long-term reductions, however, depend on phasing out unnecessary single-use plastics and redesigning textiles to shed fewer fibers.",
+      "questions": [
+        {
+          "question": "Microplastics are defined in the passage as particles smaller than five millimeters.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Teks menyebut 'particles smaller than five millimeters in diameter'."
+        },
+        {
+          "question": "Freshwater rivers carry far fewer microplastics than oceans according to recent surveys.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut 'comparable concentrations' (konsentrasi sebanding)."
+        },
+        {
+          "question": "Most governments have already banned synthetic clothing worldwide.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanation": "Tidak ada informasi tentang pelarangan global pakaian sintetis."
+        },
+        {
+          "question": "What additional hazard do microplastics pose besides being ingested?",
+          "options": [
+            "They block sunlight completely",
+            "They carry chemical pollutants",
+            "They freeze freshwater faster"
+          ],
+          "answer": "They carry chemical pollutants",
+          "explanation": "'Act as carriers for chemical pollutants absorbed from surrounding water'."
+        },
+        {
+          "question": "Which short-term solution is highlighted as cost-effective?",
+          "options": [
+            "Deep-sea dredging",
+            "Upgrading filtration and washing-machine lint traps",
+            "Eliminating fishing"
+          ],
+          "answer": "Upgrading filtration and washing-machine lint traps",
+          "explanation": "Disebutkan pada awal paragraf ketiga."
+        }
+      ]
+    },
+    {
+      "id": "read-08",
+      "title": "The Revival of Night Trains Across Europe",
+      "text": "Following decades of decline triggered by budget airlines and high-speed daytime rail, overnight sleeper trains are experiencing a notable resurgence across Europe. Environmental awareness and mounting frustration with airport security delays have prompted both travelers and national rail operators to reconsider nocturnal journeys connecting major capitals.\n\nFrom a climate perspective, a long-distance sleeper train generates roughly one-tenth of the carbon emissions produced by an equivalent short-haul flight. Modernized sleeper carriages now feature private compartments, quiet sleeping pods, and reliable onboard Wi-Fi, addressing longstanding complaints regarding comfort and privacy.\n\nNevertheless, cross-border night trains remain financially challenging. Operators must pay varying national track-access charges, coordinate different electrical voltage systems, and maintain specialized rolling stock that runs only once every twenty-four hours. Industry analysts suggest that harmonized European rail regulations and reduced track fees are essential if sleeper services are to compete sustainably with low-cost aviation.",
+      "questions": [
+        {
+          "question": "Budget airlines contributed to the earlier decline of European night trains.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Paragraf pertama menyebut penurunan akibat maskapai hemat biaya dan kereta cepat siang hari."
+        },
+        {
+          "question": "A sleeper train produces about half the carbon emissions of a short-haul flight.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut 'roughly one-tenth' (sekitar sepersepuluh), bukan setengah."
+        },
+        {
+          "question": "All sleeper trains currently operate at a high profit margin.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Paragraf ketiga menyatakan mereka tetap menantang secara finansial."
+        },
+        {
+          "question": "Which upgrade helps solve past complaints about comfort?",
+          "options": [
+            "Removing dining cars",
+            "Private compartments and quiet sleeping pods",
+            "Faster boarding gates"
+          ],
+          "answer": "Private compartments and quiet sleeping pods",
+          "explanation": "Disebutkan pada kalimat terakhir paragraf kedua."
+        },
+        {
+          "question": "What do analysts recommend to make night trains more competitive?",
+          "options": [
+            "Raising airport taxes only",
+            "Harmonized regulations and lower track fees",
+            "Shortening routes to 100 km"
+          ],
+          "answer": "Harmonized regulations and lower track fees",
+          "explanation": "Kalimat terakhir menekankan regulasi terpadu dan penurunan biaya jalur."
+        }
+      ]
+    },
+    {
+      "id": "read-09",
+      "title": "Bilingualism and Cognitive Flexibility",
+      "text": "For much of the twentieth century, educators cautioned parents that raising children in bilingual households might delay language acquisition and confuse developing minds. Over the past three decades, however, cognitive neuroscience has largely overturned that view, revealing that managing two linguistic systems strengthens executive function.\n\nBecause both languages remain simultaneously active in a bilingual person's brain, speakers must constantly suppress the non-target language while selecting appropriate vocabulary and grammar. Neurologists compare this mental exercise to a continuous workout for attention control, task switching, and working memory.\n\nLongitudinal studies further indicate that lifelong bilingualism is associated with greater cognitive reserve in older adulthood, delaying the visible onset of age-related memory decline by an average of several years. Researchers emphasize, however, that vocabulary size within each individual language can initially appear smaller in young bilingual children before equalizing by late primary school.",
+      "questions": [
+        {
+          "question": "Early twentieth-century educators widely encouraged bilingual parenting.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Dulu pendidik justru memperingatkan orang tua bahwa hal itu mungkin menunda bahasa."
+        },
+        {
+          "question": "Both languages stay active simultaneously in a bilingual brain.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada awal paragraf kedua."
+        },
+        {
+          "question": "Lifelong bilingualism completely prevents memory decline.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut hanya menunda kemunculan gejala rata-rata beberapa tahun."
+        },
+        {
+          "question": "Which cognitive skill benefits from switching between two languages?",
+          "options": [
+            "Mathematical speed only",
+            "Executive function and attention control",
+            "Physical reflexes"
+          ],
+          "answer": "Executive function and attention control",
+          "explanation": "Paragraf 1 & 2 menyoroti fungsi eksekutif dan kontrol perhatian."
+        },
+        {
+          "question": "What temporary difference can appear in young bilingual children?",
+          "options": [
+            "Poor hearing",
+            "Smaller vocabulary size in each single language initially",
+            "Inability to read"
+          ],
+          "answer": "Smaller vocabulary size in each single language initially",
+          "explanation": "Disebutkan pada kalimat terakhir sebelum akhirnya setara di akhir SD."
+        }
+      ]
+    },
+    {
+      "id": "read-10",
+      "title": "Passive Cooling Design in Tropical Architecture",
+      "text": "As global temperatures climb and air-conditioning demand surges across tropical megacities, architects are rediscovering traditional passive cooling strategies that reduce reliance on mechanical refrigeration. Prior to modern HVAC systems, vernacular buildings in Southeast Asia and the Middle East stayed remarkably comfortable through orientation, shade, and natural airflow.\n\nKey techniques include wide overhanging eaves that block high midday sun, elevated timber floors that permit air circulation underneath, and cross-ventilation corridors aligned with prevailing breezes. In arid climates, thick masonry walls with high thermal mass absorb daytime heat slowly and release it at night once outside air cools.\n\nContemporary green skyscrapers are adapting these principles using computer modeling to design double-skin façades, shaded sky gardens, and reflective roof coatings. Field audits show that combining passive architecture with smart shading can cut building cooling loads by 30 to 45 percent.",
+      "questions": [
+        {
+          "question": "Air-conditioning demand is decreasing in tropical megacities.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut 'air-conditioning demand surges' (melonjak)."
+        },
+        {
+          "question": "Wide overhanging eaves help block high midday sunlight.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan di paragraf kedua."
+        },
+        {
+          "question": "Double-skin façades are more expensive than standard glass walls.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "explanation": "Perbandingan harga konstruksi tidak dibahas."
+        },
+        {
+          "question": "How do thick masonry walls help in arid climates?",
+          "options": [
+            "They reflect rain",
+            "They absorb daytime heat slowly and release it at night",
+            "They generate electricity"
+          ],
+          "answer": "They absorb daytime heat slowly and release it at night",
+          "explanation": "Sifat massa termal tinggi pada dinding tebal."
+        },
+        {
+          "question": "By how much can passive cooling cut building cooling loads?",
+          "options": [
+            "10% to 15%",
+            "30% to 45%",
+            "70% to 80%"
+          ],
+          "answer": "30% to 45%",
+          "explanation": "Kalimat terakhir menyebut pengurangan 30–45%."
+        }
+      ]
+    },
+    {
+      "id": "read-11",
+      "title": "The Hidden Role of Urban Trees",
+      "text": "City trees are frequently valued merely for their visual appeal, yet urban forestry studies prove they function as vital municipal infrastructure. A mature tree canopy cools adjacent streets by up to four degrees Celsius through both shading and evapotranspiration, substantially reducing heat-related illness during summer heatwaves.\n\nBeyond temperature control, tree roots stabilize soil and dramatically slow stormwater runoff, lowering the burden on underground drainage pipes during intense monsoon downpours. Leaf surfaces also trap fine particulate matter (PM2.5) emitted by diesel vehicles, improving neighborhood air quality.\n\nDespite these measurable returns, municipal tree budgets often suffer first during economic downturns. Arborists note that newly planted saplings require consistent watering and pruning during their first three years; otherwise, high mortality rates waste public funds and delay canopy benefits by decades.",
+      "questions": [
+        {
+          "question": "Mature tree canopies can lower nearby street temperatures by up to 4°C.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada paragraf pertama."
+        },
+        {
+          "question": "Urban trees increase the risk of flooding during monsoon storms.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Akar pohon justru memperlambat limpasan air hujan dan mengurangi beban drainase."
+        },
+        {
+          "question": "Municipal tree budgets are legally protected from cuts worldwide.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Paragraf ketiga menyebut anggaran pohon sering dipotong pertama kali."
+        },
+        {
+          "question": "What pollutant can leaf surfaces trap?",
+          "options": [
+            "Methane gas",
+            "Fine particulate matter (PM2.5)",
+            "Carbon monoxide only"
+          ],
+          "answer": "Fine particulate matter (PM2.5)",
+          "explanation": "Disebutkan secara eksplisit di paragraf kedua."
+        },
+        {
+          "question": "How long do new saplings need consistent care to survive well?",
+          "options": [
+            "First six months",
+            "First three years",
+            "First ten years"
+          ],
+          "answer": "First three years",
+          "explanation": "Kalimat terakhir menyebut tiga tahun pertama."
+        }
+      ]
+    },
+    {
+      "id": "read-12",
+      "title": "Digital Archiving and Fragile Manuscripts",
+      "text": "Libraries and national museums around the world hold millions of centuries-old manuscripts written on palm leaf, parchment, and acidic nineteenth-century paper. Humidity fluctuations, insect damage, and chemical decay threaten to erase these irreplaceable historical records forever.\n\nHigh-resolution multispectral imaging now allows archivists to photograph fragile pages under controlled cold lighting without physically pressing them flat. Specialized wavelengths even reveal faded ink erased or overwritten centuries ago, enabling historians to read previously lost letters and trade ledgers.\n\nYet digitization introduces its own preservation challenge: file formats and storage hardware become obsolete surprisingly fast. Consequently, modern archivists follow the '3-2-1 rule'—maintaining three copies of every digital master across two different storage media, with at least one copy housed securely off-site—to guard against technical failure and natural disasters.",
+      "questions": [
+        {
+          "question": "Acidic nineteenth-century paper is immune to chemical decay.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Kertas asam abad ke-19 justru terancam pelapukan kimia."
+        },
+        {
+          "question": "Multispectral imaging can reveal faded ink that was previously unreadable.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada kalimat kedua paragraf kedua."
+        },
+        {
+          "question": "Digital archiving eliminates all long-term preservation problems.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Format file dan perangkat keras cepat usang."
+        },
+        {
+          "question": "How does cold lighting protect fragile manuscripts?",
+          "options": [
+            "It speeds up drying",
+            "It avoids heat damage during scanning",
+            "It bleaches old ink"
+          ],
+          "answer": "It avoids heat damage during scanning",
+          "explanation": "Pencahayaan dingin terkontrol melindungi halaman rapuh."
+        },
+        {
+          "question": "What does the '1' in the 3-2-1 backup rule represent?",
+          "options": [
+            "One master password",
+            "At least one copy stored off-site",
+            "One annual printed book"
+          ],
+          "answer": "At least one copy stored off-site",
+          "explanation": "Tiga salinan, dua media berbeda, satu salinan di lokasi terpisah (off-site)."
+        }
+      ]
+    },
+    {
+      "id": "read-13",
+      "title": "The Economics of Food Waste",
+      "text": "Roughly one-third of all food produced globally for human consumption is lost or wasted each year, carrying an economic cost exceeding one trillion dollars while contributing substantially to greenhouse gas emissions. Notably, the pattern of loss differs sharply by income level: in developing regions, spoilage occurs primarily during harvest, storage, and transport due to inadequate cold-chain infrastructure, whereas in wealthy nations, the bulk of waste happens at retail counters and inside household kitchens.\n\nSupermarket aesthetic standards play a surprisingly large role in consumer-end waste. Perfectly edible fruits and vegetables that appear curved, bruised, or slightly undersized are routinely rejected before reaching store shelves. Meanwhile, ambiguous 'best-before' labels frequently mislead shoppers into discarding safe food prematurely.\n\nAddressing food waste requires targeted action at both ends of the chain. Expanding solar-powered cold storage helps rural farmers preserve harvests, while standardized date labeling and discounted 'imperfect produce' aisles reduce unnecessary dumping in urban supermarkets.",
+      "questions": [
+        {
+          "question": "About one-third of global food production is lost or wasted annually.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada kalimat pembuka."
+        },
+        {
+          "question": "Food waste happens mostly in household kitchens in developing countries.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Di negara berkembang kehilangan terjadi di panen/penyimpanan; di negara kaya baru di ritel/rumah tangga."
+        },
+        {
+          "question": "'Best-before' labels always indicate food is dangerous to eat after that date.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebut label ini sering menyesatkan pembeli membuang makanan yang masih aman."
+        },
+        {
+          "question": "Why are some perfectly edible vegetables rejected by supermarkets?",
+          "options": [
+            "Low vitamin content",
+            "Cosmetic/aesthetic imperfection",
+            "High water weight"
+          ],
+          "answer": "Cosmetic/aesthetic imperfection",
+          "explanation": "Standar estetika supermarket menolak bentuk bengkok atau sedikit memar."
+        },
+        {
+          "question": "Which technology helps rural farmers reduce post-harvest spoilage?",
+          "options": [
+            "Automated checkouts",
+            "Solar-powered cold storage",
+            "Drone delivery"
+          ],
+          "answer": "Solar-powered cold storage",
+          "explanation": "Disebutkan pada paragraf ketiga."
+        }
+      ]
+    },
+    {
+      "id": "read-14",
+      "title": "Community Libraries in the Digital Age",
+      "text": "When e-books and search engines became widespread in the early 2000s, many commentators predicted that public libraries would quickly become obsolete. Two decades later, however, attendance records across numerous cities suggest the opposite: modern libraries have reinvented themselves as inclusive civic hubs rather than quiet warehouses of printed volumes.\n\nToday, municipal branches offer free high-speed internet, co-working desks, language conversation clubs, and digital literacy workshops for older citizens. Several forward-thinking networks have even introduced 'libraries of things,' allowing residents to borrow sewing machines, power tools, and camping gear free of charge.\n\nSociologists observe that libraries remain one of the very few non-commercial indoor spaces where people of all ages and income levels can gather without being expected to spend money. Protecting their funding therefore strengthens social cohesion alongside lifelong learning.",
+      "questions": [
+        {
+          "question": "Commentators in the early 2000s predicted libraries would grow rapidly.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Banyak pengamat memprediksi perpustakaan akan cepat usang (obsolete)."
+        },
+        {
+          "question": "A 'library of things' lends non-book items such as tools and camping gear.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "explanation": "Disebutkan pada akhir paragraf kedua."
+        },
+        {
+          "question": "Visitors must buy a coffee to enter co-working desks in public libraries.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "explanation": "Teks menyebutnya 'non-commercial indoor spaces' tanpa kewajiban belanja."
+        },
+        {
+          "question": "Who benefits from digital literacy workshops mentioned in the text?",
+          "options": [
+            "Professional programmers",
+            "Older citizens",
+            "Preschool toddlers"
+          ],
+          "answer": "Older citizens",
+          "explanation": "Paragraf kedua menyebut lokakarya literasi digital untuk warga lansia."
+        },
+        {
+          "question": "What broader social benefit do sociologists associate with libraries?",
+          "options": [
+            "Higher retail sales",
+            "Stronger social cohesion",
+            "Reduced road traffic"
+          ],
+          "answer": "Stronger social cohesion",
+          "explanation": "Kalimat terakhir menyebut kohesi sosial dan pembelajaran sepanjang hayat."
+        }
+      ]
+    }
+  ]
+}
