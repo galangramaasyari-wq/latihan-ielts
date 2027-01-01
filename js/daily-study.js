@@ -1053,10 +1053,11 @@ export function renderDailyStudyView(container, appData) {
             </div>
             ${aiEv.scrambleFeedback ? `<p style="font-size:0.88rem;margin-bottom:6px;"><strong>1. Susun Kalimat:</strong> ${escapeHtml(aiEv.scrambleFeedback)}</p>` : ''}
             ${aiEv.translateFeedback ? `<p style="font-size:0.88rem;margin-bottom:6px;"><strong>2. Terjemahan:</strong> ${escapeHtml(aiEv.translateFeedback)}</p>` : ''}
+            ${aiEv.paragraphFeedback ? `<p style="font-size:0.88rem;margin-bottom:6px;"><strong>3. Paragraf Singkat:</strong> ${escapeHtml(aiEv.paragraphFeedback)}</p>` : ''}
             <p style="font-size:0.9rem;margin-bottom:6px;"><strong>Grammar:</strong> ${escapeHtml(aiEv.grammarFeedback || '-')}</p>
             <p style="font-size:0.9rem;margin-bottom:6px;"><strong>Vocabulary:</strong> ${escapeHtml(aiEv.vocabFeedback || '-')}</p>
             ${aiEv.reason ? `<p style="font-size:0.88rem;color:var(--color-text-muted);margin-bottom:6px;"><strong>${t('Alasan Koreksi', 'Reason')}:</strong> ${escapeHtml(aiEv.reason)}</p>` : ''}
-            ${aiEv.improvedSample ? `<p style="font-size:0.9rem;font-style:italic;background:var(--color-surface-alt);padding:10px;border-radius:8px;">"${escapeHtml(aiEv.improvedSample)}"</p>` : ''}
+            ${aiEv.improvedSample ? `<div style="background:var(--color-surface-alt);padding:10px;border-radius:8px;"><strong style="display:block;font-size:0.82rem;margin-bottom:4px;color:var(--color-text-muted);">Contoh Perbaikan Paragraf (Estimasi Band 7.5+):</strong><p style="font-size:0.9rem;font-style:italic;margin:0;">"${escapeHtml(aiEv.improvedSample)}"</p></div>` : ''}
             ${ans.retryTarget && typeof ans.retryTarget.prevScore === 'number' && typeof aiEv.score === 'number' ? `<p style="font-size:0.84rem;margin:8px 0 0;color:${aiEv.score >= ans.retryTarget.prevScore ? 'var(--color-success, #16a34a)' : 'var(--color-warning)'};"><strong>📈 ${t('Perbandingan Percobaan', 'Retry Comparison')}:</strong> ${ans.retryTarget.prevScore} → <strong>${aiEv.score}</strong> (${aiEv.score - ans.retryTarget.prevScore >= 0 ? '+' : ''}${aiEv.score - ans.retryTarget.prevScore})</p>` : ''}
             <div style="margin-top:10px;">
               <button type="button" id="ds-wrt-retry-btn" class="btn btn-secondary" style="min-height:36px;padding:6px 12px;font-size:0.84rem;">🔁 ${t('Coba Ulang & Perbaiki Jawaban', 'Retry & Improve')}</button>
@@ -1879,7 +1880,7 @@ export function renderDailyStudyView(container, appData) {
       aiBusy = true; render();
       try {
         const prompt = `Evaluasi SELURUH 3 soal latihan Writing harian berikut dalam Bahasa Indonesia secara jujur dan ketat. Kembalikan JSON valid tanpa markdown:
-{"score": 78, "scrambleFeedback": "Analisis jawaban Susun Kalimat vs kunci", "translateFeedback": "Analisis terjemahan vs kalimat Indonesia & makna target", "grammarFeedback": "Analisis grammar semua jawaban (termasuk paragraf)", "vocabFeedback": "Analisis variasi & ketepatan kosakata", "reason": "Ringkasan kekurangan utama agar pengguna tahu bagian mana yang harus diperbaiki", "improvedSample": "Contoh perbaikan paragraf alami Band 7.5+"}
+{"score": 78, "scrambleFeedback": "Analisis jawaban Susun Kalimat vs kunci", "translateFeedback": "Analisis terjemahan vs kalimat Indonesia & makna target", "paragraphFeedback": "Analisis khusus jawaban Paragraf Singkat (kesesuaian instruksi, alur ide, dan hal yang kurang)", "grammarFeedback": "Analisis grammar semua jawaban", "vocabFeedback": "Analisis variasi & ketepatan kosakata", "reason": "Ringkasan kekurangan utama agar pengguna tahu bagian mana yang harus diperbaiki", "improvedSample": "Contoh perbaikan paragraf alami Band 7.5+"}
 
 1) Susun Kalimat
 Kunci benar: "${wPack.scramble?.answer || ''}"
