@@ -1,6 +1,6 @@
 // Service worker: membuat IELTS Academy bisa dibuka offline setelah kunjungan pertama.
 // Naikkan CACHE_VERSION setiap kali Anda merilis perubahan berkas statis.
-const CACHE_VERSION = 'ielts-academy-v47';
+const CACHE_VERSION = 'ielts-academy-v48';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css', 'css/tokens.css', 'css/base.css', 'css/layout.css', 'css/components.css',
