@@ -1051,6 +1051,8 @@ export function renderDailyStudyView(container, appData) {
               <strong>✨ ${t('Hasil Koreksi AI', 'AI Feedback')}</strong>
               <span class="band-pill">${t('Skor Latihan', 'Practice Score')}: ${escapeHtml(String(aiEv.score ?? '-'))}/100</span>
             </div>
+            ${aiEv.scrambleFeedback ? `<p style="font-size:0.88rem;margin-bottom:6px;"><strong>1. Susun Kalimat:</strong> ${escapeHtml(aiEv.scrambleFeedback)}</p>` : ''}
+            ${aiEv.translateFeedback ? `<p style="font-size:0.88rem;margin-bottom:6px;"><strong>2. Terjemahan:</strong> ${escapeHtml(aiEv.translateFeedback)}</p>` : ''}
             <p style="font-size:0.9rem;margin-bottom:6px;"><strong>Grammar:</strong> ${escapeHtml(aiEv.grammarFeedback || '-')}</p>
             <p style="font-size:0.9rem;margin-bottom:6px;"><strong>Vocabulary:</strong> ${escapeHtml(aiEv.vocabFeedback || '-')}</p>
             ${aiEv.reason ? `<p style="font-size:0.88rem;color:var(--color-text-muted);margin-bottom:6px;"><strong>${t('Alasan Koreksi', 'Reason')}:</strong> ${escapeHtml(aiEv.reason)}</p>` : ''}
@@ -1144,6 +1146,7 @@ export function renderDailyStudyView(container, appData) {
                 <strong>✨ Evaluasi AI Ringkasan Reading</strong>
                 <span class="band-pill" style="font-size:0.8rem;">Skor Latihan: ${escapeHtml(String(ans.summaryAiEvaluation.score ?? '-'))}/100</span>
               </div>
+              ${ans.summaryAiEvaluation.mcqFeedback ? `<div><strong>Analisis Semua Soal PG:</strong> ${escapeHtml(ans.summaryAiEvaluation.mcqFeedback)}</div>` : ''}
               <div><strong>Akurasi Ide:</strong> ${escapeHtml(ans.summaryAiEvaluation.accuracyFeedback || '-')}</div>
               <div><strong>Bahasa & Grammar:</strong> ${escapeHtml(ans.summaryAiEvaluation.languageFeedback || '-')}</div>
               ${ans.summaryAiEvaluation.sampleUpgrade ? `<div style="font-style:italic;padding:8px;border-radius:8px;background:var(--color-surface);"><strong>Contoh Ringkasan Lebih Kuat:</strong> "${escapeHtml(ans.summaryAiEvaluation.sampleUpgrade)}"</div>` : ''}
@@ -1866,17 +1869,30 @@ export function renderDailyStudyView(container, appData) {
 
     document.getElementById('ds-wrt-ai')?.addEventListener('click', async () => {
       const today = dateKey();
-      const ans = store.getState().dailyStudy.sessions[today]?.answers?.writing || {};
-      if (!(ans.paragraph || ans.translate || '').trim()) {
-        showToast('Isi terjemahan atau paragraf terlebih dahulu.', 'warning');
+      const ses = store.getState().dailyStudy.sessions[today];
+      const ans = ses?.answers?.writing || {};
+      const wPack = ses?.contentSnapshot?.writing || {};
+      if (!(ans.scramble || ans.paragraph || ans.translate || '').trim()) {
+        showToast('Isi minimal satu soal Writing terlebih dahulu.', 'warning');
         return;
       }
       aiBusy = true; render();
       try {
-        const prompt = `Evaluasi latihan Writing harian berikut dalam Bahasa Indonesia. Kembalikan JSON valid:
-{"score": 78, "grammarFeedback": "...", "vocabFeedback": "...", "reason": "...", "improvedSample": "..."}
-Terjemahan: "${ans.translate || ''}"
-Paragraf: "${ans.paragraph || ''}"`;
+        const prompt = `Evaluasi SELURUH 3 soal latihan Writing harian berikut dalam Bahasa Indonesia secara jujur dan ketat. Kembalikan JSON valid tanpa markdown:
+{"score": 78, "scrambleFeedback": "Analisis jawaban Susun Kalimat vs kunci", "translateFeedback": "Analisis terjemahan vs kalimat Indonesia & makna target", "grammarFeedback": "Analisis grammar semua jawaban (termasuk paragraf)", "vocabFeedback": "Analisis variasi & ketepatan kosakata", "reason": "Ringkasan kekurangan utama agar pengguna tahu bagian mana yang harus diperbaiki", "improvedSample": "Contoh perbaikan paragraf alami Band 7.5+"}
+
+1) Susun Kalimat
+Kunci benar: "${wPack.scramble?.answer || ''}"
+Jawaban pengguna: "${ans.scramble || '(kosong)'}"
+
+2) Terjemahan
+Kalimat Indonesia: "${wPack.translate?.promptId || ''}"
+Contoh rujukan: "${wPack.translate?.sample || ''}"
+Jawaban pengguna: "${ans.translate || '(kosong)'}"
+
+3) Paragraf Singkat
+Instruksi: "${wPack.promptTask || ''}"
+Jawaban pengguna: "${ans.paragraph || '(kosong)'}"`;
         const { parsed } = await callGeminiJson(prompt);
         store.update(s => {
           const ses = ensureDailyState(s).sessions[today];
@@ -2216,23 +2232,26 @@ Paragraf: "${ans.paragraph || ''}"`;
       render();
       try {
         const pack = ses.contentSnapshot.reading;
+        const choices = ses.answers?.reading?.choices || {};
+        const mcqSummary = (pack.questions || []).map((q, qi) => (
+          `Soal ${qi + 1}: "${q.prompt}" | Jawaban pengguna: "${choices[q.id] || '(belum dijawab)'}" | Kunci: "${q.answer}"`
+        )).join('\n');
         const prompt = [
-          'Anda adalah Penguji Bahasa Inggris IELTS yang ketat dan objektif. Nilai ringkasan singkat Reading berikut dalam format JSON valid.',
-          `Bacaan:
-${pack.passage}`,
-          `Instruksi Ringkasan:
-${pack.summaryPrompt || 'Summarize the passage in 1-2 sentences.'}`,
-          `Ringkasan Kandidat:
-"${summaryText}"`,
+          'Anda adalah Penguji Bahasa Inggris IELTS yang ketat dan objektif. Evaluasi SELURUH soal Reading (pilihan ganda DAN ringkasan singkat) dalam format JSON valid tanpa markdown.',
+          `Bacaan:\n${pack.passage}`,
+          `Daftar Soal & Jawaban Pengguna:\n${mcqSummary || '(tidak ada soal MCQ)'}`,
+          `Instruksi Ringkasan:\n${pack.summaryPrompt || 'Summarize the passage in 1-2 sentences.'}`,
+          `Ringkasan Kandidat:\n"${summaryText}"`,
           `Kembalikan JSON persis seperti ini:
 {
   "score": 78,
+  "mcqFeedback": "Analisis singkat seluruh jawaban pilihan ganda (mana yang kurang tepat & kenapa berdasarkan teks)",
   "accuracyFeedback": "Analisis apakah ide utama bacaan sudah tertangkap akurat tanpa menyimpang (Bahasa Indonesia)",
   "languageFeedback": "Analisis grammar, ejaan, dan ketepatan kosakata (Bahasa Indonesia)",
   "sampleUpgrade": "Contoh ringkasan 1-2 kalimat Band 8.0+ dalam Bahasa Inggris alami"
 }`
         ].join('\n\n');
-        const evalData = await callGeminiJson(prompt);
+        const { parsed: evalData } = await callGeminiJson(prompt);
         store.update(s => {
           const cur = ensureDailyState(s).sessions?.[dateKey()];
           if (cur) {
@@ -2241,7 +2260,7 @@ ${pack.summaryPrompt || 'Summarize the passage in 1-2 sentences.'}`,
             cur.answers.reading.summaryAiEvaluation = evalData;
           }
         });
-        showToast(`Penilaian AI ringkasan selesai! Skor: ${evalData.score ?? '-'}/100`, 'success');
+        showToast(`Penilaian AI Reading selesai! Skor: ${evalData.score ?? '-'}/100`, 'success');
       } catch (err) {
         readAiError = err.message || 'Gagal menilai ringkasan dengan AI.';
         showToast('Gagal menilai ringkasan dengan AI.', 'error');
