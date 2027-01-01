@@ -565,6 +565,20 @@
                 ],
                 "answer": "Small polite gestures strengthen community trust and reduce stress",
                 "explanation": "Teks menekankan dampak positif gestur sederhana antar tetangga."
+              },
+              {
+                "id": "daily-v2-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "According to the passage, what benefit do residents report when they feel connected to their neighborhood?",
+                "options": [
+                  "Lower stress levels during emergencies",
+                  "Cheaper monthly rent",
+                  "Faster elevator speed",
+                  "Fewer city residents"
+                ],
+                "answer": "Lower stress levels during emergencies",
+                "explanation": "Kalimat terakhir menyebut warga yang terhubung dengan lingkungan melaporkan tingkat stres lebih rendah saat darurat."
               }
             ],
             "summaryPrompt": "Write one sentence about how small actions improve neighborhood life."
@@ -848,6 +862,20 @@
                 ],
                 "answer": "It keeps everyone aligned without constant interruptions",
                 "explanation": "Catatan tertulis membantu tim tetap selaras lintas jadwal dan kota."
+              },
+              {
+                "id": "work-v2-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "Who else benefits months later from good project documentation?",
+                "options": [
+                  "New employees joining the project",
+                  "External delivery drivers",
+                  "Office building security",
+                  "Internet service providers"
+                ],
+                "answer": "New employees joining the project",
+                "explanation": "Teks menyebut dokumentasi menghemat banyak waktu ketika karyawan baru bergabung beberapa bulan kemudian."
               }
             ],
             "summaryPrompt": "Write one sentence explaining how documentation helps new teammates."
@@ -1115,6 +1143,20 @@
                 ],
                 "answer": "It avoids long waits at baggage claim",
                 "explanation": "Teks menyebut carry-on menghilangkan waktu tunggu di baggage claim."
+              },
+              {
+                "id": "trv-v2-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "Why do experienced travelers pack clothing in neutral colors?",
+                "options": [
+                  "So every item matches easily",
+                  "Because airlines ban bright colors",
+                  "To make suitcases heavier",
+                  "To avoid passing security checks"
+                ],
+                "answer": "So every item matches easily",
+                "explanation": "Teks menyebut pakaian serbaguna berwarna netral memudahkan semua item dipadukan."
               }
             ],
             "summaryPrompt": "Write one sentence about how you pack for a weekend trip."
@@ -1364,6 +1406,20 @@
                 ],
                 "answer": "Through specialized knowledge, personal service, and curated products",
                 "explanation": "Teks menekankan keunggulan layanan personal dan kurasi produk."
+              },
+              {
+                "id": "biz-v2-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "What advantage usually helps large retail chains win on price?",
+                "options": [
+                  "Bulk purchasing power",
+                  "Shorter opening hours",
+                  "Smaller product selection",
+                  "Lack of marketing"
+                ],
+                "answer": "Bulk purchasing power",
+                "explanation": "Kalimat pertama menyatakan jaringan ritel besar menang harga berkat daya beli grosir (bulk purchasing power)."
               }
             ],
             "summaryPrompt": "Write one sentence comparing big chains and local shops."
@@ -1482,6 +1538,20 @@
                 ],
                 "answer": "They boost energy and stimulate creative ideas",
                 "explanation": "Teks menyebut jalan berdampingan merangsang ide segar dan meningkatkan energi."
+              },
+              {
+                "id": "life-v1-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "How long is the brisk walk mentioned as enough to lift afternoon energy?",
+                "options": [
+                  "Twenty minutes",
+                  "Two hours",
+                  "Five minutes",
+                  "Eight hours"
+                ],
+                "answer": "Twenty minutes",
+                "explanation": "Kalimat terakhir menyebut jalan cepat 20 menit dapat meningkatkan energi sepanjang sore."
               }
             ],
             "summaryPrompt": "Summarize in one sentence why walking meetings help desk workers."
@@ -1530,6 +1600,19 @@
                 ],
                 "answer": "Vegetables, rice, and two proteins to mix and match",
                 "explanation": "Kombinasi bahan dasar menghemat waktu dan menjaga variasi menu."
+              },
+              {
+                "id": "life-v2-l2",
+                "type": "mcq",
+                "prompt": "What is the main benefit of mixing and matching the prepared ingredients?",
+                "options": [
+                  "Weekday lunches stay varied without hours in the kitchen",
+                  "You never have to wash any dishes",
+                  "It doubles the cost of groceries",
+                  "Meals must be eaten only on Sunday"
+                ],
+                "answer": "Weekday lunches stay varied without hours in the kitchen",
+                "explanation": "Ahli gizi menekankan variasi menu makan siang hari kerja tanpa menghabiskan berjam-jam memasak."
               }
             ]
           },
@@ -1586,6 +1669,20 @@
                 ],
                 "answer": "Twenty minutes",
                 "explanation": "Teks menyebut 'even twenty minutes around trees and open lawns'."
+              },
+              {
+                "id": "life-v2-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "Besides lowering cortisol levels, what else do urban parks help restore?",
+                "options": [
+                  "Mental attention after demanding screen work",
+                  "Battery life on smartphones",
+                  "Office furniture durability",
+                  "Commuting traffic speed"
+                ],
+                "answer": "Mental attention after demanding screen work",
+                "explanation": "Teks menyatakan taman kota membantu memulihkan perhatian mental setelah bekerja lama di depan layar."
               }
             ],
             "summaryPrompt": "Write one sentence explaining why cities need accessible parks."
@@ -1770,6 +1867,19 @@
                 ],
                 "answer": "Reusing the same password across websites",
                 "explanation": "Pelatih menyebut penggunaan ulang kata sandi di banyak situs."
+              },
+              {
+                "id": "tech-v2-l2",
+                "type": "mcq",
+                "prompt": "How long does the trainer say it takes to set up better account protection?",
+                "options": [
+                  "Under ten minutes",
+                  "Over three hours",
+                  "Two full days",
+                  "One month"
+                ],
+                "answer": "Under ten minutes",
+                "explanation": "Pelatih menyebut pengaturan password manager dan 2FA butuh kurang dari sepuluh menit."
               }
             ]
           },
@@ -1828,6 +1938,20 @@
                 ],
                 "answer": "Human judgment and critical thinking",
                 "explanation": "Teks menegaskan pentingnya pertimbangan manusia dan berpikir kritis."
+              },
+              {
+                "id": "tech-v2-r2",
+                "type": "mcq",
+                "skillTag": "Detail",
+                "prompt": "Which task is mentioned as something software can already do in seconds?",
+                "options": [
+                  "Summarize reports, draft emails, and translate text",
+                  "Replace all human empathy in hospitals",
+                  "Judge every moral dilemma perfectly",
+                  "Build physical bridges without engineers"
+                ],
+                "answer": "Summarize reports, draft emails, and translate text",
+                "explanation": "Kalimat pertama menyebut perangkat lunak kini dapat meringkas laporan, menyusun draf email, dan menerjemahkan teks dalam hitungan detik."
               }
             ],
             "summaryPrompt": "Write one sentence about one skill humans do better than automation."
