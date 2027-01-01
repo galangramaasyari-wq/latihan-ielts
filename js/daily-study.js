@@ -316,6 +316,57 @@ function pickPackForDate(contentData, dateObj, levelInput = 2) {
   };
 }
 
+function normalizeContentSnapshot(snap) {
+  if (!snap || typeof snap !== 'object') return snap;
+  if (snap.listening && Array.isArray(snap.listening.questions)) {
+    snap.listening.questions = snap.listening.questions.map((q, idx) => ({
+      ...q,
+      id: q?.id || `l-q${idx + 1}`,
+      prompt: q?.prompt || q?.question || q?.text || `Soal Listening ${idx + 1}`,
+      options: Array.isArray(q?.options) ? q.options : [],
+      answer: q?.answer ?? '',
+      explanation: q?.explanation || ''
+    }));
+  }
+  if (snap.reading && Array.isArray(snap.reading.questions)) {
+    snap.reading.questions = snap.reading.questions.map((q, idx) => ({
+      ...q,
+      id: q?.id || `r-q${idx + 1}`,
+      prompt: q?.prompt || q?.question || q?.text || `Soal Reading ${idx + 1}`,
+      options: Array.isArray(q?.options) ? q.options : [],
+      answer: q?.answer ?? '',
+      explanation: q?.explanation || ''
+    }));
+  }
+  if (snap.writing && typeof snap.writing === 'object') {
+    const sc = snap.writing.scramble;
+    if (sc && typeof sc === 'object') {
+      sc.prompt = sc.prompt || 'Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:';
+      sc.tokens = Array.isArray(sc.tokens) ? sc.tokens : (Array.isArray(sc.parts) ? sc.parts : []);
+      sc.explanation = sc.explanation || '';
+    }
+    const tr = snap.writing.translate;
+    if (tr && typeof tr === 'object') {
+      tr.promptId = tr.promptId || tr.id || '';
+      tr.sample = tr.sample || tr.en || '';
+      tr.explanation = tr.explanation || '';
+    }
+  }
+  if (snap.speaking && Array.isArray(snap.speaking.steps)) {
+    const defaultStages = ['Pemahaman Singkat', 'Pengembangan Ide', 'Pendapat / Refleksi'];
+    snap.speaking.steps = snap.speaking.steps.map((st, idx) => {
+      if (typeof st === 'string') {
+        return { stage: defaultStages[idx] || `Langkah ${idx + 1}`, prompt: st };
+      }
+      return {
+        stage: st?.stage || defaultStages[idx] || `Langkah ${idx + 1}`,
+        prompt: st?.prompt || st?.question || st?.text || ''
+      };
+    });
+  }
+  return snap;
+}
+
 function getOrCreateTodaySession(contentData) {
   const today = dateKey();
   let session = null;
@@ -364,6 +415,9 @@ function getOrCreateTodaySession(contentData) {
         startedAt: Date.now(),
         updatedAt: Date.now()
       };
+    }
+    if (ds.sessions[today]?.contentSnapshot) {
+      normalizeContentSnapshot(ds.sessions[today].contentSnapshot);
     }
     ds.activeDateKey = today;
     session = ds.sessions[today];
@@ -942,7 +996,7 @@ export function renderDailyStudyView(container, appData) {
               : normalizeAns(val) === normalizeAns(q.answer));
             return `
               <div class="exam-option ${submitted ? (isCorrect ? 'is-correct' : 'is-wrong') : ''}">
-                <p><strong>${idx + 1}. ${escapeHtml(q.prompt)}</strong></p>
+                <p><strong>${idx + 1}. ${escapeHtml(q.prompt || q.question || q.text || '')}</strong></p>
                 ${q.type === 'fill' ? `
                   <input type="text" data-ds-lis-q="${escapeHtml(q.id)}" value="${escapeHtml(val)}"
                     placeholder="${t('Ketik jawaban singkat...', 'Type short answer...')}"
@@ -1114,7 +1168,7 @@ export function renderDailyStudyView(container, appData) {
             const ok = submitted && normalizeAns(val) === normalizeAns(q.answer);
             return `
               <div class="exam-option ${submitted ? (ok ? 'is-correct' : 'is-wrong') : ''}">
-                <p><span class="badge-tag" style="margin-right:6px;">${escapeHtml(q.skillTag || 'Reading')}</span><strong>${idx + 1}. ${escapeHtml(q.prompt)}</strong></p>
+                <p><span class="badge-tag" style="margin-right:6px;">${escapeHtml(q.skillTag || 'Reading')}</span><strong>${idx + 1}. ${escapeHtml(q.prompt || q.question || q.text || '')}</strong></p>
                 <div style="display:grid;gap:6px;margin-top:8px;">
                   ${(q.options || []).map(opt => `
                     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -1209,10 +1263,10 @@ export function renderDailyStudyView(container, appData) {
             return `
               <div class="rubric-card" style="display:grid;gap:10px;border-color:${isRecThis ? 'var(--color-danger)' : ev ? 'var(--color-primary)' : 'var(--color-border)'};">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="badge-tag">${idx + 1}. ${escapeHtml(st.stage)}</span>
+                  <span class="badge-tag">${idx + 1}. ${escapeHtml(typeof st === 'string' ? `Langkah ${idx + 1}` : (st?.stage || `Langkah ${idx + 1}`))}</span>
                   ${ev ? `<span class="band-pill">${t('Skor', 'Score')}: ${escapeHtml(String(ev.score ?? '-'))}/100</span>` : ''}
                 </div>
-                <p style="margin:0;"><strong>${escapeHtml(st.prompt)}</strong></p>
+                <p style="margin:0;"><strong>${escapeHtml(typeof st === 'string' ? st : (st?.prompt || st?.question || ''))}</strong></p>
 
                 <div style="display:flex;flex-wrap:wrap;gap:8px;">
                   <button type="button" class="btn btn-primary" data-ds-spk-rec="${idx}" ${isRecThis || otherRec ? 'disabled' : ''} style="min-height:40px;padding:6px 12px;font-size:0.86rem;">
@@ -2088,7 +2142,7 @@ Jawaban pengguna: "${ans.paragraph || '(kosong)'}"`;
       btn.addEventListener('click', async () => {
         const sIdx = Number(btn.getAttribute('data-ds-spk-ai-step'));
         const today = dateKey();
-        const stepObj = session.contentSnapshot.speaking.steps?.[sIdx] || {};
+        const rawStepObj = session.contentSnapshot.speaking.steps?.[sIdx]; const stepObj = typeof rawStepObj === 'string' ? { stage: `Langkah ${sIdx + 1}`, prompt: rawStepObj } : (rawStepObj || {});
         const stepAns = store.getState().dailyStudy.sessions[today]?.answers?.speaking?.stepAnswers?.[sIdx] || {};
         const textVal = (stepAns.text || '').trim();
         const blobVal = stepAudioBlobs[sIdx] || null;
@@ -2235,7 +2289,7 @@ Jawaban pengguna: "${ans.paragraph || '(kosong)'}"`;
         const pack = ses.contentSnapshot.reading;
         const choices = ses.answers?.reading?.choices || {};
         const mcqSummary = (pack.questions || []).map((q, qi) => (
-          `Soal ${qi + 1}: "${q.prompt}" | Jawaban pengguna: "${choices[q.id] || '(belum dijawab)'}" | Kunci: "${q.answer}"`
+          `Soal ${qi + 1}: "${q.prompt || q.question || q.text || ''}" | Jawaban pengguna: "${choices[q.id] || '(belum dijawab)'}" | Kunci: "${q.answer}"`
         )).join('\n');
         const prompt = [
           'Anda adalah Penguji Bahasa Inggris IELTS yang ketat dan objektif. Evaluasi SELURUH soal Reading (pilihan ganda DAN ringkasan singkat) dalam format JSON valid tanpa markdown.',
