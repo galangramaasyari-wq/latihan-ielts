@@ -2165,7 +2165,8 @@
                 "At eight o'clock"
               ],
               "answer": "At six o'clock",
-              "explanation": "Budi mengatakan 'I usually wake up at six o'clock.'"
+              "explanation": "Budi mengatakan 'I usually wake up at six o'clock.'",
+              "prompt": "What time does Budi wake up?"
             },
             {
               "id": "adapt-lv01-d1-l2",
@@ -2178,7 +2179,8 @@
                 "Fruit salad"
               ],
               "answer": "Toast and an egg",
-              "explanation": "Ia makan roti panggang dan telur sebelum bekerja."
+              "explanation": "Ia makan roti panggang dan telur sebelum bekerja.",
+              "prompt": "What does Budi eat for breakfast?"
             }
           ]
         },
@@ -2192,11 +2194,16 @@
               "at six",
               "every morning."
             ],
-            "answer": "I wake up at six every morning."
+            "answer": "I wake up at six every morning.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Saya minum air hangat setiap pagi.",
-            "en": "I drink warm water every morning."
+            "en": "I drink warm water every morning.",
+            "promptId": "Saya minum air hangat setiap pagi.",
+            "sample": "I drink warm water every morning.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 3–4 kalimat sederhana tentang kegiatan pagimu dari bangun tidur sampai berangkat.",
           "sampleAnswer": "I wake up at six o'clock. I take a shower and eat breakfast. Then I go to work by bus.",
@@ -2223,7 +2230,8 @@
                 "Milk"
               ],
               "answer": "A cup of tea",
-              "explanation": "Teks menyebut 'She makes a cup of tea.'"
+              "explanation": "Teks menyebut 'She makes a cup of tea.'",
+              "prompt": "What does Sari make in the morning?"
             },
             {
               "id": "adapt-lv01-d1-r2",
@@ -2236,7 +2244,8 @@
                 "By train"
               ],
               "answer": "She walks",
-              "explanation": "Teks menyebut 'walks to the bus stop'."
+              "explanation": "Teks menyebut 'walks to the bus stop'.",
+              "prompt": "How does Sari go to the bus stop?"
             }
           ],
           "summaryPrompt": "Tulis 1–2 kalimat tentang apa yang Sari lakukan jam 7 pagi."
@@ -2245,9 +2254,18 @@
           "title": "Ceritakan Pagimu (Perkenalan Rutinitas)",
           "durationMin": 15,
           "steps": [
-            "What time do you usually wake up?",
-            "What do you eat or drink for breakfast?",
-            "How do you go to work or school?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "What time do you usually wake up?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "What do you eat or drink for breakfast?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How do you go to work or school?"
+            }
           ],
           "usefulPhrases": [
             "I wake up at...",
@@ -2278,7 +2296,8 @@
                 "Mineral water"
               ],
               "answer": "Iced tea",
-              "explanation": "Dina memesan 'one iced tea'."
+              "explanation": "Dina memesan 'one iced tea'.",
+              "prompt": "What drink does Dina order?"
             },
             {
               "id": "adapt-lv01-d2-l2",
@@ -2291,7 +2310,8 @@
                 "50,000 rupiah"
               ],
               "answer": "40,000 rupiah",
-              "explanation": "Pelayan menjawab 'forty thousand rupiah'."
+              "explanation": "Pelayan menjawab 'forty thousand rupiah'.",
+              "prompt": "How much does Dina pay?"
             }
           ]
         },
@@ -2305,11 +2325,16 @@
               "a cup of",
               "coffee, please."
             ],
-            "answer": "I would like a cup of coffee, please."
+            "answer": "I would like a cup of coffee, please.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Saya suka makan nasi goreng di malam hari.",
-            "en": "I like to eat fried rice at night."
+            "en": "I like to eat fried rice at night.",
+            "promptId": "Saya suka makan nasi goreng di malam hari.",
+            "sample": "I like to eat fried rice at night.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 3–4 kalimat tentang makanan dan minuman favoritmu.",
           "sampleAnswer": "My favorite food is fried rice. I also like chicken soup. For drinks, I usually choose iced tea or water.",
@@ -2336,7 +2361,8 @@
                 "A library"
               ],
               "answer": "A small restaurant",
-              "explanation": "Mereka pergi ke restoran kecil saat jam makan siang."
+              "explanation": "Mereka pergi ke restoran kecil saat jam makan siang.",
+              "prompt": "Where do Andi and his friend go at twelve?"
             },
             {
               "id": "adapt-lv01-d2-r2",
@@ -2349,7 +2375,8 @@
                 "Cold"
               ],
               "answer": "Cheap and delicious",
-              "explanation": "Teks menyebut 'The food is cheap and delicious'."
+              "explanation": "Teks menyebut 'The food is cheap and delicious'.",
+              "prompt": "How is the food?"
             }
           ],
           "summaryPrompt": "Tulis 1–2 kalimat tentang apa yang kamu suka makan saat siang."
@@ -2358,9 +2385,18 @@
           "title": "Berbicara Tentang Makanan",
           "durationMin": 15,
           "steps": [
-            "What is your favorite food?",
-            "What do you usually drink with your meal?",
-            "Do you like cooking at home?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "What is your favorite food?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "What do you usually drink with your meal?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Do you like cooking at home?"
+            }
           ],
           "usefulPhrases": [
             "My favorite food is...",
@@ -2391,7 +2427,8 @@
                 "Carrots"
               ],
               "answer": "Apples and bananas",
-              "explanation": "Tono membeli satu kilo apel dan dua pisang."
+              "explanation": "Tono membeli satu kilo apel dan dua pisang.",
+              "prompt": "What does Tono buy?"
             },
             {
               "id": "adapt-lv01-d3-l2",
@@ -2404,7 +2441,8 @@
                 "50,000 rupiah"
               ],
               "answer": "40,000 rupiah",
-              "explanation": "30.000 + 10.000 = 40.000 rupiah."
+              "explanation": "30.000 + 10.000 = 40.000 rupiah.",
+              "prompt": "What is the total price?"
             }
           ]
         },
@@ -2418,11 +2456,16 @@
               "this blue",
               "shirt?"
             ],
-            "answer": "How much is this blue shirt?"
+            "answer": "How much is this blue shirt?",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Saya ingin membeli dua botol air.",
-            "en": "I want to buy two bottles of water."
+            "en": "I want to buy two bottles of water.",
+            "promptId": "Saya ingin membeli dua botol air.",
+            "sample": "I want to buy two bottles of water.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 3–4 kalimat tentang barang yang sering kamu beli di toko.",
           "sampleAnswer": "I often go to the market on Sunday. I buy fresh fruit, eggs, and bread. The seller is very friendly.",
@@ -2449,7 +2492,8 @@
                 "Sunday night"
               ],
               "answer": "Saturday morning",
-              "explanation": "Ia pergi setiap Sabtu pagi."
+              "explanation": "Ia pergi setiap Sabtu pagi.",
+              "prompt": "When does Maya visit the market?"
             },
             {
               "id": "adapt-lv01-d3-r2",
@@ -2462,7 +2506,8 @@
                 "Later"
               ],
               "answer": "With cash",
-              "explanation": "Teks menyebut 'She always pays with cash.'"
+              "explanation": "Teks menyebut 'She always pays with cash.'",
+              "prompt": "How does Maya pay?"
             }
           ],
           "summaryPrompt": "Tulis 1–2 kalimat tentang apa yang Maya bawa dari rumah."
@@ -2471,9 +2516,18 @@
           "title": "Berbicara Tentang Belanja",
           "durationMin": 15,
           "steps": [
-            "Where do you usually shop?",
-            "What do you buy every week?",
-            "Do you pay by cash or card?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Where do you usually shop?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "What do you buy every week?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Do you pay by cash or card?"
+            }
           ],
           "usefulPhrases": [
             "I usually shop at...",
@@ -2504,7 +2558,8 @@
                 "The station"
               ],
               "answer": "The bank",
-              "explanation": "Turis bertanya 'where is the bank?'."
+              "explanation": "Turis bertanya 'where is the bank?'.",
+              "prompt": "What does the tourist want to find?"
             },
             {
               "id": "adapt-lv01-d4-l2",
@@ -2517,7 +2572,8 @@
                 "Far from the street"
               ],
               "answer": "Next to the post office",
-              "explanation": "Bank terletak di sebelah kantor pos."
+              "explanation": "Bank terletak di sebelah kantor pos.",
+              "prompt": "Where is the bank?"
             }
           ]
         },
@@ -2531,11 +2587,16 @@
               "the city",
               "park."
             ],
-            "answer": "The station is next to the city park."
+            "answer": "The station is next to the city park.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Lurus saja lalu belok kanan.",
-            "en": "Go straight and then turn right."
+            "en": "Go straight and then turn right.",
+            "promptId": "Lurus saja lalu belok kanan.",
+            "sample": "Go straight and then turn right.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 3–4 kalimat sederhana tentang tempat yang dekat dari rumahmu.",
           "sampleAnswer": "My house is near a small park. There is a supermarket next to the park. I can walk there in five minutes.",
@@ -2562,7 +2623,8 @@
                 "A river"
               ],
               "answer": "A bakery",
-              "explanation": "Teks menyebut 'There is a bakery across from his house.'"
+              "explanation": "Teks menyebut 'There is a bakery across from his house.'",
+              "prompt": "What is across from Bima's house?"
             },
             {
               "id": "adapt-lv01-d4-r2",
@@ -2575,7 +2637,8 @@
                 "It is very big"
               ],
               "answer": "Everything is close",
-              "explanation": "Semua fasilitas dekat dengan rumahnya."
+              "explanation": "Semua fasilitas dekat dengan rumahnya.",
+              "prompt": "Why does Bima like his area?"
             }
           ],
           "summaryPrompt": "Tulis 1–2 kalimat tentang tempat di dekat rumahmu."
@@ -2584,9 +2647,18 @@
           "title": "Berbicara Tentang Lokasi",
           "durationMin": 15,
           "steps": [
-            "What places are near your home?",
-            "Is your home near a bus stop or station?",
-            "How long does it take to walk to a shop?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "What places are near your home?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Is your home near a bus stop or station?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How long does it take to walk to a shop?"
+            }
           ],
           "usefulPhrases": [
             "Near my home, there is...",
@@ -2617,7 +2689,8 @@
                 "Tennis"
               ],
               "answer": "Badminton",
-              "explanation": "Fajar suka bermain bulu tangkis."
+              "explanation": "Fajar suka bermain bulu tangkis.",
+              "prompt": "What sport does Fajar like?"
             },
             {
               "id": "adapt-lv01-d5-l2",
@@ -2630,7 +2703,8 @@
                 "His boss"
               ],
               "answer": "His brother",
-              "explanation": "Ia bermain bersama saudara laki-lakinya."
+              "explanation": "Ia bermain bersama saudara laki-lakinya.",
+              "prompt": "Who does he play with?"
             }
           ]
         },
@@ -2644,11 +2718,16 @@
               "to music",
               "in the evening."
             ],
-            "answer": "I like listening to music in the evening."
+            "answer": "I like listening to music in the evening.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Di waktu luang, saya suka menonton film.",
-            "en": "In my free time, I like watching movies."
+            "en": "In my free time, I like watching movies.",
+            "promptId": "Di waktu luang, saya suka menonton film.",
+            "sample": "In my free time, I like watching movies.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 3–4 kalimat tentang hobi kamu dan kapan kamu melakukannya.",
           "sampleAnswer": "My hobby is reading books. I read every night before sleep. On weekends, I like riding my bike in the park.",
@@ -2675,7 +2754,8 @@
                 "Saturday morning"
               ],
               "answer": "Sunday afternoon",
-              "explanation": "Teks menyebut 'On Sunday afternoon'."
+              "explanation": "Teks menyebut 'On Sunday afternoon'.",
+              "prompt": "When does Putri visit her cousin?"
             },
             {
               "id": "adapt-lv01-d5-r2",
@@ -2688,7 +2768,8 @@
                 "Cake"
               ],
               "answer": "Simple cookies",
-              "explanation": "Mereka memanggang kue kering sederhana."
+              "explanation": "Mereka memanggang kue kering sederhana.",
+              "prompt": "What do they make in the kitchen?"
             }
           ],
           "summaryPrompt": "Tulis 1–2 kalimat tentang hobi favoritmu di hari Minggu."
@@ -2697,9 +2778,18 @@
           "title": "Berbicara Tentang Hobi",
           "durationMin": 15,
           "steps": [
-            "What is your favorite hobby?",
-            "When do you do your hobby?",
-            "Who do you do it with?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "What is your favorite hobby?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "When do you do your hobby?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Who do you do it with?"
+            }
           ],
           "usefulPhrases": [
             "In my free time, I...",
@@ -2730,7 +2820,8 @@
                 "Snowing"
               ],
               "answer": "Raining very hard",
-              "explanation": "Lina bilang 'It is raining very hard today.'"
+              "explanation": "Lina bilang 'It is raining very hard today.'",
+              "prompt": "How is the weather outside?"
             },
             {
               "id": "adapt-lv01-d6-l2",
@@ -2743,7 +2834,8 @@
                 "Wash the car"
               ],
               "answer": "Stay at home",
-              "explanation": "Arman mengajak tetap di rumah."
+              "explanation": "Arman mengajak tetap di rumah.",
+              "prompt": "What does Arman want to do?"
             }
           ]
         },
@@ -2757,11 +2849,16 @@
               "and very",
               "warm."
             ],
-            "answer": "Today is sunny and very warm."
+            "answer": "Today is sunny and very warm.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Besok akan turun hujan di sore hari.",
-            "en": "Tomorrow it will rain in the afternoon."
+            "en": "Tomorrow it will rain in the afternoon.",
+            "promptId": "Besok akan turun hujan di sore hari.",
+            "sample": "Tomorrow it will rain in the afternoon.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 3–4 kalimat tentang cuaca favoritmu dan kegiatan yang cocok.",
           "sampleAnswer": "Today the weather is sunny. I like sunny days because I can go outside. When it rains, I stay home and watch TV.",
@@ -2788,7 +2885,8 @@
                 "The airport"
               ],
               "answer": "The city park",
-              "explanation": "Banyak keluarga pergi ke taman kota."
+              "explanation": "Banyak keluarga pergi ke taman kota.",
+              "prompt": "Where did many families go?"
             },
             {
               "id": "adapt-lv01-d6-r2",
@@ -2801,7 +2899,8 @@
                 "Near the lake"
               ],
               "answer": "Under big trees",
-              "explanation": "Orang tua duduk di bawah pohon besar."
+              "explanation": "Orang tua duduk di bawah pohon besar.",
+              "prompt": "Where did the parents sit?"
             }
           ],
           "summaryPrompt": "Tulis 1–2 kalimat tentang rencana akhir pekanmu."
@@ -2810,9 +2909,18 @@
           "title": "Berbicara Tentang Cuaca",
           "durationMin": 15,
           "steps": [
-            "What is the weather like today?",
-            "Do you like sunny or rainy days?",
-            "What do you do when it rains?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "What is the weather like today?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Do you like sunny or rainy days?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "What do you do when it rains?"
+            }
           ],
           "usefulPhrases": [
             "Today it is...",
@@ -2985,7 +3093,8 @@
                 "Ten hours"
               ],
               "answer": "Nearly six hours",
-              "explanation": "Manajer menyebut penghematan hampir enam jam per minggu."
+              "explanation": "Manajer menyebut penghematan hampir enam jam per minggu.",
+              "prompt": "How much commuting time do staff save on average?"
             },
             {
               "id": "adapt-lv45-d1-l2",
@@ -2998,7 +3107,8 @@
                 "To limit flexible days"
               ],
               "answer": "To help collaboration and feedback",
-              "explanation": "Staf junior mengalami siklus umpan balik lebih lambat saat proyek kompleks."
+              "explanation": "Staf junior mengalami siklus umpan balik lebih lambat saat proyek kompleks.",
+              "prompt": "Why are two core in-office days kept?"
             }
           ]
         },
@@ -3012,11 +3122,16 @@
               "structured office days",
               "strengthen team mentoring."
             ],
-            "answer": "Although remote work reduces commuting time, structured office days strengthen team mentoring."
+            "answer": "Although remote work reduces commuting time, structured office days strengthen team mentoring.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Meskipun kerja jarak jauh meningkatkan fleksibilitas, komunikasi tatap muka tetap penting untuk kolaborasi.",
-            "en": "Although remote work increases flexibility, face-to-face communication remains essential for collaboration."
+            "en": "Although remote work increases flexibility, face-to-face communication remains essential for collaboration.",
+            "promptId": "Meskipun kerja jarak jauh meningkatkan fleksibilitas, komunikasi tatap muka tetap penting untuk kolaborasi.",
+            "sample": "Although remote work increases flexibility, face-to-face communication remains essential for collaboration.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf (100–150 kata): apakah perusahaan sebaiknya mewajibkan kerja hibrida dibandingkan kerja penuh dari rumah?",
           "sampleAnswer": "While full remote work maximizes individual autonomy and eliminates daily commuting, a hybrid model generally offers a stronger balance for growing organizations. Physical co-location facilitates spontaneous mentoring, which is particularly valuable for junior employees navigating complex workflows. Nevertheless, mandatory office days should have a clear collaborative purpose rather than serving as a formality. When paired with asynchronous documentation, hybrid schedules preserve both flexibility and cohesion.",
@@ -3043,7 +3158,8 @@
                 "Lack of internet"
               ],
               "answer": "Workers extending hours to appear responsive",
-              "explanation": "Pekerja memperpanjang jam kerja untuk menunjukkan responsivitas."
+              "explanation": "Pekerja memperpanjang jam kerja untuk menunjukkan responsivitas.",
+              "prompt": "What causes the 'autonomy paradox'?"
             },
             {
               "id": "adapt-lv45-d1-r2",
@@ -3056,7 +3172,8 @@
                 "By holding daily night meetings"
               ],
               "answer": "By focusing on measurable outcomes and quiet hours",
-              "explanation": "Mereka menekankan hasil terukur dan jam hening."
+              "explanation": "Mereka menekankan hasil terukur dan jam hening.",
+              "prompt": "How do forward-thinking teams solve this?"
             }
           ],
           "summaryPrompt": "Ringkas gagasan utama bacaan dalam 2–3 kalimat dengan kata-katamu sendiri."
@@ -3065,9 +3182,18 @@
           "title": "Diskusi Kerja Hibrida (IELTS Part 3)",
           "durationMin": 15,
           "steps": [
-            "Do you think remote work improves or harms productivity?",
-            "What challenges do junior employees face in remote teams?",
-            "How can companies prevent burnout in digital workplaces?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Do you think remote work improves or harms productivity?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "What challenges do junior employees face in remote teams?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How can companies prevent burnout in digital workplaces?"
+            }
           ],
           "usefulPhrases": [
             "While it is true that...",
@@ -3098,7 +3224,8 @@
                 "5 kilometers"
               ],
               "answer": "500 meters",
-              "explanation": "Warga yang tinggal dalam radius 500 meter menunjukkan tingkat kortisol lebih rendah."
+              "explanation": "Warga yang tinggal dalam radius 500 meter menunjukkan tingkat kortisol lebih rendah.",
+              "prompt": "What distance from a park showed lower stress?"
             },
             {
               "id": "adapt-lv45-d2-l2",
@@ -3111,7 +3238,8 @@
                 "Schools"
               ],
               "answer": "Underused parking lots",
-              "explanation": "Lahan parkir yang kurang terpakai diubah menjadi taman saku."
+              "explanation": "Lahan parkir yang kurang terpakai diubah menjadi taman saku.",
+              "prompt": "What are planners converting into pocket parks?"
             }
           ]
         },
@@ -3125,11 +3253,16 @@
               "directly enhances",
               "urban mental resilience."
             ],
-            "answer": "Investing in accessible green spaces directly enhances urban mental resilience."
+            "answer": "Investing in accessible green spaces directly enhances urban mental resilience.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Pemerintah kota sebaiknya memperluas ruang hijau agar kualitas hidup masyarakat meningkat.",
-            "en": "City governments should expand green spaces so that residents' quality of life improves."
+            "en": "City governments should expand green spaces so that residents' quality of life improves.",
+            "promptId": "Pemerintah kota sebaiknya memperluas ruang hijau agar kualitas hidup masyarakat meningkat.",
+            "sample": "City governments should expand green spaces so that residents' quality of life improves.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf (100–150 kata): mengapa kota besar sering mengorbankan ruang hijau demi pembangunan komersial, dan apa solusinya?",
           "sampleAnswer": "Rapid urbanization frequently incentivizes municipalities to prioritize high-yield commercial developments over public parks. In the short term, office towers generate tax revenue and employment, whereas green infrastructure yields less visible financial returns. However, neglecting parks imposes hidden healthcare costs linked to stress and sedentary lifestyles. Integrating rooftop gardens and pocket parks into zoning laws offers a pragmatic compromise between economic growth and livability.",
@@ -3156,7 +3289,8 @@
                 "Parking garages"
               ],
               "answer": "Libraries and community courtyards",
-              "explanation": "Teks mencontohkan perpustakaan, halaman komunitas, dan jalur teduh."
+              "explanation": "Teks mencontohkan perpustakaan, halaman komunitas, dan jalur teduh.",
+              "prompt": "What are examples of 'third places'?"
             },
             {
               "id": "adapt-lv45-d2-r2",
@@ -3169,7 +3303,8 @@
                 "People leave the city"
               ],
               "answer": "Neighborhoods become healthier and safer",
-              "explanation": "Lingkungan menjadi lebih aman, sehat, dan hidup secara ekonomi."
+              "explanation": "Lingkungan menjadi lebih aman, sehat, dan hidup secara ekonomi.",
+              "prompt": "What happens when cities prioritize pedestrian comfort?"
             }
           ],
           "summaryPrompt": "Jelaskan dalam 2–3 kalimat mengapa 'third places' penting di kota modern."
@@ -3178,9 +3313,18 @@
           "title": "Kesejahteraan Kota (IELTS Part 3)",
           "durationMin": 15,
           "steps": [
-            "Why is it difficult for people in big cities to relax?",
-            "Should governments spend more on public parks or shopping centers?",
-            "How does urban design affect community relationships?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Why is it difficult for people in big cities to relax?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Should governments spend more on public parks or shopping centers?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How does urban design affect community relationships?"
+            }
           ],
           "usefulPhrases": [
             "One overlooked factor is...",
@@ -3211,7 +3355,8 @@
                 "50%"
               ],
               "answer": "30%",
-              "explanation": "Tarif diturunkan sebesar tiga puluh persen."
+              "explanation": "Tarif diturunkan sebesar tiga puluh persen.",
+              "prompt": "By how much were metro fares reduced?"
             },
             {
               "id": "adapt-lv45-d3-l2",
@@ -3224,7 +3369,8 @@
                 "It was banned"
               ],
               "answer": "It increased",
-              "explanation": "Kunjungan ritel di dekat hub transit meningkat."
+              "explanation": "Kunjungan ritel di dekat hub transit meningkat.",
+              "prompt": "What happened to retail foot traffic near hubs?"
             }
           ]
         },
@@ -3238,11 +3384,16 @@
               "effective alternative to",
               "private car dependency."
             ],
-            "answer": "Reliable public transit remains the most effective alternative to private car dependency."
+            "answer": "Reliable public transit remains the most effective alternative to private car dependency.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Meningkatkan frekuensi bus jauh lebih efektif daripada sekadar membangun jalan tol baru.",
-            "en": "Increasing bus frequency is far more effective than merely building new highways."
+            "en": "Increasing bus frequency is far more effective than merely building new highways.",
+            "promptId": "Meningkatkan frekuensi bus jauh lebih efektif daripada sekadar membangun jalan tol baru.",
+            "sample": "Increasing bus frequency is far more effective than merely building new highways.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf (100–150 kata): apakah menaikkan pajak kendaraan pribadi adil untuk mengatasi kemacetan?",
           "sampleAnswer": "Raising private vehicle taxes can deter unnecessary car trips, yet its fairness depends entirely on the availability of reliable alternatives. For affluent commuters, higher fees are a minor inconvenience, whereas lower-income workers living in poorly connected suburbs face disproportionate financial pressure. Consequently, congestion pricing or higher taxes should be introduced only alongside expanded rail and bus networks that make commuting feasible for everyone.",
@@ -3269,7 +3420,8 @@
                 "Fuel gets cheaper"
               ],
               "answer": "Wider roads attract more drivers until congestion returns",
-              "explanation": "Kapasitas jalan yang lebih lebar menarik lebih banyak pengemudi."
+              "explanation": "Kapasitas jalan yang lebih lebar menarik lebih banyak pengemudi.",
+              "prompt": "What does 'induced demand' mean?"
             },
             {
               "id": "adapt-lv45-d3-r2",
@@ -3282,7 +3434,8 @@
                 "Lower parking fees"
               ],
               "answer": "Reallocate lanes to buses and cycling",
-              "explanation": "Mereka mengalihkan lajur untuk bus cepat dan sepeda."
+              "explanation": "Mereka mengalihkan lajur untuk bus cepat dan sepeda.",
+              "prompt": "How do sustainable cities respond?"
             }
           ],
           "summaryPrompt": "Ringkas konsep induced demand dalam 2 kalimat."
@@ -3291,9 +3444,18 @@
           "title": "Transportasi Masa Depan (IELTS Part 3)",
           "durationMin": 15,
           "steps": [
-            "Why do many people still prefer private cars?",
-            "Should governments widen roads or expand public transit?",
-            "How could cycling be made safer in your city?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Why do many people still prefer private cars?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Should governments widen roads or expand public transit?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How could cycling be made safer in your city?"
+            }
           ],
           "usefulPhrases": [
             "It is widely observed that...",
@@ -3324,7 +3486,8 @@
                 "Physical repairs"
               ],
               "answer": "Specific repetitive tasks",
-              "explanation": "Perangkat lunak generatif memecah dan menggantikan tugas spesifik."
+              "explanation": "Perangkat lunak generatif memecah dan menggantikan tugas spesifik.",
+              "prompt": "What does generative software typically replace first?"
             },
             {
               "id": "adapt-lv45-d4-l2",
@@ -3337,7 +3500,8 @@
                 "Only interns"
               ],
               "answer": "Those combining domain judgment with tool fluency",
-              "explanation": "Gabungan pemahaman bidang dan kefasihan memakai alat."
+              "explanation": "Gabungan pemahaman bidang dan kefasihan memakai alat.",
+              "prompt": "Who gains the most productivity?"
             }
           ]
         },
@@ -3351,11 +3515,16 @@
               "critical judgment and",
               "ethical accountability."
             ],
-            "answer": "Automation shifts human value toward critical judgment and ethical accountability."
+            "answer": "Automation shifts human value toward critical judgment and ethical accountability.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Alih-alih menggantikan semua pekerjaan, teknologi baru menuntut pekerja untuk terus memperbarui keterampilan.",
-            "en": "Instead of replacing all jobs, new technology requires workers to continuously update their skills."
+            "en": "Instead of replacing all jobs, new technology requires workers to continuously update their skills.",
+            "promptId": "Alih-alih menggantikan semua pekerjaan, teknologi baru menuntut pekerja untuk terus memperbarui keterampilan.",
+            "sample": "Instead of replacing all jobs, new technology requires workers to continuously update their skills.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf (100–150 kata): bagaimana universitas harus menyesuaikan kurikulum di era AI?",
           "sampleAnswer": "Universities can no longer rely exclusively on memorization and standardized written recall, as automated tools execute those tasks instantaneously. Instead, curricula should emphasize problem framing, source verification, and collaborative ethics—skills that remain difficult to automate. Furthermore, teaching students to critically audit machine-generated outputs prepares them to use technology responsibly rather than passively trusting plausible-sounding errors.",
@@ -3382,7 +3551,8 @@
                 "Avoiding data analysis"
               ],
               "answer": "Uncritically trusting algorithmic recommendations",
-              "explanation": "Kecenderungan manusia terlalu patuh tanpa mengkritisi saran algoritma."
+              "explanation": "Kecenderungan manusia terlalu patuh tanpa mengkritisi saran algoritma.",
+              "prompt": "What is 'automation bias'?"
             },
             {
               "id": "adapt-lv45-d4-r2",
@@ -3395,7 +3565,8 @@
                 "Marketing"
               ],
               "answer": "Capabilities and blind spots of models",
-              "explanation": "Mereka perlu memahami kemampuan sekaligus keterbatasan sistem."
+              "explanation": "Mereka perlu memahami kemampuan sekaligus keterbatasan sistem.",
+              "prompt": "What do practitioners need training in?"
             }
           ],
           "summaryPrompt": "Jelaskan dalam 2–3 kalimat mengapa pengawasan manusia tetap dibutuhkan."
@@ -3404,9 +3575,18 @@
           "title": "Teknologi & Pekerjaan (IELTS Part 3)",
           "durationMin": 15,
           "steps": [
-            "Which skills will remain uniquely valuable in the AI era?",
-            "Should schools restrict or integrate AI tools?",
-            "How can workers prepare for rapid technological change?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Which skills will remain uniquely valuable in the AI era?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Should schools restrict or integrate AI tools?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How can workers prepare for rapid technological change?"
+            }
           ],
           "usefulPhrases": [
             "The key distinction lies in...",
@@ -3437,7 +3617,8 @@
                 "Cost"
               ],
               "answer": "Speed",
-              "explanation": "Editor menyebut kecepatan dulu menjadi metrik utama."
+              "explanation": "Editor menyebut kecepatan dulu menjadi metrik utama.",
+              "prompt": "What used to be the defining metric?"
             },
             {
               "id": "adapt-lv45-d5-l2",
@@ -3450,7 +3631,8 @@
                 "Anonymous rumors"
               ],
               "answer": "Two independent primary confirmations",
-              "explanation": "Wajib dua konfirmasi primer independen sebelum berita kilat."
+              "explanation": "Wajib dua konfirmasi primer independen sebelum berita kilat.",
+              "prompt": "What rule does the newsroom now follow?"
             }
           ]
         },
@@ -3464,11 +3646,16 @@
               "distinguish evidence from",
               "persuasive rhetoric."
             ],
-            "answer": "Critical media literacy equips citizens to distinguish evidence from persuasive rhetoric."
+            "answer": "Critical media literacy equips citizens to distinguish evidence from persuasive rhetoric.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Memeriksa sumber primer adalah langkah penting sebelum membagikan informasi di media sosial.",
-            "en": "Checking primary sources is an essential step before sharing information on social media."
+            "en": "Checking primary sources is an essential step before sharing information on social media.",
+            "promptId": "Memeriksa sumber primer adalah langkah penting sebelum membagikan informasi di media sosial.",
+            "sample": "Checking primary sources is an essential step before sharing information on social media.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf (100–150 kata): siapa yang paling bertanggung jawab mencegah penyebaran berita palsu—platform, pemerintah, atau pengguna?",
           "sampleAnswer": "Combating misinformation requires shared responsibility, though each actor holds distinct leverage. Social media platforms design the recommendation algorithms that amplify sensational claims, making transparent moderation indispensable. Governments can mandate accountability standards without censoring legitimate debate. Ultimately, however, resilient information ecosystems depend on discerning readers who verify sources before amplifying emotionally charged content.",
@@ -3495,7 +3682,8 @@
                 "Academic citations"
               ],
               "answer": "Engagement",
-              "explanation": "Platform memonetisasi interaksi pengguna."
+              "explanation": "Platform memonetisasi interaksi pengguna.",
+              "prompt": "What do platforms primarily monetize?"
             },
             {
               "id": "adapt-lv45-d5-r2",
@@ -3508,7 +3696,8 @@
                 "Nobody reads English"
               ],
               "answer": "They often arrive after a claim goes viral",
-              "explanation": "Label cek fakta sering datang terlambat."
+              "explanation": "Label cek fakta sering datang terlambat.",
+              "prompt": "Why are fact-checking labels sometimes limited?"
             }
           ],
           "summaryPrompt": "Ringkas masalah 'attention economy' dalam 2 kalimat."
@@ -3517,9 +3706,18 @@
           "title": "Media & Informasi (IELTS Part 3)",
           "durationMin": 15,
           "steps": [
-            "How has social media changed the way people read news?",
-            "Should media literacy be a mandatory school subject?",
-            "Why do people sometimes share false stories knowingly or unknowingly?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "How has social media changed the way people read news?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Should media literacy be a mandatory school subject?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Why do people sometimes share false stories knowingly or unknowingly?"
+            }
           ],
           "usefulPhrases": [
             "A major driver of this trend is...",
@@ -3550,7 +3748,8 @@
                 "Too many museums"
               ],
               "answer": "Coral degradation and freshwater shortages",
-              "explanation": "Kerusakan terumbu karang dan krisis air bersih mengancam daya tarik wisata."
+              "explanation": "Kerusakan terumbu karang dan krisis air bersih mengancam daya tarik wisata.",
+              "prompt": "What threatened the island's attractions?"
             },
             {
               "id": "adapt-lv45-d6-l2",
@@ -3563,7 +3762,8 @@
                 "It tripled overnight"
               ],
               "answer": "It remained stable",
-              "explanation": "Pendapatan lokal tetap stabil meski jumlah pengunjung turun."
+              "explanation": "Pendapatan lokal tetap stabil meski jumlah pengunjung turun.",
+              "prompt": "What happened to local income after the cap?"
             }
           ]
         },
@@ -3577,11 +3777,16 @@
               "with long-term",
               "ecological preservation."
             ],
-            "answer": "Sustainable tourism balances short-term economic gain with long-term ecological preservation."
+            "answer": "Sustainable tourism balances short-term economic gain with long-term ecological preservation.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Membatasi jumlah wisatawan harian dapat melindungi ekosistem lokal tanpa mematikan ekonomi daerah.",
-            "en": "Limiting daily tourist numbers can protect local ecosystems without harming the regional economy."
+            "en": "Limiting daily tourist numbers can protect local ecosystems without harming the regional economy.",
+            "promptId": "Membatasi jumlah wisatawan harian dapat melindungi ekosistem lokal tanpa mematikan ekonomi daerah.",
+            "sample": "Limiting daily tourist numbers can protect local ecosystems without harming the regional economy.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf (100–150 kata): apakah destinasi populer sebaiknya memprioritaskan jumlah turis yang banyak atau turis yang membayar lebih mahal?",
           "sampleAnswer": "Transitioning from high-volume tourism to a high-value, low-impact model often proves more sustainable for fragile destinations. Mass tourism frequently strains sanitation, water supplies, and historic sites while concentrating profits in large international chains. By contrast, capping arrivals and directing conservation fees into local communities protects natural heritage and elevates the overall visitor experience.",
@@ -3608,7 +3813,8 @@
                 "Hotels close"
               ],
               "answer": "Local shops and residents get pushed out",
-              "explanation": "Toko lokal tergeser dan sewa naik mengusir warga lama."
+              "explanation": "Toko lokal tergeser dan sewa naik mengusir warga lama.",
+              "prompt": "What happens when quiet towns commercialize too fast?"
             },
             {
               "id": "adapt-lv45-d6-r2",
@@ -3621,7 +3827,8 @@
                 "Build mega-malls"
               ],
               "answer": "Protect heritage businesses and limit rentals",
-              "explanation": "Melindungi usaha warisan dan membatasi sewa jangka pendek."
+              "explanation": "Melindungi usaha warisan dan membatasi sewa jangka pendek.",
+              "prompt": "How do progressive municipalities respond?"
             }
           ],
           "summaryPrompt": "Jelaskan dalam 2 kalimat cara menjaga keaslian kota wisata."
@@ -3630,9 +3837,18 @@
           "title": "Wisata & Budaya (IELTS Part 3)",
           "durationMin": 15,
           "steps": [
-            "What are the positive and negative impacts of tourism?",
-            "Should popular natural sites charge higher entry fees?",
-            "How can tourists travel more responsibly?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "What are the positive and negative impacts of tourism?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Should popular natural sites charge higher entry fees?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How can tourists travel more responsibly?"
+            }
           ],
           "usefulPhrases": [
             "At first glance, mass tourism seems...",
@@ -3804,7 +4020,8 @@
                 "Instant wage growth"
               ],
               "answer": "Distributional asymmetry favoring capital holders",
-              "explanation": "Kenaikan harga aset menguntungkan pemilik modal secara tidak proporsional."
+              "explanation": "Kenaikan harga aset menguntungkan pemilik modal secara tidak proporsional.",
+              "prompt": "What downside of prolonged monetary easing is emphasized?"
             },
             {
               "id": "adapt-lv6-d1-l2",
@@ -3817,7 +4034,8 @@
                 "Export firms"
               ],
               "answer": "Wage earners",
-              "explanation": "Penerima upah menanggung volatilitas harga dan keterjangkauan rumah."
+              "explanation": "Penerima upah menanggung volatilitas harga dan keterjangkauan rumah.",
+              "prompt": "Who absorbs consumer price volatility?"
             }
           ]
         },
@@ -3831,11 +4049,16 @@
               "disparities when asset",
               "appreciation outpaces wages."
             ],
-            "answer": "Prolonged monetary stimulus inadvertently widens wealth disparities when asset appreciation outpaces wages."
+            "answer": "Prolonged monetary stimulus inadvertently widens wealth disparities when asset appreciation outpaces wages.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Kebijakan pelonggaran moneter yang berkepanjangan berisiko memperlebar ketimpangan kekayaan jika tidak diimbangi kebijakan fiskal terarah.",
-            "en": "Prolonged monetary easing risks widening wealth inequality unless counterbalanced by targeted fiscal policy."
+            "en": "Prolonged monetary easing risks widening wealth inequality unless counterbalanced by targeted fiscal policy.",
+            "promptId": "Kebijakan pelonggaran moneter yang berkepanjangan berisiko memperlebar ketimpangan kekayaan jika tidak diimbangi kebijakan fiskal terarah.",
+            "sample": "Prolonged monetary easing risks widening wealth inequality unless counterbalanced by targeted fiscal policy.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf analitis (130–180 kata): sejauh mana bank sentral harus mempertimbangkan ketimpangan distribusi selain stabilitas harga?",
           "sampleAnswer": "Historically, central banking legitimacy rested on a narrow dual mandate of price stability and full employment, insulating technocrats from overtly distributive politics. Yet empirical experience following repeated liquidity injections demonstrates that monetary tools are seldom neutral in their social footprint. When interest-rate cuts elevate equities faster than real wages, monetary policy inevitably shapes inequality. Nevertheless, assigning central banks full responsibility for redistribution risks overstretching instruments ill-suited to structural reform; targeted fiscal taxation and housing supply policies remain far more precise remedies.",
@@ -3862,7 +4085,8 @@
                 "Due to reduced trade"
               ],
               "answer": "Because unconventional interventions affect allocation",
-              "explanation": "Intervensi neraca non-konvensional membawa implikasi alokatif."
+              "explanation": "Intervensi neraca non-konvensional membawa implikasi alokatif.",
+              "prompt": "Why has the boundary between technical and political become porous?"
             },
             {
               "id": "adapt-lv6-d1-r2",
@@ -3875,7 +4099,8 @@
                 "Eliminating interest rates"
               ],
               "answer": "Explicit acknowledgment of trade-offs",
-              "explanation": "Pengakuan eksplisit terhadap trade-off kebijakan."
+              "explanation": "Pengakuan eksplisit terhadap trade-off kebijakan.",
+              "prompt": "What does preserving public trust require?"
             }
           ],
           "summaryPrompt": "Sintesis tesis utama bacaan dalam 2–3 kalimat padat dan presisi."
@@ -3884,9 +4109,18 @@
           "title": "Evaluasi Kebijakan Makro (IELTS 8.5–9.0)",
           "durationMin": 15,
           "steps": [
-            "Can economic institutions ever be truly politically neutral?",
-            "How should governments reconcile growth targets with distributional equity?",
-            "Is inflation more damaging to society than high unemployment?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Can economic institutions ever be truly politically neutral?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "How should governments reconcile growth targets with distributional equity?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Is inflation more damaging to society than high unemployment?"
+            }
           ],
           "usefulPhrases": [
             "It would be reductive to claim...",
@@ -3917,7 +4151,8 @@
                 "Country of origin"
               ],
               "answer": "Somatic affects only one patient, not descendants",
-              "explanation": "Terapi somatik hanya memperbaiki pada satu pasien."
+              "explanation": "Terapi somatik hanya memperbaiki pada satu pasien.",
+              "prompt": "What distinguishes somatic therapy from germline editing?"
             },
             {
               "id": "adapt-lv6-d2-l2",
@@ -3930,7 +4165,8 @@
                 "Lower education costs"
               ],
               "answer": "Recasting human traits as a marketable commodity",
-              "explanation": "Mengubah variasi biologis menjadi komoditas pasar."
+              "explanation": "Mengubah variasi biologis menjadi komoditas pasar.",
+              "prompt": "What risk is associated with 'enhancement'?"
             }
           ]
         },
@@ -3944,11 +4180,16 @@
               "cosmetic enhancement demands",
               "rigorous ethical scrutiny."
             ],
-            "answer": "The boundary between therapeutic remediation and cosmetic enhancement demands rigorous ethical scrutiny."
+            "answer": "The boundary between therapeutic remediation and cosmetic enhancement demands rigorous ethical scrutiny.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Tanpa kerangka etika yang ketat, kemajuan rekayasa genetika berpotensi memperdalam stratifikasi sosial.",
-            "en": "Without a rigorous ethical framework, advances in genetic engineering could deepen social stratification."
+            "en": "Without a rigorous ethical framework, advances in genetic engineering could deepen social stratification.",
+            "promptId": "Tanpa kerangka etika yang ketat, kemajuan rekayasa genetika berpotensi memperdalam stratifikasi sosial.",
+            "sample": "Without a rigorous ethical framework, advances in genetic engineering could deepen social stratification.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf analitis (130–180 kata): apakah pembedaan antara 'terapi' dan 'peningkatan' genetik masih memadai di masa depan?",
           "sampleAnswer": "While the distinction between restoring health and enhancing ability serves as a convenient regulatory heuristic, its philosophical edges blur upon closer inspection. Preventive interventions against genetic predispositions straddle both categories, effectively optimizing longevity while claiming therapeutic intent. Furthermore, if access to such technologies tracks household wealth, biological advantage may compound socioeconomic privilege across generations. Robust governance must therefore examine distributive equity alongside clinical safety.",
@@ -3975,7 +4216,8 @@
                 "They fail immediately"
               ],
               "answer": "Future generations cannot give informed consent",
-              "explanation": "Generasi mendatang tidak dapat memberi persetujuan sadar."
+              "explanation": "Generasi mendatang tidak dapat memberi persetujuan sadar.",
+              "prompt": "Why do heritable interventions unsettle classical medical ethics?"
             },
             {
               "id": "adapt-lv6-d2-r2",
@@ -3988,7 +4230,8 @@
                 "Individual choice alone"
               ],
               "answer": "Deliberative public consensus",
-              "explanation": "Konsensus publik yang deliberatif diperlukan."
+              "explanation": "Konsensus publik yang deliberatif diperlukan.",
+              "prompt": "What do ethicists argue is required?"
             }
           ],
           "summaryPrompt": "Ringkas ketegangan antara otonomi individu dan keadilan antargenerasi dalam 2–3 kalimat."
@@ -3997,9 +4240,18 @@
           "title": "Wacana Bioetika (C2)",
           "durationMin": 15,
           "steps": [
-            "Should scientific capability ever be restricted by moral consensus?",
-            "How does wealth inequality reshape the ethics of medicine?",
-            "Where should societies draw the line between prevention and enhancement?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Should scientific capability ever be restricted by moral consensus?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "How does wealth inequality reshape the ethics of medicine?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Where should societies draw the line between prevention and enhancement?"
+            }
           ],
           "usefulPhrases": [
             "While superficially neat, the distinction...",
@@ -4030,7 +4282,8 @@
                 "It stops international trade"
               ],
               "answer": "It shifts toward critical minerals",
-              "explanation": "Ketergantungan berpindah ke mineral kritis."
+              "explanation": "Ketergantungan berpindah ke mineral kritis.",
+              "prompt": "What happens to geopolitical dependency during decarbonization?"
             },
             {
               "id": "adapt-lv6-d3-l2",
@@ -4043,7 +4296,8 @@
                 "Textiles"
               ],
               "answer": "Extraction and refining",
-              "explanation": "Ekstraksi dan pemurnian mineral kritis."
+              "explanation": "Ekstraksi dan pemurnian mineral kritis.",
+              "prompt": "Which processes hold strategic leverage?"
             }
           ]
         },
@@ -4057,11 +4311,16 @@
               "than abolishing strategic",
               "resource bottlenecks altogether."
             ],
-            "answer": "Energy transitions reconfigure geopolitical dependencies rather than abolishing strategic resource bottlenecks altogether."
+            "answer": "Energy transitions reconfigure geopolitical dependencies rather than abolishing strategic resource bottlenecks altogether.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Transisi energi bersih memerlukan diversifikasi rantai pasok agar tidak menciptakan ketergantungan baru.",
-            "en": "The clean energy transition requires supply-chain diversification so as not to create new dependencies."
+            "en": "The clean energy transition requires supply-chain diversification so as not to create new dependencies.",
+            "promptId": "Transisi energi bersih memerlukan diversifikasi rantai pasok agar tidak menciptakan ketergantungan baru.",
+            "sample": "The clean energy transition requires supply-chain diversification so as not to create new dependencies.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf analitis (130–180 kata): mengapa kerja sama iklim global sering terhambat oleh kepentingan industri domestik?",
           "sampleAnswer": "Collective climate action exemplifies a classic asymmetry between diffused global benefits and concentrated domestic costs. While avoided warming yields shared planetary stability decades from now, phasing out carbon-intensive industries imposes immediate fiscal disruption on specific regions and workforces. Consequently, states frequently adopt green protectionism—subsidizing domestic manufacturing while erecting trade barriers—which can paradoxically raise global deployment costs even as it builds local political support.",
@@ -4088,7 +4347,8 @@
                 "Grids use batteries"
               ],
               "answer": "That green transition is weightless and non-material",
-              "explanation": "Teks mengkritik anggapan transisi hijau tanpa beban material."
+              "explanation": "Teks mengkritik anggapan transisi hijau tanpa beban material.",
+              "prompt": "What misconception does the passage challenge?"
             },
             {
               "id": "adapt-lv6-d3-r2",
@@ -4101,7 +4361,8 @@
                 "Ignoring mining"
               ],
               "answer": "Embedding circularity and demand reduction",
-              "explanation": "Mendorong ekonomi sirkular dan efisiensi permintaan energi."
+              "explanation": "Mendorong ekonomi sirkular dan efisiensi permintaan energi.",
+              "prompt": "What does acknowledging trade-offs compel?"
             }
           ],
           "summaryPrompt": "Tulis 2–3 kalimat sintesis mengenai tantangan material dalam transisi energi."
@@ -4110,9 +4371,18 @@
           "title": "Geopolitik Energi (C2)",
           "durationMin": 15,
           "steps": [
-            "How can nations reconcile domestic industrial policy with global climate goals?",
-            "Does efficiency alone reduce total resource consumption?",
-            "Who should bear the transitional costs of decarbonization?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "How can nations reconcile domestic industrial policy with global climate goals?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Does efficiency alone reduce total resource consumption?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Who should bear the transitional costs of decarbonization?"
+            }
           ],
           "usefulPhrases": [
             "A persistent oversight in climate discourse is...",
@@ -4143,7 +4413,8 @@
                 "Short meetings"
               ],
               "answer": "Structural conformity that suppresses dissent",
-              "explanation": "Konformitas struktural menyaring sinyal peringatan dini."
+              "explanation": "Konformitas struktural menyaring sinyal peringatan dini.",
+              "prompt": "What commonly causes institutional failures?"
             },
             {
               "id": "adapt-lv6-d4-l2",
@@ -4156,7 +4427,8 @@
                 "Faster audits"
               ],
               "answer": "Early warning signals are filtered out",
-              "explanation": "Sinyal peringatan dini diabaikan."
+              "explanation": "Sinyal peringatan dini diabaikan.",
+              "prompt": "What happens when metrics reward consensus?"
             }
           ]
         },
@@ -4170,11 +4442,16 @@
               "because unanimity often",
               "masks latent fragility."
             ],
-            "answer": "Robust institutions protect constructive dissent precisely because unanimity often masks latent fragility."
+            "answer": "Robust institutions protect constructive dissent precisely because unanimity often masks latent fragility.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Organisasi yang sehat melindungi ruang bagi kritik konstruktif sebelum kesalahan kecil berkembang menjadi krisis sistemik.",
-            "en": "Healthy organizations protect space for constructive criticism before minor errors escalate into systemic crises."
+            "en": "Healthy organizations protect space for constructive criticism before minor errors escalate into systemic crises.",
+            "promptId": "Organisasi yang sehat melindungi ruang bagi kritik konstruktif sebelum kesalahan kecil berkembang menjadi krisis sistemik.",
+            "sample": "Healthy organizations protect space for constructive criticism before minor errors escalate into systemic crises.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf analitis (130–180 kata): mengapa transparansi data tidak selalu cukup untuk mencegah kegagalan tata kelola?",
           "sampleAnswer": "Transparency is routinely prescribed as a universal antidote to institutional misjudgment, yet information disclosure alone rarely alters entrenched incentives. Organizations drowning in dashboards may still succumb to confirmation bias, selectively citing metrics that validate prevailing strategies while dismissing anomalies as statistical noise. Genuine accountability therefore depends not merely on publishing raw data, but on empowering independent reviewers with both the authority and psychological safety to challenge leadership assumptions.",
@@ -4201,7 +4478,8 @@
                 "Data and ethics"
               ],
               "answer": "Certainty of tone with soundness of judgment",
-              "explanation": "Nada bicara pasti sering disalahartikan sebagai ketepatan penilaian."
+              "explanation": "Nada bicara pasti sering disalahartikan sebagai ketepatan penilaian.",
+              "prompt": "What does executive culture often conflate?"
             },
             {
               "id": "adapt-lv6-d4-r2",
@@ -4214,7 +4492,8 @@
                 "End of planning"
               ],
               "answer": "Ability to adapt dynamically as conditions shift",
-              "explanation": "Organisasi dapat beradaptasi saat kondisi berubah."
+              "explanation": "Organisasi dapat beradaptasi saat kondisi berubah.",
+              "prompt": "What benefit does epistemic humility bring?"
             }
           ],
           "summaryPrompt": "Sintesis hubungan antara overconfidence dan kegagalan organisasi dalam 2 kalimat."
@@ -4223,9 +4502,18 @@
           "title": "Psikologi & Institusi (C2)",
           "durationMin": 15,
           "steps": [
-            "Why do intelligent groups sometimes make catastrophically poor decisions?",
-            "How can leaders reward honesty without inviting paralysis?",
-            "Is transparency ever counterproductive in governance?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Why do intelligent groups sometimes make catastrophically poor decisions?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "How can leaders reward honesty without inviting paralysis?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "Is transparency ever counterproductive in governance?"
+            }
           ],
           "usefulPhrases": [
             "It is tempting to attribute failures to...",
@@ -4256,7 +4544,8 @@
                 "High literacy"
               ],
               "answer": "Lack of intelligible, contestable reasons",
-              "explanation": "Model buram menghasilkan skor probabilistik tanpa alasan yang bisa digugat."
+              "explanation": "Model buram menghasilkan skor probabilistik tanpa alasan yang bisa digugat.",
+              "prompt": "What procedural challenge do citizens face?"
             },
             {
               "id": "adapt-lv6-d5-l2",
@@ -4269,7 +4558,8 @@
                 "Unanimous votes"
               ],
               "answer": "Intelligible reasons that can be contested",
-              "explanation": "Alasan yang jelas dan dapat dipertanyakan."
+              "explanation": "Alasan yang jelas dan dapat dipertanyakan.",
+              "prompt": "What does traditional due process require?"
             }
           ]
         },
@@ -4283,11 +4573,16 @@
               "receive intelligible reasons",
               "for adverse determinations."
             ],
-            "answer": "Procedural justice requires affected individuals to receive intelligible reasons for adverse determinations."
+            "answer": "Procedural justice requires affected individuals to receive intelligible reasons for adverse determinations.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Akuntabilitas hukum tidak boleh hilang hanya karena keputusan dibuat oleh sistem otomatis yang kompleks.",
-            "en": "Legal accountability must not disappear merely because a decision is made by a complex automated system."
+            "en": "Legal accountability must not disappear merely because a decision is made by a complex automated system.",
+            "promptId": "Akuntabilitas hukum tidak boleh hilang hanya karena keputusan dibuat oleh sistem otomatis yang kompleks.",
+            "sample": "Legal accountability must not disappear merely because a decision is made by a complex automated system.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf analitis (130–180 kata): haruskah keputusan berdampak besar pada manusia selalu menyertakan penjelasan non-teknis?",
           "sampleAnswer": "Demanding human-intelligible explanations for consequential automated decisions reflects a foundational premise of democratic legitimacy: authority must remain answerable to those it governs. While technical accuracy matters, optimizing error rates cannot substitute for contestability. A defendant or loan applicant denied recourse by an opaque score experiences a qualitative loss of agency. Mandating plain-language justification therefore safeguards fairness without necessarily halting technological adoption.",
@@ -4314,7 +4609,8 @@
                 "By banning datasets"
               ],
               "answer": "By fragmenting agency across multiple actors",
-              "explanation": "Agensi tersebar di antara pengembang, kurator, penyebar, dan operator."
+              "explanation": "Agensi tersebar di antara pengembang, kurator, penyebar, dan operator.",
+              "prompt": "How do algorithmic systems complicate liability?"
             },
             {
               "id": "adapt-lv6-d5-r2",
@@ -4327,7 +4623,8 @@
                 "Ignoring harm"
               ],
               "answer": "Anchoring liability to the deploying institution",
-              "explanation": "Menetapkan tanggung jawab tegas pada institusi pengguna."
+              "explanation": "Menetapkan tanggung jawab tegas pada institusi pengguna.",
+              "prompt": "What do scholars recommend to prevent irresponsibility?"
             }
           ],
           "summaryPrompt": "Jelaskan konsep 'organized irresponsibility' dalam 2 kalimat."
@@ -4336,9 +4633,18 @@
           "title": "Hukum & Otonomi Algoritma (C2)",
           "durationMin": 15,
           "steps": [
-            "Can an algorithm ever be considered truly impartial?",
-            "Where should legal liability sit when automated systems cause harm?",
-            "How do we balance trade secrets with the public right to explanation?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Can an algorithm ever be considered truly impartial?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Where should legal liability sit when automated systems cause harm?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How do we balance trade secrets with the public right to explanation?"
+            }
           ],
           "usefulPhrases": [
             "From a jurisprudential perspective...",
@@ -4369,7 +4675,8 @@
                 "Global trade"
               ],
               "answer": "Ecological knowledge, oral histories, and cultural nuances",
-              "explanation": "Taksonomi ekologis, sejarah lisan, dan nuansa relasional ikut hilang."
+              "explanation": "Taksonomi ekologis, sejarah lisan, dan nuansa relasional ikut hilang.",
+              "prompt": "What is lost when an ancestral tongue disappears?"
             },
             {
               "id": "adapt-lv6-d6-l2",
@@ -4382,7 +4689,8 @@
                 "Books are too short"
               ],
               "answer": "They rarely survive literal translation",
-              "explanation": "Nuansa budaya jarang bertahan dalam terjemahan harfiah."
+              "explanation": "Nuansa budaya jarang bertahan dalam terjemahan harfiah.",
+              "prompt": "Why do those nuances struggle in translation?"
             }
           ]
         },
@@ -4396,11 +4704,16 @@
               "of human ecological",
               "and cultural perception."
             ],
-            "answer": "Linguistic homogenization diminishes the collective archive of human ecological and cultural perception."
+            "answer": "Linguistic homogenization diminishes the collective archive of human ecological and cultural perception.",
+            "prompt": "Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:",
+            "explanation": "Perhatikan urutan Subjek + Kata Kerja + Objek/Keterangan."
           },
           "translate": {
             "id": "Dominasi satu bahasa global memang mempermudah komunikasi lintas negara, tetapi sekaligus mengancam kekayaan perspektif budaya lokal.",
-            "en": "The dominance of a single global language facilitates cross-border communication while threatening the richness of local cultural perspectives."
+            "en": "The dominance of a single global language facilitates cross-border communication while threatening the richness of local cultural perspectives.",
+            "promptId": "Dominasi satu bahasa global memang mempermudah komunikasi lintas negara, tetapi sekaligus mengancam kekayaan perspektif budaya lokal.",
+            "sample": "The dominance of a single global language facilitates cross-border communication while threatening the richness of local cultural perspectives.",
+            "explanation": "Bandingkan struktur kalimat, tenses, dan pilihan kosakata Anda dengan contoh jawaban di atas."
           },
           "promptTask": "Tulis 1 paragraf analitis (130–180 kata): apakah efisiensi komunikasi global sebanding dengan berkurangnya keberagaman bahasa?",
           "sampleAnswer": "Advocates of global linguistic convergence rightly emphasize its pragmatic dividends: lower transaction costs, frictionless scientific collaboration, and broadened economic mobility. Yet framing linguistic diversity merely as an obstacle to efficiency reflects a narrow utilitarian calculus. Languages encode distinct cognitive mappings of landscape, kinship, and time. Treating bilingual preservation not as nostalgic resistance to modernity, but as a dual asset—anchoring heritage while participating globally—offers a far richer equilibrium.",
@@ -4427,7 +4740,8 @@
                 "Geography alone"
               ],
               "answer": "Perceived prestige and economic aspiration",
-              "explanation": "Prestise sosial dan aspirasi ekonomi mendorong pergeseran bahasa."
+              "explanation": "Prestise sosial dan aspirasi ekonomi mendorong pergeseran bahasa.",
+              "prompt": "What typically drives language shift today?"
             },
             {
               "id": "adapt-lv6-d6-r2",
@@ -4440,7 +4754,8 @@
                 "During holidays only"
               ],
               "answer": "When languages enter contemporary media and civic life",
-              "explanation": "Saat bahasa warisan hadir di media, ekonomi, dan ruang publik."
+              "explanation": "Saat bahasa warisan hadir di media, ekonomi, dan ruang publik.",
+              "prompt": "When does revitalization succeed?"
             }
           ],
           "summaryPrompt": "Ringkas faktor pendorong pergeseran bahasa dan syarat keberhasilan revitalisasi."
@@ -4449,9 +4764,18 @@
           "title": "Bahasa & Modernitas (C2)",
           "durationMin": 15,
           "steps": [
-            "Is multilingualism an economic advantage or an administrative burden?",
-            "Can digital technology save endangered languages or accelerate their decline?",
-            "How closely is personal identity tied to one's native language?"
+            {
+              "stage": "Tahap 1",
+              "prompt": "Is multilingualism an economic advantage or an administrative burden?"
+            },
+            {
+              "stage": "Tahap 2",
+              "prompt": "Can digital technology save endangered languages or accelerate their decline?"
+            },
+            {
+              "stage": "Tahap 3",
+              "prompt": "How closely is personal identity tied to one's native language?"
+            }
           ],
           "usefulPhrases": [
             "Reducing this debate to efficiency...",
