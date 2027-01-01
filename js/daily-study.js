@@ -1007,19 +1007,19 @@ export function renderDailyStudyView(container, appData) {
 
         <div class="rubric-card" style="margin-bottom:14px;">
           <strong>1. ${t('Menyusun Kalimat', 'Sentence Ordering')}</strong>
-          <p style="font-size:0.9rem;color:var(--color-text-muted);margin:4px 0 8px;">${escapeHtml(pack.scramble.prompt)}</p>
+          <p style="font-size:0.9rem;color:var(--color-text-muted);margin:4px 0 8px;">${escapeHtml(pack.scramble.prompt || t('Susun potongan kata berikut menjadi kalimat bahasa Inggris yang tepat:', 'Arrange the words below into a correct English sentence:'))}</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
             ${pack.scramble.tokens.map(tok => `<span class="pill-badge">${escapeHtml(tok)}</span>`).join('')}
           </div>
           <input id="ds-wrt-scramble" type="text" value="${escapeHtml(ans.scramble || '')}" placeholder="Susun kalimat utuh..." style="width:100%;" />
-          ${submitted ? `<div class="q-explain" style="margin-top:6px;"><strong>${t('Contoh tepat', 'Model')}:</strong> ${escapeHtml(pack.scramble.answer)} — ${escapeHtml(pack.scramble.explanation)}</div>` : ''}
+          ${submitted ? `<div class="q-explain" style="margin-top:6px;"><strong>${t('Contoh tepat', 'Model')}:</strong> ${escapeHtml(pack.scramble.answer || '')}${pack.scramble.explanation ? ` — ${escapeHtml(pack.scramble.explanation)}` : ''}</div>` : ''}
         </div>
 
         <div class="rubric-card" style="margin-bottom:14px;">
           <strong>2. ${t('Terjemahan (ID → EN)', 'Translation (ID → EN)')}</strong>
-          <p style="margin:6px 0;"><em>"${escapeHtml(pack.translate.promptId)}"</em></p>
+          <p style="margin:6px 0;"><em>"${escapeHtml(pack.translate.promptId || pack.translate.id || '')}"</em></p>
           <textarea id="ds-wrt-translate" rows="2" placeholder="Terjemahkan ke bahasa Inggris..." style="width:100%;">${escapeHtml(ans.translate || '')}</textarea>
-          ${submitted ? `<div class="q-explain" style="margin-top:6px;"><strong>${t('Contoh jawaban', 'Sample')}:</strong> ${escapeHtml(pack.translate.sample)}<br/><small>${escapeHtml(pack.translate.explanation)}</small></div>` : ''}
+          ${submitted ? `<div class="q-explain" style="margin-top:6px;"><strong>${t('Contoh jawaban', 'Sample')}:</strong> ${escapeHtml(pack.translate.sample || pack.translate.en || '')}${pack.translate.explanation ? `<br/><small>${escapeHtml(pack.translate.explanation)}</small>` : ''}</div>` : ''}
         </div>
 
         <div class="rubric-card" style="margin-bottom:14px;">
@@ -1886,8 +1886,8 @@ Kunci benar: "${wPack.scramble?.answer || ''}"
 Jawaban pengguna: "${ans.scramble || '(kosong)'}"
 
 2) Terjemahan
-Kalimat Indonesia: "${wPack.translate?.promptId || ''}"
-Contoh rujukan: "${wPack.translate?.sample || ''}"
+Kalimat Indonesia: "${wPack.translate?.promptId || wPack.translate?.id || ''}"
+Contoh rujukan: "${wPack.translate?.sample || wPack.translate?.en || ''}"
 Jawaban pengguna: "${ans.translate || '(kosong)'}"
 
 3) Paragraf Singkat
